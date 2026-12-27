@@ -1,6 +1,6 @@
 {
  "_about": "WP126 (2026-12-21): the 2028 DRAM price response to the chip-tool slip of WP125, by the signals check's rule (WP48), through the memory balance (WS24/WS25) to Micron's EPS and buyer's return. See supply/dram/tool_price_check.py. Model output (E); a check that feeds no model. P50 = the median of the draws.",
- "as_of": "2026-12-21",
+ "as_of": "2026-12-27",
  "basis": {
   "memory_balance": "supply/dram/build_dram.py on its own seeds (100,000 draws; source changed in memory only: WP125's slip patches and the base path's 2028 fall scaled by F)",
   "memory_check": "supply/dram/street_check.py with the case's whole balance and the stored cost per bit",

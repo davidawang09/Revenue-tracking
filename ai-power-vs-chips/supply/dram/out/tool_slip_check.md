@@ -1,6 +1,6 @@
 # The chip-tool slip through the memory balance (WP125)
 
-Model output (E). As of 2026-12-21. Source: `supply/dram/tool_slip_check.py`.
+Model output (E). As of 2026-12-27. Source: `supply/dram/tool_slip_check.py`.
 
 Cases: **Model as stored** (stored): The memory balance as stored. **HBM held, adds lost** (hbm_held_lost): No 2028 wafer adds at any maker, and no new HBM wafers in 2028 (as WP123 and WP124): standard DRAM keeps the wafers that HBM would have taken. The adds never come (2029-2030 adds as planned). **HBM held, adds a year late** (hbm_held_delayed): As hbm_held_lost in 2028; the adds arrive in 2029, in full, on top of the 2029 plan, and the makers' HBM plan is back on its path in 2029. **HBM first, adds lost** (hbm_first_lost): No 2028 wafer adds at any maker; HBM wafers grow as planned, out of standard DRAM (the memory model's own no-adds stress). The adds never come. The bound. **HBM first, adds a year late** (hbm_first_delayed): As hbm_first_lost in 2028; the adds arrive in 2029, in full, on top of the 2029 plan.
 

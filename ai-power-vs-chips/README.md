@@ -4754,6 +4754,233 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Micron after its results: the price is the close of 24 December, and the weighted return is below the hurdle (WP142; 2026-12-27)
+
+Result [F2]/[E]/[I]: the call does not change and no input of the gap model
+moves (the memory Street file and the book feed no model). A run of the
+scheduled task took the next due row of the work plan, row 46 (e): Micron's
+share-price move after the 17 December results, and the consensus after them.
+Two search batches gave the results, the guide and the share prices [F2]; they
+gave no compiled consensus dated after the results. So the memory check keeps
+its consensus sets and moves its prices: the central price goes from $678.07
+(an estimate for 7 December) to $760.19 (the close of 24 December). At that
+price a buyer earns -0.7% a year on our base path with no rent after fiscal
+2030 (4.6% before) and 4.5% weighted over the four worlds (10.1% before): the
+weighted return is now below the 10% hurdle, not on it. Micron stays "no
+position" [I], on a firmer basis. The work also found old values in three of
+the four book charts, which we had missed since WP132; they are corrected, and
+a new check and a new rule cover the case (points 8 and 9).
+
+1. The sources. Two search batches (six searches) on 2026-12-27, all search
+text [F2]; no page was opened. The row planned one search; the first batch gave
+the results and the guide, and the second gave the closing prices. The input
+file gains 13 sources (39 in all). None of the new sources is a consensus
+compilation.
+
+2. What the sources give (`supply/dram/inputs/memory_street.json`:
+`fq1_fy2027`, `fq2_fy2027_guide`, `share_price`, `targets`).
+
+| What the sources give | Value | Label |
+|---|---|---|
+| Fiscal first quarter (September to November 2026) | Revenue $63.61B, against $13.64B a year before; non-GAAP EPS $39.93 | F2 |
+| Consensus before the results | EPS $38.30-38.50; revenue $62.3B | F2 |
+| Guide for the second quarter (December to February) | Revenue $68B; EPS $42.50-44.50, against a consensus of $42.21-42.25 | F2 |
+| Share repurchases | $36B added (4.1% of the market value at $760.19, E) | F2 |
+| Close of 17 December, before the results | $859.81 (up 7.2-7.6% on the day) | F2 |
+| After hours on 17 December | 4.3% to 7.85% lower (the reports differ) | F2 |
+| 18 December | 6.2% lower at the close (about $806.50, E; no source gives the close) | F2 |
+| 17 to 23 December | $88.78 lower in four sessions | F2 |
+| Close of 24 December (a half day) | $760.19, 1.41% lower on the day and 11.59% lower in the week; 37.4% below the 2026 closing high of $1,213.56 | F2 |
+| Bank of America's target | $1,100 on 18 December ($950 on 14 December; $1,550 before) | F2 |
+| A compiled consensus dated after the results | Not found | two search batches on 27 December |
+
+3. What changed in the inputs and the scripts. (a)
+`supply/dram/inputs/memory_street.json` (hand-kept; as of 2026-12-27): the
+reported results and the guide, the closes, a block `valuation_prices` that
+names the three prices of the check, and 13 sources. (b)
+`supply/dram/street_check.py` reads its three prices from that block (central
+$760.19; range $650 to $859.81; before, the script chose them itself: $678.07
+in a range of $650 to $727), writes a block `valuation.after_results`, and
+stores the effect of the valuation date (point 6). Three new checks: the price
+order and its date; the model's fiscal Q2 EPS within 5% of the guide mid-point
+($44.26 against $43.50); the valuation-date effect small. (c)
+`supply/power_street/inputs/book_inputs.json`: Micron's price $760.19 with the
+date 2026-12-24 and the label F2; the book's date moves to 2026-12-27. (d)
+`supply/power_street/guide_book.py` takes its date from the book check, and
+`supply/dram/tool_slip_check.py` and `supply/dram/tool_price_check.py` take
+theirs from the memory check (each had a typed date). (e)
+`docgen/gen_summary_report.py`: in the memory, book, levels and guide blocks,
+the sentences that were true only at the old price (for example the weighted
+return "on the hurdle" and the price "between the two" levels) now choose their
+wording from the stored values, and the asserts follow.
+
+4. Micron in our check, before and after [E]. The value per share and the
+levels do not depend on the price. The returns, the moves to the levels and the
+values that the price implies do.
+
+| Micron in our check [E] | Before ($678.07, an estimate for 7 December) | Now ($760.19, the close of 24 December) |
+|---|---|---|
+| Price range of the check | $650-727 | $650-860 |
+| Price over the fiscal 2028 consensus EPS | 3.18-3.55x | 3.18-4.20x |
+| Normalized EPS from fiscal 2029 that the price implies (range) | $47.5 ($32-75) | $57.2 ($32-95) |
+| The same as a fall from the fiscal 2028 consensus (range) | 77% (63-84%) | 72% (53.5-84%) |
+| Return a year, base: no rent after fiscal 2030 / rent kept | 4.6% / 46.8% | -0.7% / 40.6% |
+| Return a year, weighted over the four worlds: no rent / rent kept | 10.1% / 55.8% | 4.5% / 49.2% |
+| Worst world / best world, no rent after fiscal 2030 | -3.9% / 29.0% | -8.5% / 22.1% |
+| Share of the fiscal 2030 rent that 10% a year needs (k) | 0.07 | 0.16 |
+| EPS a year from fiscal 2031 that the price leaves on our base (share of the rent kept) | $28 (7%) | $40 (16%) |
+| Buy level / weighted / worst world / walk-away level | $610 / $691 / $505 / $1,544 | the same |
+| Move from the price to the buy level (weighted; worst world); to the walk-away level | -10% (+2%; -26%); +128% | -20% (-9%; -34%); +103% |
+| Guide sum at which the weighted return clears 10% (chance on our weights) | about $1,170B (34%) | about $1,240B (27%) |
+| Weighted return at about the consensus guide sum ($1,100B) | 6.8% | 1.4% |
+| Tool slip (WP125): base return with no rent after fiscal 2030, four cases | 5.7-6.6% | 0.3-1.1% |
+| 2028 price response (WP126): the same, at elasticity 0.382 | 7.2-9.55% | 1.7-3.9% |
+
+5. The consensus [E]. No compiled fiscal 2027 or fiscal 2028 consensus dated
+after the results was found, so `eps_basis` stays "consensus_normalized" on the
+sets of before the results. A mechanical bridge (the first-quarter beat plus
+the guide mid-point less its consensus, at their mid-points) lifts the fiscal
+2027 consensus from $175.08 to $177.88 (1.6%) and moves the implied normalized
+EPS from $57.2 to $56.9. The price alone moved it from $47.5 to $57.2. The
+bridge is stored for size only; it is not a consensus.
+
+6. The valuation date [E]. The valuation date and the three year-settings stay
+as of 2026-12-18, six days before the price. The check stores what moving them
+to the price date would do: each level rises by 0.16% (the buy level from
+$609.52 to $610.48), and the returns move by 0.2 point or less with no rent
+after fiscal 2030 and by 0.7 point or less with the rent kept. The dates move
+at the next model step (the fiscal Q2 results, late March 2027). The new check
+fails if the price date is more than 14 days after the valuation date, or if a
+level would move by 0.5% or more.
+
+7. What it means [I]. (a) The weighted return was on the hurdle before (10.1%)
+and is 4.5% now. The buy level ($610) is 20% below the price and the weighted
+level ($691) is 9% below it. (b) The cases that lifted the base return toward
+10% no longer do so: with the tool slip (WP125) the base return is 0.3-1.1% a
+year (5.7-6.6% before); with the 2028 price response (WP126) it is 1.7-3.9% at
+the central elasticity (7.2-9.55% before); the highest case of all gives 4.65%
+(10.4% before). (c) Two things would bring the long back for a test: a lower
+price (toward $691 or $610), or a guide sum of about $1,240B or more from the
+four companies' capex guides (about 28 January to 4 February 2027), at which
+the weighted return clears 10% (a 27% chance on our weights; about $1,170B and
+34% before). (d) Micron beat the consensus and guided above it, and the shares
+fell 11.6% in a week. The market is pricing how long the memory rent lasts, not
+the next quarter: the price implies normalized EPS of about $57 from fiscal
+2029, 72% below the fiscal 2028 consensus. That is the question our check asks,
+so we have no variant view against the price. Conviction: low. What would
+change it: DRAM contract prices for the first half of 2027, the memory makers'
+capex and bit-growth guides in late January, the 2028 HBM price talks, and the
+January capex guides.
+
+8. The charts, and our miss. The four book charts (returns, levels, hurdle
+band, guide) were rebuilt from the stored outputs. That work showed that three
+of them still held old values of three plant owners: Talen's return (11.4%
+against 11.5% stored), NRG's move to its walk-away level (+76% against +77%),
+and ten levels of NRG, Constellation and Talen that were $1 low. WP132 moved
+those values on 2026-12-23 and updated the doc's tables, but not the charts.
+The chart scan listed hits on the three charts in the six packages before this
+one: the sections of WP136 to WP141 below record "hits only on the three book
+charts as before". We recorded those hits as known and did not read them; that
+was our miss. The charts are correct now. Their captions also gave the old
+price dates and are corrected. The stale-number scan and a keyword search found
+one more old text, the supply tab's "Memory equity" bullet (the price range
+$650-727 and about $28 of EPS from fiscal 2031); it now gives $650-860, 16% of
+the fiscal 2030 rent and about $40.
+
+9. A new check and a new rule. `docgen/book_charts_check.py <chart code dir>`
+builds every row of the three book charts from `display.rows` of the book
+check, and every point, crossing, turn and label of the guide chart from the
+guide book, in the text form of the charts, and compares them with the chart
+code (a working copy of the chart modules read from the doc, not in the repo,
+as for the chart scan). On the corrected charts it finds no difference (30
+rows; 78 points). On the chart code of before this package it finds 41
+differences, the three plant owners' old values among them. The chart scan
+cannot do this job on these charts: with ten names and many returns, moves and
+levels of similar size it has chance matches there in most packages (174 in
+this one). The rule (work plan, row 160): a chart-scan hit must be resolved in
+the same package, by a correction or by a row compare of this kind, and "hits
+as before" is not a result.
+
+10. Cautions. Every new figure comes from search text. The close of 18 December
+(about $806.50) is arithmetic from a reported fall of 6.2%; no source gives it.
+The close of 24 December comes from a half-day session before a market holiday.
+The other nine prices of the book are 9 to 20 days old and are flagged, so the
+book sets one fresh price beside nine older ones (open item (j) of row 160).
+The valuation date is six days before the price (point 6). The bridge of point
+5 is mechanical.
+
+11. Not changed. The memory balance, the rent model, the gap model, the
+reconciliation and the call. The value per share and the levels of every name.
+The groups of the ten names and the band counts. The Street's EPS sets and the
+six targets (Bank of America's entry moved to its new target of $1,100).
+
+Checks. (1) Scripts: `supply/dram/street_check.py` reports 19 checks and none
+failed (three are new); `supply/power_street/book_check.py` 25;
+`supply/power_street/guide_book.py` 27; the tool-slip and price-response checks
+pass their 8 and 12 checks. Every script that reads the price was run twice and
+gave the same output files (11 files). After the two tool checks got their date
+from the memory check, they and the two reconciliation runs that read them were
+run again (4 output files compared leaf by leaf): only the two date leaves and
+the two date lines of the tool checks' outputs changed.
+
+(2) Charts: `docgen/book_charts_check.py` on the corrected chart code finds 0
+differences (three charts of 10 rows; 78 points, 2 crossings, 2 turns, the
+expected sum, 3 labels, the title and the aria label of the guide chart; the
+price dates in two subtitles). On the chart code of before this package it
+finds 41. The chart scan in auto mode, with the four charts still labelled
+WP103, reads 69 charts (42 with a changed source) and 2,367 decimal values,
+finds no value outside its sources, and has hits on the four book charts only
+(26, 11, 21 and 116); the row compare resolves all of them as chance matches.
+The four charts are now labelled WP142 in `docgen/charts_manifest.json`. The
+chart-edge check reads 69 charts and has no finding.
+
+(3) Scans on the exports (main rev 1659, supply rev 1063, database rev 470; the
+call table and the database compare again on main rev 1661 and database rev
+471, after the last doc edits): the call table has no bad row; the database
+compare shows the 19 known rows; the totals scan gives ok 39, rounding 24,
+explained 38, not a sum 27, by hand 0, as before; the edge scan has 1,274 edge
+shares in 79 files and 234 candidate lines (231 before; the new lines match
+other numbers); the past-date scan has 116 candidates (110 before; the six new
+ones are past facts); the share-move scan against a8825dc, run before the
+commit, lists 624 moved shares and 499 lines with a score of 1.5 or more
+outside the main tab's change logs: of the 133 lines near Micron or memory, 34
+match only the hurdle rates and the other 99 were read: none is stale; the
+stale-number scan on the five tabs and a keyword search over the exports, the
+report, the hand-kept inputs and the registry found the one supply-tab bullet
+of point 8.
+
+(4) The report has 87 pages, no overflow at phone width and no console error.
+The catalog chain gives 73 assets, 431 files, 58 ledger rows and 0 problems;
+the chart audit's date in the registry moves to 2026-12-27. No full rebuild
+check in this package: the changed scripts are leaf checks and the report
+generator, and the weekly check is due from 2026-12-29 12:00 UTC.
+
+Files: `supply/dram/inputs/memory_street.json` and
+`supply/power_street/inputs/book_inputs.json` (hand-kept);
+`supply/dram/street_check.py`, `supply/dram/tool_slip_check.py`,
+`supply/dram/tool_price_check.py`, `supply/power_street/guide_book.py` and
+`docgen/gen_summary_report.py` (changed); `docgen/book_charts_check.py` (new);
+`supply/dram/out/street_check.json`, `tool_slip_check.json` and
+`tool_price_check.json`, `supply/power_street/out/book_check.json` and
+`guide_book.json`, each with its `.md`; `docgen/charts_manifest.json`; the
+registry, the catalog, the edge-scan and chart-edge records, and the summary
+report.
+
+Sources:
+https://beinsure.com/news/micron-stock-falls-despite-record-earnings/ [F2] (search text)
+https://cryptobriefing.com/bofa-raises-micron-price-target-1100/ [F2] (search text)
+https://cryptobriefing.com/micron-fiscal-q1-eps-beats-estimates/ [F2] (search text)
+https://cryptobriefing.com/micron-shares-fall-memory-cycle-profits/ [F2] (search text)
+https://financefeeds.com/micron-mu-stock-771-thursday-missed-tech-rebound-bull-860-bear-743/ [F2] (search text)
+https://finviz.com/news/434967/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027 [F2] (search text)
+https://fourweekmba.com/ai-micron-stock-mu-up-166-percent-in-2026/ [F2] (search text)
+https://www.investing.com/equities/micron-tech-historical-data [F2] (search text)
+https://longbridge.com/news/309105532 [F2] (search text)
+https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-price-history [F2] (search text)
+https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf [F2] (search text)
+https://www.newsquawk.com/headlines/micron-technology-inc-mu-q1-2027-usd-adj-eps-3993-exp-3850-revenue-636bln-exp-623bln [F2] (search text)
+https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/ [F2] (search text)
+
 ### Two priced site-note issues wait for a closing: a pending list in the named-debt map (WP141; 2026-12-26)
 
 Result [E]/[I]: the call does not change and no input of the gap model moves. A

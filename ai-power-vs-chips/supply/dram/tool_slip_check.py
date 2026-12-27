@@ -400,7 +400,7 @@ def main(out_dir):
         "_about": "WP125 (2026-12-21): the chip-tool slip through the memory balance (WS24/WS25) to memory rent and "
                   "Micron's buyer's return. See supply/dram/tool_slip_check.py. Model output (E); a check that feeds no "
                   "model. Triples are [P10, P50, P90]; P50 = the median of the draws.",
-        "as_of": "2026-12-21",
+        "as_of": S0["as_of"],               # WP142: the date follows the memory check, whose price it reads
         "basis": {"memory_balance": "supply/dram/build_dram.py on its own seeds (100,000 draws; source changed in memory only)",
                   "memory_check": "supply/dram/street_check.py with the case's 2029-2030 blocks and the stored cost per bit",
                   "prices_2027_2028": "TrendForce-guide paths (inputs): they do not respond to supply, so the Micron result is a low side",
@@ -416,7 +416,7 @@ def main(out_dir):
 
     # ---- markdown ----
     L = ["# The chip-tool slip through the memory balance (WP125)", "",
-         "Model output (E). As of 2026-12-21. Source: `supply/dram/tool_slip_check.py`.", "",
+         "Model output (E). As of %s. Source: `supply/dram/tool_slip_check.py`." % S0["as_of"], "",
          "Cases: " + " ".join("**%s** (%s): %s" % (LABEL[c], c, ABOUT[c]) for c in CASES), "",
          "The 2027-2028 memory prices are TrendForce-guide paths (inputs) and do not respond to supply, so the slip "
          "shows in 2028 as a balance and in 2029-2030 as a price. The Micron result is a low side.", "",

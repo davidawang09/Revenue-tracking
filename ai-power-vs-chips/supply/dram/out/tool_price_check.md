@@ -1,6 +1,6 @@
 # The 2028 DRAM price response to the chip-tool slip (WP126)
 
-Model output (E). As of 2026-12-21. Source: `supply/dram/tool_price_check.py`. WP125's cases (`supply/dram/tool_slip_check.md`) with the base 2028 DRAM price let respond to the smaller 2028 surplus.
+Model output (E). As of 2026-12-27. Source: `supply/dram/tool_price_check.py`. WP125's cases (`supply/dram/tool_slip_check.md`) with the base 2028 DRAM price let respond to the smaller 2028 surplus.
 
 Rule (signals check, WP48): the fall that clears a 2028 surplus s is s / e at the exit (4Q28 on the 2027 average). Each 2028 quarter's fall in the base path is scaled by F = 1 - (s_stored - s_case) / (e x X), X the base path's exit fall. Only the base path responds; the bear and makers' paths and HBM prices stay as stored, so the four-world result is a low side. The cost per bit is the stored one.
 

@@ -1,13 +1,13 @@
 {
   "_about": "Hand-kept (WP103 and WP104, 2026-12-20): every chart and diagram in the doc, with the repo files its numbers come from. docgen/chart_scan.py reads it. Edit one line per chart; keep the source list right when a chart changes. \"check\" names what the number scan cannot see. \"model_version\" is the gap model's version now; \"labels_ok\" lists the older versions a chart names on purpose (a comparison, an old placeholder, or the chip model, which stays at v4.2 for 2026-2028).",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-27",
   "model_version": "v4.11",
   "charts": [
     {"tab": "main", "widget": "d6e6a205-4a77", "embed": "m3xvjp5kpc2.283589", "title": "Slow power leaves chips idle; capped money leaves sites idle", "sources": ["recon/out/recon.json", "supply/credit/out/credit_balance.json", "supply/rent/out/rent_balance.json", "supply/rent/out/rent_balance_raw.json"], "checked": "WP137", "check": "Rent numbers come from rent_balance_raw.json by world."},
-    {"tab": "main", "widget": "94c789aa-136c", "embed": "m3xvjp5kpc2.648573", "title": "At today’s prices, 4 of 10 names clear 10% a year without rent after our path", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP103"},
-    {"tab": "main", "widget": "2efbf4cc-00f2", "embed": "m3xvjp5kpc2.656055", "title": "Four names trade below their buy level, four above their walk-away level", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP103"},
-    {"tab": "main", "widget": "4973e6a0-f1c0", "embed": "m3xvjp5kpc2.662094", "title": "Six of ten names change group between an 8% and a 12% hurdle", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP103"},
-    {"tab": "main", "widget": "843cfdb3-4243", "embed": "m3xvjp5kpc2.747344", "title": "Micron clears 10% only at a guide sum of about $1,170B or more; Nvidia needs about $1,400B", "sources": ["supply/power_street/out/guide_book.json"], "checked": "WP103"},
+    {"tab": "main", "widget": "94c789aa-136c", "embed": "m3xvjp5kpc2.648573", "title": "At today’s prices, 4 of 10 names clear 10% a year without rent after our path", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP142"},
+    {"tab": "main", "widget": "2efbf4cc-00f2", "embed": "m3xvjp5kpc2.656055", "title": "Four names trade below their buy level, four above their walk-away level", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP142"},
+    {"tab": "main", "widget": "4973e6a0-f1c0", "embed": "m3xvjp5kpc2.662094", "title": "Six of ten names change group between an 8% and a 12% hurdle", "sources": ["supply/power_street/out/book_check.json"], "checked": "WP142"},
+    {"tab": "main", "widget": "843cfdb3-4243", "embed": "m3xvjp5kpc2.747344", "title": "Micron clears 10% only at a guide sum of about $1,240B or more; Nvidia needs about $1,400B", "sources": ["supply/power_street/out/guide_book.json"], "checked": "WP142"},
     {"tab": "main", "widget": "31155356-36b3", "embed": "m3xvjp5kpc2.283898", "title": "Power evidence comes from December to March; the money test in early February", "sources": ["recon/out/recon.json", "recon/out/weights_breakeven.json", "recon/out/capex_guide_reading.json"], "checked": "WP137", "check": "Dates: move a signpost when its date moves."},
     {"tab": "main", "widget": "3754ffeb-c6db", "embed": "m3xvjp5kpc2.349742", "title": "Power binds in 2026; 2027 tilts to chips", "sources": ["model/results/gap_results_v4.json", "recon/out/recon.json"], "checked": "WP111"},
     {"tab": "main", "widget": "299fc087-6921", "embed": "m3xvjp5kpc2.470926", "title": "The larger single shocks take 2027 to a coin flip", "sources": ["supply/screen/out/shocks.json"], "checked": "WP105"},

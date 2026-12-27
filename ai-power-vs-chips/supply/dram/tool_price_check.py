@@ -542,7 +542,7 @@ def main(out_dir):
                   "check's rule (WP48), through the memory balance (WS24/WS25) to Micron's EPS and buyer's return. See "
                   "supply/dram/tool_price_check.py. Model output (E); a check that feeds no model. P50 = the median of "
                   "the draws.",
-        "as_of": "2026-12-21",
+        "as_of": S0["as_of"],               # WP142: the date follows the memory check, whose price it reads
         "basis": {"memory_balance": "supply/dram/build_dram.py on its own seeds (100,000 draws; source changed in memory only: "
                                     "WP125's slip patches and the base path's 2028 fall scaled by F)",
                   "memory_check": "supply/dram/street_check.py with the case's whole balance and the stored cost per bit",
@@ -570,8 +570,8 @@ def main(out_dir):
     # ---- markdown ----
     R = OUT["rule"]
     L = ["# The 2028 DRAM price response to the chip-tool slip (WP126)", "",
-         "Model output (E). As of 2026-12-21. Source: `supply/dram/tool_price_check.py`. WP125's cases "
-         "(`supply/dram/tool_slip_check.md`) with the base 2028 DRAM price let respond to the smaller 2028 surplus.", "",
+         "Model output (E). As of %s. Source: `supply/dram/tool_price_check.py`. WP125's cases " % S0["as_of"]
+         + "(`supply/dram/tool_slip_check.md`) with the base 2028 DRAM price let respond to the smaller 2028 surplus.", "",
          "Rule (signals check, WP48): the fall that clears a 2028 surplus s is s / e at the exit (4Q28 on the 2027 "
          "average). Each 2028 quarter's fall in the base path is scaled by F = 1 - (s_stored - s_case) / (e x X), X "
          "the base path's exit fall. Only the base path responds; the bear and makers' paths and HBM prices stay as "
