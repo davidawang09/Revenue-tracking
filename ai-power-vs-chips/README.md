@@ -4754,6 +4754,176 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Broadcom's annual report: the margin test passes; guarantees capped at $72B and supply bought for its own FY2028 view (WP143; 2026-12-27)
+
+Result [F2]/[E]/[I]: the call does not change and no input of the gap model
+moves (the Broadcom Street file feeds no model). A run of the scheduled task
+took the next due row of the work plan, row 91 (c): Broadcom's FY2026 10-K,
+from search text, for the segment margins (the AI margin should stay inside
+57-63%) and for the size and terms of the residual-value support for the
+Anthropic vehicle. Three results. First, the margin test passes: the full-year
+segment figures give an AI operating margin of 59.5% at the check's other-chip
+margin. Second, the guarantee is capped at $43B (the press had put it at about
+$43.5B), with an estimated peak of $40B in the second quarter of fiscal 2028,
+and Broadcom pays only on a lease default; with an earlier guarantee and loan
+commitments the ceiling is $87.7B, 4.5% of the market value. Third, Broadcom
+has committed to $130.5B of supply ($132M a year before); the FY2028 line
+($96.5B) is 112% of the cost of sales that Broadcom's own FY2028 AI view needs
+and 151% of what our money path needs, so about $25B of it is ahead of need on
+our path. The check keeps its price (the close of 18 December, $391.05); no
+valuation number moves. Broadcom stays "no new long, no short on valuation
+alone" [I].
+
+1. The sources. Two search batches (six searches) late on 2026-12-27, all
+search text [F2]; no page was opened (the SEC's site refuses plain requests
+from this environment). The input file gains 8 sources (33 in all), 2 signals
+(9 in all), a block for the 10-K (`company.fy26_10k`) and the guarantee terms
+(`financing.rvg`). Its date moves to 2026-12-27; its price date stays
+2026-12-18.
+
+2. What the sources give (`supply/power_street/inputs/avgo_street.json`).
+
+| What the sources give | Value | Label |
+|---|---|---|
+| Semiconductor solutions, FY2026 (FY2025) | Revenue $74.9B ($36.9B); operating income $45.7B ($21.2B) | F2 |
+| Infrastructure software, FY2026 (FY2025) | Revenue $31.6B ($27.0B); the search text was cut off before the operating income | F2 |
+| Company operating income, FY2026 (FY2025) | GAAP $54.7B ($25.5B); non-GAAP $71.4B ($42.0B) | F2 |
+| October 2026 guarantee (the Anthropic vehicle) | Five-year leases; cap $43B; estimated peak $40B in the second quarter of fiscal 2028; on a default, 72.5% of what is owed less the rack value; no liability at 1 November (no racks deployed) | F2 |
+| June 2026 guarantee | About $29B; an 85% threshold | F2 (press reports of the filing) |
+| The two guarantees together | A ceiling of $72B; exposure of about $1.5B at 1 November | F2 (a broker's review) |
+| Loan commitments for rack purchases | Up to $15.7B; none drawn at 1 November | F2 |
+| Long-term supply commitments at 1 November 2026 | $130.5B: $27.3B for FY2027, $96.5B for FY2028, $5.8B for FY2029 | F2 |
+| The same at 3 May 2026 | $128.1B: $55.2B for FY2027, $72.9B for FY2028 | F2 |
+| Performance obligations (contracted future sales) | $186.0B | F2 |
+| Concentration | One distributor 49% of revenue (32% in FY2025); top five end customers about 50% (about 40%) | F2 |
+
+3. The margin test [E] (`avgo_check.json`: `annual_report.segment`). The check
+splits the segment into AI and other chips. With the other chips at the margin
+that the check already uses (66.27%, from the Q4 figures), the full-year
+segment figures give an AI margin of (45.688 - 0.6627 x 16.897) / 58.0 = 59.5%.
+That is inside the 57-63% that the Q4 figures allow, so the row's test passes
+and the rent model's margin now (60%) stands. With the other chips at 50-80%
+the full-year figures allow 55.5-64.2%: a wider band than Q4's, because other
+chips were 23% of the segment in the year and 16% in Q4. The segment margin was
+61.0% in FY2026 (57.6% in FY2025; 61% in Q4). The software margin for the year
+is by difference (the company's non-GAAP operating income less the
+semiconductor segment's): 81.3% (76.8% in FY2025; 83% reported for Q4).
+
+4. The guarantees [F2]/[E] (`annual_report.guarantees`). Broadcom pays only if
+the lessee defaults: 72.5% of the lease amounts still owed, less what the racks
+fetch on a re-lease or sale. If the estimated peak ($40B) is 72.5% of what is
+then owed, the amounts owed at the peak are $55.2B, and the cost on a default
+is as in the table. The caps are small against the market value ($1,928B): the
+October cap 2.2%, the two caps 3.7%, and 4.5% with the loan commitments.
+
+| The racks fetch (share of what is owed) | Broadcom's cost at the peak | Share of the market value |
+|---|---|---|
+| 0% | $40.0B | 2.1% |
+| 25% | $26.2B | 1.4% |
+| 50% | $12.4B | 0.6% |
+| 72.5% or more | $0 | 0% |
+
+5. The supply commitments [F2]/[E] (`annual_report.supply_commitments`).
+$130.5B at 1 November 2026, 2.9 times the free cash flow of FY2026 ($45.3B).
+The table puts the FY2028 line ($96.5B) against the FY2028 AI revenue of each
+path, and against the segment's cost of sales (AI plus other chips) at the Q4
+cost share (35% of revenue). The line fits Broadcom's view at a cost share of
+39%, which agrees in direction with the Q1 FY2027 gross-margin guide (about
+71%, from 73%). So the commitments are sized for Broadcom's view and not for
+our path [I]. "Ahead of need" is the part of the line that a path does not need
+if the line is sized for the view.
+
+| FY2028 path | AI revenue | Line / AI revenue | Line / cost of sales | Cost share at which equal | Ahead of need |
+|---|---|---|---|---|---|
+| Broadcom's September view | $230B | 42% | 112% | 39% | $0 |
+| Our money path, P90 | $203B | 48% | 126% | 44% | $11B |
+| Our money path, P50 | $166B | 58% | 151% | 53% | $25B |
+| Our money path, P10 | $134B | 72% | 183% | 64% | $38B |
+
+Two more points. (a) Between 3 May and 1 November the FY2027 line fell from
+$55.2B to $27.3B and the FY2028 line rose from $72.9B to $96.5B, while the two
+years together went from $128.1B to $123.8B. The FY2027 line went from 44% to
+22% of the FY2027 AI revenue on our path. The simplest reading is that supply
+moved from FY2027 into FY2028 [I]; but Broadcom raised its FY2027 AI outlook to
+$125B (from $115B) on 9 December, so the move does not show in its own sales
+view, and we do not know the cause. (b) The commitments support $373B of sales
+at a 35% cost share and $334B at 39%: 2.0 and 1.8 times the contracted future
+sales ($186.0B for the whole company). On these figures Broadcom, and not its
+customers, carries the difference, unless the supply contracts can be cancelled
+or customers back them in another way [I].
+
+6. What it means [I]. (a) The check's AI margin stands. (b) The guarantee is a
+put on rack values that Broadcom has written: it costs nothing while the lessee
+pays, and $12.4B on a default if the racks fetch half of what is owed. Our
+credit map has Nvidia at up to $9.5B of guarantees and $32-36B of backstopped
+commitments; Broadcom's two caps ($72B) are larger than those two together
+(Nvidia's memoranda for platform support are not firm and are not counted). (c)
+The supply commitments show who carries the 2028 gap between our path ($166B)
+and Broadcom's view ($230B): if we are right, the gap shows at Broadcom as
+supply ahead of need, not only as lower sales. (d) Both costs fall in the
+worlds where money caps chips, and neither is in the value. They add to the
+reasons for no new long; they are too small against a market value of $1,928B
+to make a short on their own. The tests: the Q2 FY2027 AI guide (early March
+2027) and the FY2028 supply line in the next quarterly report.
+
+7. Limits. All figures are search text; no page was opened. The software
+segment's operating income was cut off. The June guarantee, the combined
+ceiling, the exposure at the year-end and the loan commitments come from press
+reports of the filings, not from the filings' own text. The search text does
+not say what the supply commitments buy, how firm they are, or why the FY2027
+line fell. The filing date (16 December) rests on one summary. The cost at the
+peak assumes that the estimated peak is the guaranteed share of what is then
+owed, before the rack value. The credit map's exposure list does not yet carry
+Broadcom's guarantees; they go in with the next credit package (row 161 (f)).
+
+8. One correction. The database tab's row for the raw check showed 231
+edge-scan candidate lines. The stored scan had 234 since WP142: in that package
+the last scan ran after the row was checked. The row now shows 236, and the
+edge scan now runs before the last database compare.
+
+Checks. (1) `avgo_check.py` ran twice and gave the same output files; its 35
+checks pass (25 before). A leaf-by-leaf compare with the output of before: 939
+leaves, none gone, 5 changed (the date and four texts on the financing), 199
+new; no valuation leaf moved. `book_check.py` and `guide_book.py` ran on the
+new output and gave the same files as before, and `docgen/book_charts_check.py`
+finds 0 differences in 4 charts.
+
+(2) Scans on the exports (main rev 1666, database rev 479; the other tabs did
+not change): the call table has no bad row; the database compare shows the 19
+known rows; the totals scan gives ok 39, rounding 24, explained 38, not a sum
+27, by hand 0, as before; the chart scan in auto mode reads 69 charts (38 with
+a changed source) and 2,367 decimal values, has no hit and finds no value
+outside its sources; the edge scan has 1,275 edge shares in 79 files and 236
+candidate lines (234 before; the 2 new lines are the new annual-report bullet
+in the main tab and in the report, whose 66%, 77% and 84% are the other-chip
+margin and the two AI shares); the past-date scan has 117 candidates (116
+before; the new one is a past price date); the share-move scan against ad69a92,
+run before the commit, lists no moved share; the stale-number scan on the main,
+rent and database tabs, the registry and the input file has no hit, and a
+keyword search over the exports, the report, the hand-kept inputs and the
+registry found no old value.
+
+(3) The report has 88 pages (87 before), no overflow at phone width and no
+console error; its diff against the report of before has 9 spots, all in the
+Broadcom texts. The catalog chain gives 73 assets, 431 files, 58 ledger rows
+and 0 problems. No full rebuild check in this package: the changed script is a
+leaf check, and the weekly check is due from 2026-12-29 12:00 UTC.
+
+Files: `supply/power_street/inputs/avgo_street.json` (hand-kept);
+`supply/power_street/avgo_check.py` and `docgen/gen_summary_report.py`
+(changed); `supply/power_street/out/avgo_check.json` and `.md`; the registry,
+the catalog, the edge-scan record and the summary report.
+
+Sources:
+https://www.crowdfundedwealth.com/articles/broadcom-avgo-10-k-fiscal-2026-vmware-ai-revenue-customers-debt [F2] (search text)
+https://fourweekmba.com/ai-broadcoms-ai-rack-backstop-can-reach-43b-1-8x-its-cash/ [F2] (search text)
+https://fourweekmba.com/ai-broadcoms-ai-rack-guarantee-could-hit-28b-up-from-1-5b/ [F2] (search text)
+https://fourweekmba.com/ai-broadcoms-long-term-supply-orders-130b-up-from-132m/ [F2] (search text)
+https://fourweekmba.com/ai-one-distributor-took-49-of-broadcoms-sales-up-from-32/ [F2] (search text)
+https://www.neoteo.com/en/broadcoms-63-billion-anthropic-deal-carries-an-estimated-43-billion-contingent-peak-exposure [F2] (search text)
+https://www.proactiveinvestors.com/companies/news/1103783 [F2] (search text)
+https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000094/avgo-20261101.htm [F2] (search text)
+
 ### Micron after its results: the price is the close of 24 December, and the weighted return is below the hurdle (WP142; 2026-12-27)
 
 Result [F2]/[E]/[I]: the call does not change and no input of the gap model

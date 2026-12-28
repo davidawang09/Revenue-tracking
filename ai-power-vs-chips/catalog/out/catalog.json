@@ -3107,12 +3107,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 442588,
+   "bytes": 443522,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 234
+    "rebuild/out/edge_scan.json::candidates": 236
    },
    "last_commit": "2026-12-27",
    "access_check": null
@@ -4228,11 +4228,11 @@
   },
   {
    "id": "avgo_street_check",
-   "ws": "WP73, WP78, WP79",
-   "title": "Broadcom: what the share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (as of 2026-12-19)",
+   "ws": "WP73, WP78, WP79, WP143",
+   "title": "Broadcom: what the share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (price of 2026-12-18; inputs as of 2026-12-27)",
    "side": "chips",
    "link": "custom-chip design partners (custom_asic)",
-   "record": "path (9: our money path at P10, P50 and P90 of the served buyers' custom-chip spend; the rent model's link path; the four worlds of the reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom spend) x year (2027-2030, five fade years, then a perpetuity): AI revenue, AI operating margin (normal + the rent model's excess margin), other semiconductors and software, owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 AI excess margin kept after 2030), with and without the fade, the k that the price pays for at a 10% cost of equity and the steady AI margin it means; the parts of the price (normal business, 2027-2030 AI rent, AI rent after 2030); calendar-2027 and 2028 EPS and P/E against the Street's FY2027 EPS and Broadcom's FY2028 view; a grid (cost of equity, growth, normal margin, cash conversion, price); the AI margin that the reported segment margin allows; reading rules for the Q2 FY2027 AI guide (early March 2027) and the FY2028 AI view; the vendor financing for Anthropic; signals (7); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle on each path (k = 0 and k = 1), their world-weighted mean and the worst world; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year on the P50 path (k = 0 and k = 1)",
+   "record": "path (9: our money path at P10, P50 and P90 of the served buyers' custom-chip spend; the rent model's link path; the four worlds of the reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom spend) x year (2027-2030, five fade years, then a perpetuity): AI revenue, AI operating margin (normal + the rent model's excess margin), other semiconductors and software, owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 AI excess margin kept after 2030), with and without the fade, the k that the price pays for at a 10% cost of equity and the steady AI margin it means; the parts of the price (normal business, 2027-2030 AI rent, AI rent after 2030); calendar-2027 and 2028 EPS and P/E against the Street's FY2027 EPS and Broadcom's FY2028 view; a grid (cost of equity, growth, normal margin, cash conversion, price); the AI margin that the reported segment margin allows; reading rules for the Q2 FY2027 AI guide (early March 2027) and the FY2028 AI view; the vendor financing for Anthropic; signals (9); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle on each path (k = 0 and k = 1), their world-weighted mean and the worst world; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year on the P50 path (k = 0 and k = 1); WP143 (2026-12-27): the FY2026 10-K, from search text: the full-year segment margins and the AI margin that they give at the check's other-semiconductor margin; the terms of the residual-value guarantees (the caps against the market value; the cost at the estimated peak by rack value); the long-term supply commitments by year against the FY2028 AI revenue of each path, the segment's cost of sales, the performance obligations and the free cash flow. None of it enters the value",
    "count": [
     "supply/power_street/inputs/avgo_street.json::sources",
     "supply/power_street/inputs/avgo_street.json::signals",
@@ -4244,13 +4244,13 @@
     "supply/power_street/out/avgo_check.json",
     "supply/power_street/out/avgo_check.md"
    ],
-   "source": "Broadcom's Q4 FY2026 results, segment margins, balance sheet and Q1 FY2027 guide (9 December 2026), its FY2027 AI outlook and its September FY2028 view, the 18 December close, the Street's FY2027 EPS and targets after the results, and the October 2026 financing vehicle for Anthropic, as search snippets (Broadcom, SEC 8-K, PR Newswire, TelecomTV, Benzinga, Yahoo Finance, FourWeekMBA, guptadeepak.com, GuruFocus, Futurum, The Next Platform, Dataconomy, Crypto Briefing, AI Stock Wire, Stock Analysis, Chip Dispatch, Stocktwits, TechFlow Post, Investing.com, InvestTimes); the money model (vendor lens) and the rent model (custom-chip link, worlds)",
+   "source": "Broadcom's Q4 FY2026 results, segment margins, balance sheet and Q1 FY2027 guide (9 December 2026), its FY2027 AI outlook and its September FY2028 view, the 18 December close, the Street's FY2027 EPS and targets after the results, the October 2026 financing vehicle for Anthropic, and the FY2026 10-K (segment note, residual-value guarantees, long-term supply commitments, performance obligations, customer concentration; read on 2026-12-27), as search snippets (Broadcom, SEC 8-K, PR Newswire, TelecomTV, Benzinga, Yahoo Finance, FourWeekMBA, guptadeepak.com, GuruFocus, Futurum, The Next Platform, Dataconomy, Crypto Briefing, AI Stock Wire, Stock Analysis, Chip Dispatch, Stocktwits, TechFlow Post, Investing.com, InvestTimes, Crowdfunded Wealth, Proactive, Neoteo); the money model (vendor lens) and the rent model (custom-chip link, worlds)",
    "source_type": "company results and guides, filings, press, quote and estimate pages; model outputs",
    "host": "search snippets (no page opened in full)",
    "access": "session",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-27",
    "label": "F2 / E / S",
-   "gap": "No price feed: the close of 18 December 2026 from quote pages. The diluted share count (4,930 million) is our estimate from reported net income and EPS. The segment margins come from summaries of the release, not the release itself. The Street's FY2028 EPS is Broadcom's own September view; the FY2027 EPS figures are from two banks. The cost of equity (9-11%), growth (1-3%), cash conversion (0.72-0.88), the five-year fade and the stub cash are estimates; the rent model's margin path is P50 only. The residual-value support for the Anthropic vehicle is not valued.",
+   "gap": "No price feed: the close of 18 December 2026 from quote pages. The diluted share count (4,930 million) is our estimate from reported net income and EPS. The segment margins come from summaries of the release, not the release itself. The Street's FY2028 EPS is Broadcom's own September view; the FY2027 EPS figures are from two banks. The cost of equity (9-11%), growth (1-3%), cash conversion (0.72-0.88), the five-year fade and the stub cash are estimates; the rent model's margin path is P50 only. The FY2026 10-K was read from search text only (no page opened): the software segment's operating income was cut off, so the software margin for the year is by difference; the text does not say what the supply commitments buy, how firm they are, or why the FY2027 line fell between May and November. The June 2026 guarantee, the combined ceiling and the loan commitments come from press reports of the filings. The residual-value guarantees and the supply commitments are not valued.",
    "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Broadcom section, position table and seventy-seventh change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns, (WP78) its entry levels and (WP79) its levels at 8-12%",
    "files": [
     {
@@ -4271,10 +4271,10 @@
     }
    ],
    "n_files": 4,
-   "bytes": 113911,
+   "bytes": 156771,
    "record_counts": {
-    "supply/power_street/inputs/avgo_street.json::sources": 25,
-    "supply/power_street/inputs/avgo_street.json::signals": 7,
+    "supply/power_street/inputs/avgo_street.json::sources": 33,
+    "supply/power_street/inputs/avgo_street.json::signals": 9,
     "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
    },
    "last_commit": "2026-12-20",

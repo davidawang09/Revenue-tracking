@@ -35,6 +35,12 @@ Method
      margin, cash conversion and price; (e) reading rules: the Q2 FY2027 AI revenue guide (early March 2027) that each
      2027 path needs, and the FY2028 AI view that our 2028 path means against the $230B of September.
 
+  5. WP143 (2026-12-27): the FY2026 10-K, from search text (F2). The check reads the full-year segment figures (the
+     AI margin that they give at this check's other-semiconductor margin, and the band that they allow), the terms
+     of the residual-value guarantees (their caps against the market value; the cost at the estimated peak for a
+     range of rack values), and the long-term supply commitments against the FY2028 AI revenue of each path. None of
+     this enters the value: the returns, k and the levels do not read it.
+
 Labels: inputs carry their own labels in avgo_street.json (F2, E, S); every number computed here is E.
 Reads: supply/power_street/inputs/avgo_street.json; supply/rent/inputs/rent_inputs.json;
 supply/rent/out/rent_balance.json; supply/money/out/money_balance.json.
@@ -457,6 +463,212 @@ def usd(x):
     return "$" + hu(x, 0)
 
 
+# ------------------------------------------------------------------ WP143: the FY2026 10-K (search text, F2)
+# Nothing below enters the value. The full-year segment figures test the AI margin (work-plan row 91 (c): it should
+# stay inside the band that the Q4 figures allow); the guarantee terms and the supply commitments size two costs that
+# Broadcom carries in the worlds where money caps chips.
+TK, FY26, FIN = CO["fy26_10k"], CO["fy26"], S["financing"]
+OCT, JUN = FIN["rvg"]["october_2026"], FIN["rvg"]["june_2026"]
+FY_NAI = TK["semis_revenue_b"] - FY26["ai_revenue_b"]               # other semiconductors in FY2026
+FY_SEMIS_M = TK["semis_operating_income_b"] / TK["semis_revenue_b"]
+FY25_SEMIS_M = TK["fy25"]["semis_operating_income_b"] / TK["fy25"]["semis_revenue_b"]
+FY_SW_OI = TK["non_gaap_operating_income_b"] - TK["semis_operating_income_b"]       # by difference (E)
+FY_SW_M = FY_SW_OI / TK["software_revenue_b"]
+FY25_SW_M = (TK["fy25"]["non_gaap_operating_income_b"] - TK["fy25"]["semis_operating_income_b"]) / TK["fy25"]["software_revenue_b"]
+AI_SHARE = {"q4": Q4["ai_revenue_b"] / Q4["semis_revenue_b"], "fy26": FY26["ai_revenue_b"] / TK["semis_revenue_b"]}
+
+
+def fy_m_ai_for(m_nai):
+    """AI operating margin that, with this other-semiconductor margin, gives the FY2026 segment operating income."""
+    return (TK["semis_operating_income_b"] - m_nai * FY_NAI) / FY26["ai_revenue_b"]
+
+
+FY_AI_AT_MNAI = fy_m_ai_for(M_NAI)
+FY_AI_BAND = [fy_m_ai_for(0.80), fy_m_ai_for(0.50)]
+
+RVG_CAPS = OCT["cap_b"] + JUN["cap_b"]
+CREDIT_CEILING = RVG_CAPS + FIN["rvg"]["secured_loan_commitments_b"]
+RVG_SHARE = {"october_cap": OCT["cap_b"] / M, "october_peak": OCT["peak_b"] / M, "two_caps": RVG_CAPS / M,
+             "with_loans": CREDIT_CEILING / M}
+OWED_AT_PEAK = OCT["peak_b"] / OCT["share_of_lease_owed"]            # lease amounts still owed when the liability peaks
+RACK_VALUES = (0.0, 0.25, 0.5, OCT["share_of_lease_owed"])           # what the racks fetch, as a share of what is owed
+RVG_COST = {"%g" % x: max(0.0, OCT["peak_b"] - x * OWED_AT_PEAK) for x in RACK_VALUES}
+
+SC = TK["supply_commitments_b"]
+SC_YEARS = SC["fy2027"] + SC["fy2028"] + SC["fy2029"]
+SC_MOVE = {y_: SC[y_] - SC["at_2026_05_03"][y_] for y_ in ("fy2027", "fy2028")}
+SEMIS_COST_SHARE = 1 - Q4["semis_gross_margin"]                       # the segment's cost of sales over revenue, Q4 (F2)
+SC_OVER_AI = {n_: SC["fy2028"] / v_ for n_, v_ in FY28.items()}
+SC_OVER_COST = {n_: SC["fy2028"] / (SEMIS_COST_SHARE * (v_ + NAI0)) for n_, v_ in FY28.items()}
+SC_COST_SHARE = {n_: SC["fy2028"] / (v_ + NAI0) for n_, v_ in FY28.items()}
+# If the FY2028 line is sized for Broadcom's own FY2028 view, the part of it that a lower path does not need:
+SC_AHEAD = {n_: SC["fy2028"] * (1 - (FY28[n_] + NAI0) / (FY28["broadcom_view"] + NAI0))
+            for n_ in ("money_p10", "money", "money_p90")}
+SC_TWO_YEARS = {"at_2026_05_03": SC["at_2026_05_03"]["fy2027"] + SC["at_2026_05_03"]["fy2028"],
+                "at_2026_11_01": SC["fy2027"] + SC["fy2028"]}
+FY27_AI = {"money": RULE["money"]["fy2027_ai_b"], "broadcom_outlook": CO["fy27_ai_outlook_b"]["value"]}
+SC_FY27_OVER_AI = {"at_2026_05_03": {n_: SC["at_2026_05_03"]["fy2027"] / v_ for n_, v_ in FY27_AI.items()},
+                   "at_2026_11_01": {n_: SC["fy2027"] / v_ for n_, v_ in FY27_AI.items()}}
+# Sales that the whole of the commitments supports, at the Q4 cost share and at the share that fits Broadcom's view,
+# against the contracted future sales (performance obligations), and the commitments against FY2026 free cash flow.
+SC_SALES = {"q4_cost_share": SC["total"] / SEMIS_COST_SHARE, "fit_cost_share": SC["total"] / SC_COST_SHARE["broadcom_view"]}
+SC_SALES_OVER_RPO = {k_: v_ / TK["performance_obligations_b"] for k_, v_ in SC_SALES.items()}
+SC_OVER_FCF = {"total": SC["total"] / FY26["fcf_b"], "fy2028": SC["fy2028"] / FY26["fcf_b"]}
+
+check("WP143: the FY2026 and FY2025 segment revenues add up to the company's revenue",
+      abs(TK["semis_revenue_b"] + TK["software_revenue_b"] - FY26["revenue_b"]) < 0.002
+      and abs(TK["fy25"]["semis_revenue_b"] + TK["fy25"]["software_revenue_b"] - TK["fy25"]["revenue_b"]) < 0.002,
+      [r(TK["semis_revenue_b"] + TK["software_revenue_b"], 3), FY26["revenue_b"]])
+check("WP143: the FY2026 segment margin is within 1 point of the Q4 margin that the check uses",
+      abs(FY_SEMIS_M - Q4["semis_operating_margin"]) < 0.01, [r(FY_SEMIS_M, 4), Q4["semis_operating_margin"]])
+check("WP143 (row 91 (c)): at this check's other-semiconductor margin the full-year figures give an AI margin inside "
+      "the band that the Q4 figures allow", AI_BAND[0] <= FY_AI_AT_MNAI <= AI_BAND[1],
+      {"ai_margin_fy26": r(FY_AI_AT_MNAI, 4), "q4_band": [r(AI_BAND[0], 4), r(AI_BAND[1], 4)]})
+check("WP143: the rent model's AI margin now (P10-P90) lies inside what the FY2026 segment margin allows for other "
+      "semiconductors at 50-80%", FY_AI_BAND[0] - 1e-9 <= M_NOW_RANGE[0] and M_NOW_RANGE[1] <= FY_AI_BAND[1] + 1e-9,
+      {"margin_now": PART["margin_now"], "allowed_fy26": [r(FY_AI_BAND[0], 4), r(FY_AI_BAND[1], 4)]})
+check("WP143: the software margin by difference rises from FY2025 to FY2026 and stays below the Q4 margin",
+      FY25_SW_M < FY_SW_M < M_SW, [r(FY25_SW_M, 4), r(FY_SW_M, 4), M_SW])
+check("WP143: the October guarantee's estimated peak is not above its cap, and the cap is not above the first-lien "
+      "part that the press reported", OCT["peak_b"] <= OCT["cap_b"] <= FIN["first_lien_b"],
+      [OCT["peak_b"], OCT["cap_b"], FIN["first_lien_b"]])
+check("WP143: the two caps add to the combined ceiling that the press reported",
+      abs(RVG_CAPS - FIN["rvg"]["combined_cap_b"]) < 0.05, [RVG_CAPS, FIN["rvg"]["combined_cap_b"]])
+check("WP143: the supply-commitment year lines add to the total within $1B, and May's two lines to May's total",
+      0 <= SC["total"] - SC_YEARS < 1.0
+      and abs(SC["at_2026_05_03"]["fy2027"] + SC["at_2026_05_03"]["fy2028"] - SC["at_2026_05_03"]["total"]) < 0.05,
+      [r(SC_YEARS, 3), SC["total"]])
+check("WP143: our P10-P90 FY2028 paths lie below Broadcom's FY2028 view, so the supply ahead of need is positive on "
+      "each and falls from P10 to P90", SC_AHEAD["money_p10"] > SC_AHEAD["money"] > SC_AHEAD["money_p90"] > 0,
+      {k_: r(v_, 2) for k_, v_ in SC_AHEAD.items()})
+check("WP143: the cost at the estimated peak falls to zero when the racks fetch the guaranteed share",
+      abs(RVG_COST["%g" % OCT["share_of_lease_owed"]]) < 1e-9 and abs(RVG_COST["0"] - OCT["peak_b"]) < 1e-9,
+      {k_: r(v_, 2) for k_, v_ in RVG_COST.items()})
+
+AR_OUT = {
+    "_about": "WP143: the FY2026 10-K, from search text (inputs F2 in avgo_street.json: company.fy26_10k and "
+              "financing.rvg). Every ratio here is E. Nothing here enters the value, the returns, k or the levels.",
+    "segment": {"semis_margin": {"fy25": r(FY25_SEMIS_M, 4), "fy26": r(FY_SEMIS_M, 4), "q4_fy26": Q4["semis_operating_margin"]},
+                "software_operating_income_by_difference_b": r(FY_SW_OI, 3),
+                "software_margin_by_difference": {"fy25": r(FY25_SW_M, 4), "fy26": r(FY_SW_M, 4), "q4_fy26": M_SW},
+                "other_semis_b": r(FY_NAI, 3), "ai_share_of_semis": {k_: r(v_, 4) for k_, v_ in AI_SHARE.items()},
+                "ai_margin_at_other_semis_margin": r(FY_AI_AT_MNAI, 4), "other_semis_margin_used": r(M_NAI, 4),
+                "ai_margin_allowed_fy26": [r(FY_AI_BAND[0], 4), r(FY_AI_BAND[1], 4)],
+                "ai_margin_allowed_q4": [r(AI_BAND[0], 4), r(AI_BAND[1], 4)]},
+    "guarantees": {"caps_b": r(RVG_CAPS, 1), "credit_ceiling_b": r(CREDIT_CEILING, 1),
+                   "share_of_market_value": {k_: r(v_, 4) for k_, v_ in RVG_SHARE.items()},
+                   "owed_at_peak_b": r(OWED_AT_PEAK, 2),
+                   "cost_at_peak_b_by_rack_value": {k_: r(v_, 2) for k_, v_ in RVG_COST.items()},
+                   "cost_at_peak_over_market_value": {k_: r(v_ / M, 4) for k_, v_ in RVG_COST.items()},
+                   "basis": "Cost at the estimated peak of the October guarantee = the peak less the rack value, where "
+                            "the rack value is a share of the lease amounts still owed (the peak / 72.5%). It is owed "
+                            "only if the lessee defaults."},
+    "supply_commitments": {"years_sum_b": r(SC_YEARS, 3), "move_since_2026_05_03_b": {k_: r(v_, 1) for k_, v_ in SC_MOVE.items()},
+                           "fy2028_ai_revenue_b": {n_: r(v_, 1) for n_, v_ in FY28.items()},
+                           "fy2028_over_ai_revenue": {n_: r(v_, 4) for n_, v_ in SC_OVER_AI.items()},
+                           "semis_cost_share_q4": r(SEMIS_COST_SHARE, 4),
+                           "fy2028_over_segment_cost_of_sales": {n_: r(v_, 4) for n_, v_ in SC_OVER_COST.items()},
+                           "cost_share_at_which_equal": {n_: r(v_, 4) for n_, v_ in SC_COST_SHARE.items()},
+                           "ahead_of_need_if_sized_for_the_view_b": {n_: r(v_, 2) for n_, v_ in SC_AHEAD.items()},
+                           "two_years_b": {k_: r(v_, 3) for k_, v_ in SC_TWO_YEARS.items()},
+                           "fy2027_ai_revenue_b": {n_: r(v_, 1) for n_, v_ in FY27_AI.items()},
+                           "fy2027_over_ai_revenue": {d_: {n_: r(v_, 4) for n_, v_ in x_.items()} for d_, x_ in SC_FY27_OVER_AI.items()},
+                           "sales_supported_b": {k_: r(v_, 1) for k_, v_ in SC_SALES.items()},
+                           "sales_supported_over_performance_obligations": {k_: r(v_, 3) for k_, v_ in SC_SALES_OVER_RPO.items()},
+                           "over_fy2026_free_cash_flow": {k_: r(v_, 3) for k_, v_ in SC_OVER_FCF.items()},
+                           "basis": "The FY2028 line of the long-term supply commitments over the FY2028 AI revenue of "
+                                    "each path, and over the segment's cost of sales (AI + other semiconductors, at the "
+                                    "Q4 FY2026 cost share). The search text does not say what the commitments buy."},
+}
+AR_DISPLAY = {
+    "semis_margin_pct": {"fy25": r(100 * FY25_SEMIS_M, 1), "fy26": r(100 * FY_SEMIS_M, 1)},
+    "software_margin_pct": {"fy25": r(100 * FY25_SW_M, 1), "fy26": r(100 * FY_SW_M, 1)},
+    "ai_share_of_semis_pct": {k_: r(100 * v_, 0) for k_, v_ in AI_SHARE.items()},
+    "ai_margin_at_other_semis_margin_pct": r(100 * FY_AI_AT_MNAI, 1),
+    "ai_margin_allowed_fy26_pct": [r(100 * FY_AI_BAND[0], 1), r(100 * FY_AI_BAND[1], 1)],
+    "rvg_caps_b": r(RVG_CAPS, 0), "credit_ceiling_b": r(CREDIT_CEILING, 1),
+    "rvg_share_of_market_value_pct": {k_: r(100 * v_, 1) for k_, v_ in RVG_SHARE.items()},
+    "owed_at_peak_b": r(OWED_AT_PEAK, 1),
+    "rvg_cost_at_peak_b": {k_: r(v_, 1) for k_, v_ in RVG_COST.items()},
+    "rvg_cost_at_peak_pct_of_market_value": {k_: r(100 * v_ / M, 1) for k_, v_ in RVG_COST.items()},
+    "commitments_move_b": {k_: r(v_, 1) for k_, v_ in SC_MOVE.items()},
+    "commitments_fy2028_over_ai_pct": {n_: r(100 * v_, 0) for n_, v_ in SC_OVER_AI.items()},
+    "semis_cost_share_pct": r(100 * SEMIS_COST_SHARE, 0),
+    "commitments_fy2028_over_cost_pct": {n_: r(100 * v_, 0) for n_, v_ in SC_OVER_COST.items()},
+    "cost_share_at_which_equal_pct": {n_: r(100 * v_, 0) for n_, v_ in SC_COST_SHARE.items()},
+    "commitments_ahead_of_need_b": {n_: r(v_, 0) for n_, v_ in SC_AHEAD.items()},
+    "commitments_two_years_b": {k_: r(v_, 1) for k_, v_ in SC_TWO_YEARS.items()},
+    "commitments_fy2027_over_ai_pct": {d_: {n_: r(100 * v_, 0) for n_, v_ in x_.items()} for d_, x_ in SC_FY27_OVER_AI.items()},
+    "sales_supported_b": {k_: r(v_, 0) for k_, v_ in SC_SALES.items()},
+    "sales_supported_over_performance_obligations_x": {k_: r(v_, 1) for k_, v_ in SC_SALES_OVER_RPO.items()},
+    "commitments_over_fcf_x": {k_: r(v_, 1) for k_, v_ in SC_OVER_FCF.items()},
+}
+
+
+def annual_report_md():
+    """The markdown lines of the 10-K block (called after the formatters are defined)."""
+    sm = lambda x: ("+" if x >= 0 else "-") + "$" + hu(abs(x), 1) + "B"
+    return [
+        "## The FY2026 10-K (WP143; inputs from search text, F2; the ratios are E)", "",
+        "| Segment | FY2025 revenue | FY2025 operating margin | FY2026 revenue | FY2026 operating margin |",
+        "|---|---|---|---|---|",
+        "| Semiconductor solutions | %s | %s | %s | %s |" % (
+            b(TK["fy25"]["semis_revenue_b"], 1), pct(FY25_SEMIS_M, 1), b(TK["semis_revenue_b"], 1), pct(FY_SEMIS_M, 1)),
+        "| Infrastructure software (operating income by difference, E) | %s | %s | %s | %s |" % (
+            b(TK["fy25"]["software_revenue_b"], 1), pct(FY25_SW_M, 1), b(TK["software_revenue_b"], 1), pct(FY_SW_M, 1)),
+        "",
+        "- AI was %s of the segment in FY2026 and %s in Q4. At the other-semiconductor margin of this check (%s) the "
+        "full-year figures give an AI margin of %s, inside the %s-%s that the Q4 figures allow. For other "
+        "semiconductors at 50-80%% the full-year figures allow %s-%s." % (
+            pct(AI_SHARE["fy26"], 0), pct(AI_SHARE["q4"], 0), pct(M_NAI, 0), pct(FY_AI_AT_MNAI, 1), pct(AI_BAND[0], 0),
+            pct(AI_BAND[1], 0), pct(FY_AI_BAND[0], 1), pct(FY_AI_BAND[1], 1)),
+        "- Long-term supply commitments: %s at 1 November 2026: %s for FY2027 (%s since 3 May), %s for FY2028 (%s) and "
+        "%s for FY2029. The FY2028 line is %s of Broadcom's FY2028 AI view (%s) and %s of our money path (%s; %s at "
+        "P10 and %s at P90)." % (
+            b(SC["total"], 1), b(SC["fy2027"], 1), sm(SC_MOVE["fy2027"]), b(SC["fy2028"], 1), sm(SC_MOVE["fy2028"]),
+            b(SC["fy2029"], 1), pct(SC_OVER_AI["broadcom_view"], 0), b(FY28["broadcom_view"]), pct(SC_OVER_AI["money"], 0),
+            b(FY28["money"]), pct(SC_OVER_AI["money_p10"], 0), pct(SC_OVER_AI["money_p90"], 0)),
+        "- At the segment's Q4 cost share (%s of revenue) the FY2028 line is %s of the segment's cost of sales on "
+        "Broadcom's view and %s on our money path. It equals the cost of sales at a cost share of %s (the view) or %s "
+        "(our path)." % (
+            pct(SEMIS_COST_SHARE, 0), pct(SC_OVER_COST["broadcom_view"], 0), pct(SC_OVER_COST["money"], 0),
+            pct(SC_COST_SHARE["broadcom_view"], 0), pct(SC_COST_SHARE["money"], 0)),
+        "- If the FY2028 line is sized for Broadcom's view, then on our money path %s of it is ahead of need (%s at "
+        "P90, %s at P10). The FY2027 and FY2028 lines together were %s at 3 May and %s at 1 November; the FY2027 line "
+        "went from %s to %s of the FY2027 AI revenue on our money path (%s). The whole of the commitments is %sx the "
+        "FY2026 free cash flow (%s). It supports %s of sales at a cost share of %s and %s at %s: %sx and %sx the "
+        "performance obligations." % (
+            b(SC_AHEAD["money"]), b(SC_AHEAD["money_p90"]), b(SC_AHEAD["money_p10"]),
+            b(SC_TWO_YEARS["at_2026_05_03"], 1), b(SC_TWO_YEARS["at_2026_11_01"], 1),
+            pct(SC_FY27_OVER_AI["at_2026_05_03"]["money"], 0), pct(SC_FY27_OVER_AI["at_2026_11_01"]["money"], 0),
+            b(FY27_AI["money"], 1), hu(SC_OVER_FCF["total"], 1), b(FY26["fcf_b"], 1), b(SC_SALES["q4_cost_share"]),
+            pct(SEMIS_COST_SHARE, 0), b(SC_SALES["fit_cost_share"]), pct(SC_COST_SHARE["broadcom_view"], 0),
+            hu(SC_SALES_OVER_RPO["q4_cost_share"], 1), hu(SC_SALES_OVER_RPO["fit_cost_share"], 1)),
+        "- Performance obligations (contracted future sales): %s. One distributor: %s of revenue (%s in FY2025); the "
+        "top five end customers: about %s (about %s)." % (
+            b(TK["performance_obligations_b"], 1), pct(TK["concentration"]["one_distributor_share"], 0),
+            pct(TK["concentration"]["one_distributor_share_fy25"], 0),
+            pct(TK["concentration"]["top_five_end_customers_share"], 0),
+            pct(TK["concentration"]["top_five_end_customers_share_fy25"], 0)),
+        ""]
+
+
+def guarantees_md():
+    rv = ["%g" % x for x in RACK_VALUES]
+    return [
+        "- The October guarantee's cap (%s) is %s of the market value; the two caps (%s) are %s; with the loan "
+        "commitments (%s) %s." % (
+            b(OCT["cap_b"]), pct(RVG_SHARE["october_cap"], 1), b(RVG_CAPS), pct(RVG_SHARE["two_caps"], 1),
+            b(CREDIT_CEILING, 1), pct(RVG_SHARE["with_loans"], 1)),
+        "- At the estimated peak (%s) the lease amounts still owed are about %s (the peak / %s). On a default "
+        "Broadcom pays %s if the racks fetch nothing, %s if they fetch 25%% of what is owed, %s at 50%%, and nothing at "
+        "%s or more (%s, %s, %s and 0%% of the market value)." % (
+            b(OCT["peak_b"]), b(OWED_AT_PEAK, 1), pct(OCT["share_of_lease_owed"], 1), b(RVG_COST[rv[0]], 1),
+            b(RVG_COST[rv[1]], 1), b(RVG_COST[rv[2]], 1), pct(OCT["share_of_lease_owed"], 1),
+            pct(RVG_COST[rv[0]] / M, 1), pct(RVG_COST[rv[1]] / M, 1), pct(RVG_COST[rv[2]] / M, 1)),
+        ""]
+
+
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
@@ -546,6 +758,7 @@ def show():
 
 
 DISPLAY = show()
+DISPLAY["annual_report"] = AR_DISPLAY          # WP143
 DISPLAY["_about"] = "Rounded half-up once from the raw values, to the places that the doc and the summary report show."
 OUT = {
     "_about": "WP73: what Broadcom's share price pays for, against our money path for its AI revenue and the rent "
@@ -590,6 +803,7 @@ OUT = {
     "normal_sensitivity": {n_: {k_: r(v_, 4) for k_, v_ in row.items()} for n_, row in NORMAL_SENS.items()},
     "reading_rule": {"q2_fy27": {n_: {k_: r(v_, 4) for k_, v_ in row.items()} for n_, row in RULE.items()},
                      "fy2028_ai_b": {n_: r(v_, 1) for n_, v_ in FY28.items()}, "basis": RR["basis"]},
+    "annual_report": AR_OUT,
     "financing": S["financing"], "signals": S["signals"], "display": DISPLAY, "checks": checks, "checks_failed": failed,
 }
 os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
@@ -607,7 +821,8 @@ def b(x, n=0):
 
 
 P_ = RAW["paths"]
-L = ["# Broadcom: what the share price pays for, against our money path (as of %s)" % S["as_of"], "",
+L = ["# Broadcom: what the share price pays for, against our money path (inputs as of %s; price of %s)" % (
+         S["as_of"], CO["price"]["date"]), "",
      "Inputs: supply/power_street/inputs/avgo_street.json (labels F2, E, S there); every number computed here is E. "
      "Source: supply/power_street/avgo_check.py. Numbers here are rounded half-up once, from the raw values.", "",
      "Price $%s (close of %s), %s million shares (E): market value %s; net debt %s; the cash from 2 November to 31 "
@@ -695,7 +910,9 @@ for n_, row in RULE.items():
     L.append("| %s (%s) | %s | %s | %s |" % (b(row["cy2027_ai_b"]), n_, pct(row["q_growth"] - 1, 1),
                                          b(row["q2_fy27_ai_b"], 1), b(row["fy2027_ai_b"])))
 L += ["", "FY2028 AI revenue: %s." % "; ".join("%s %s" % (n_, b(v_)) for n_, v_ in FY28.items()), "",
+      *annual_report_md(),
       "## Vendor financing", "", "%s [F2] %s" % (S["financing"]["what"], S["financing"]["reading"]), "",
+      *guarantees_md(),
       "## Signals", "", "| Signal | Label | Reading |", "|---|---|---|"]
 for sg in S["signals"]:
     L.append("| %s | %s | %s |" % (sg["what"], sg["label"], sg["reading"]))
@@ -707,8 +924,8 @@ L += ["", "## Limits", "",
       "worlds and the normal-margin grid.",
       "- The fade after 2030 is ours (E): on every path AI revenue still grows in 2030. The check shows the value with no "
       "fade beside it.",
-      "- The residual-value support for the Anthropic vehicle (about $43.5B) is not in the value; it is a tail cost in "
-      "the money caps chips worlds.",
+      "- The residual-value guarantees (caps of %s and about %s) and the long-term supply commitments (%s) are not in "
+      "the value; they are tail costs in the money caps chips worlds." % (b(OCT["cap_b"]), b(JUN["cap_b"]), b(SC["total"], 1)),
       "- Other semiconductors and software are held simple: flat and +5% a year to 2030, then g (E).", "",
       "Checks failed: %d" % len(failed)]
 with open(os.path.join(ROOT, "supply/power_street/out/avgo_check.md"), "w", encoding="utf-8") as f:

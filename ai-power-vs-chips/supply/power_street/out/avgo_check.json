@@ -1,6 +1,6 @@
 {
  "_about": "WP73: what Broadcom's share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent. Every number here is E (computed); inputs carry their own labels in avgo_street.json.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-27",
  "valuation_date": "2026-12-18",
  "valuation": {
   "cost_of_equity": [
@@ -836,12 +836,158 @@
   },
   "basis": "Calendar-2027 AI revenue = Q1 FY2027 AI revenue ($26B guide) x (1/3 for January 2027 + q + q^2 + q^3 + 2/3 x q^4 for November-December 2027), where q is a steady quarter-on-quarter growth (E). Solve q for each 2027 path; the Q2 FY2027 AI revenue guide (early March 2027) that each path needs = $26B x q. For 2028 the test is Broadcom's next FY2028 AI view: our money path's calendar-2028 AI revenue / 1.08 (the money model's FY2028-to-calendar factor, E) against the $230B of September."
  },
+ "annual_report": {
+  "_about": "WP143: the FY2026 10-K, from search text (inputs F2 in avgo_street.json: company.fy26_10k and financing.rvg). Every ratio here is E. Nothing here enters the value, the returns, k or the levels.",
+  "segment": {
+   "semis_margin": {
+    "fy25": 0.576,
+    "fy26": 0.61,
+    "q4_fy26": 0.61
+   },
+   "software_operating_income_by_difference_b": 25.712,
+   "software_margin_by_difference": {
+    "fy25": 0.7682,
+    "fy26": 0.8128,
+    "q4_fy26": 0.83
+   },
+   "other_semis_b": 16.897,
+   "ai_share_of_semis": {
+    "q4": 0.8404,
+    "fy26": 0.7744
+   },
+   "ai_margin_at_other_semis_margin": 0.5947,
+   "other_semis_margin_used": 0.6627,
+   "ai_margin_allowed_fy26": [
+    0.5547,
+    0.6421
+   ],
+   "ai_margin_allowed_q4": [
+    0.5739,
+    0.6309
+   ]
+  },
+  "guarantees": {
+   "caps_b": 72.0,
+   "credit_ceiling_b": 87.7,
+   "share_of_market_value": {
+    "october_cap": 0.0223,
+    "october_peak": 0.0207,
+    "two_caps": 0.0373,
+    "with_loans": 0.0455
+   },
+   "owed_at_peak_b": 55.17,
+   "cost_at_peak_b_by_rack_value": {
+    "0": 40.0,
+    "0.25": 26.21,
+    "0.5": 12.41,
+    "0.725": 0.0
+   },
+   "cost_at_peak_over_market_value": {
+    "0": 0.0207,
+    "0.25": 0.0136,
+    "0.5": 0.0064,
+    "0.725": 0.0
+   },
+   "basis": "Cost at the estimated peak of the October guarantee = the peak less the rack value, where the rack value is a share of the lease amounts still owed (the peak / 72.5%). It is owed only if the lessee defaults."
+  },
+  "supply_commitments": {
+   "years_sum_b": 129.617,
+   "move_since_2026_05_03_b": {
+    "fy2027": -27.9,
+    "fy2028": 23.6
+   },
+   "fy2028_ai_revenue_b": {
+    "money_p10": 133.8,
+    "money": 166.0,
+    "money_p90": 202.6,
+    "broadcom_view": 230.0
+   },
+   "fy2028_over_ai_revenue": {
+    "money_p10": 0.721,
+    "money": 0.5812,
+    "money_p90": 0.4763,
+    "broadcom_view": 0.4196
+   },
+   "semis_cost_share_q4": 0.35,
+   "fy2028_over_segment_cost_of_sales": {
+    "money_p10": 1.8286,
+    "money": 1.507,
+    "money_p90": 1.2559,
+    "broadcom_view": 1.1165
+   },
+   "cost_share_at_which_equal": {
+    "money_p10": 0.64,
+    "money": 0.5274,
+    "money_p90": 0.4396,
+    "broadcom_view": 0.3908
+   },
+   "ahead_of_need_if_sized_for_the_view_b": {
+    "money_p10": 37.58,
+    "money": 25.0,
+    "money_p90": 10.71
+   },
+   "two_years_b": {
+    "at_2026_05_03": 128.1,
+    "at_2026_11_01": 123.817
+   },
+   "fy2027_ai_revenue_b": {
+    "money": 125.8,
+    "broadcom_outlook": 125.0
+   },
+   "fy2027_over_ai_revenue": {
+    "at_2026_05_03": {
+     "money": 0.4388,
+     "broadcom_outlook": 0.4416
+    },
+    "at_2026_11_01": {
+     "money": 0.2172,
+     "broadcom_outlook": 0.2185
+    }
+   },
+   "sales_supported_b": {
+    "q4_cost_share": 372.9,
+    "fit_cost_share": 333.9
+   },
+   "sales_supported_over_performance_obligations": {
+    "q4_cost_share": 2.005,
+    "fit_cost_share": 1.795
+   },
+   "over_fy2026_free_cash_flow": {
+    "total": 2.881,
+    "fy2028": 2.13
+   },
+   "basis": "The FY2028 line of the long-term supply commitments over the FY2028 AI revenue of each path, and over the segment's cost of sales (AI + other semiconductors, at the Q4 FY2026 cost share). The search text does not say what the commitments buy."
+  }
+ },
  "financing": {
   "spv_b": 63.0,
   "first_lien_b": 43.5,
   "label": "F2",
-  "what": "Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027; Broadcom gives the vehicle residual-value support equal to the first-lien part, reported at about $43.5B (October 2026; Benzinga; InvestTimes; Yahoo Finance).",
-  "reading": "Broadcom carries part of the value risk of the chips it sells to one buyer: if lease demand or chip values fall (as GPU rents did in November, WP58), Broadcom pays up to the support amount. At $43.5B it is 2% of the market value: small against the price, large as a sign that the buyer needs vendor credit to buy. It sits in our money caps chips worlds, not in our P50."
+  "what": "Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027 (October 2026; Benzinga; InvestTimes; Yahoo Finance). The FY2026 10-K (search text) gives the terms of Broadcom's residual-value guarantees for that vehicle: five-year leases; a maximum potential liability capped at $43B (the press had put the first-lien part at about $43.5B); the contingent liability rises as AI racks are deployed and falls as the lessee pays, with an estimated peak of $40B in the second quarter of fiscal 2028; on a lease default Broadcom owes 72.5% of the amounts still owed on the lease, less the value received from a re-lease or sale of the racks; nothing was owed at 1 November 2026 because no rack had been deployed. Secondary reports of the filings add an earlier arrangement of June 2026 with an undiscounted maximum of about $29B at an 85% threshold, a combined ceiling of $72B, $1.5B of exposure at the fiscal year-end, and up to $15.7B of secured loan commitments for rack purchases, none drawn at 1 November 2026.",
+  "reading": "Broadcom carries part of the value risk of the racks it sells: it pays only if a lessee defaults and the racks then fetch less than 72.5% of what is still owed (85% in the June arrangement). The caps are small against the market value (the check computes the shares), but vendor credit is now a programme (two guarantees, loan commitments, and the 10-K's words that some customers seek to lease), not one deal. It sits in our money caps chips worlds, not in our P50.",
+  "rvg": {
+   "october_2026": {
+    "cap_b": 43.0,
+    "peak_b": 40.0,
+    "peak_when": "the second quarter of fiscal 2028",
+    "share_of_lease_owed": 0.725,
+    "lease_years": 5,
+    "liability_at_fy2026_end_b": 0.0,
+    "label": "F2",
+    "basis": "The 10-K's words, through search text: the maximum potential liability under the RVGs is capped at $43 billion; the contingent liability increases as AI racks are deployed and decreases as the lessee makes payments, and is estimated to reach a maximum of $40 billion in the second quarter of fiscal year 2028; in the event of a lease default the liability is 72.5% of the outstanding amounts owed on the lease, less the value of the AI racks received upon re-lease or sale; no RVG liabilities at 1 November 2026."
+   },
+   "june_2026": {
+    "cap_b": 29.0,
+    "share_of_lease_owed": 0.85,
+    "label": "F2",
+    "basis": "Secondary coverage of the June 10-Q and of the 10-K: an undiscounted maximum of about $29B, based on an 85% threshold. One report ties it to Anthropic's leases; the search text of the filings does not name the lessee."
+   },
+   "combined_cap_b": 72.0,
+   "exposure_at_fy2026_end_b": 1.5,
+   "secured_loan_commitments_b": 15.7,
+   "secured_loans_drawn_b": 0.0,
+   "basis": "A broker's review of the annual filing, through the press: a combined ceiling of $72B for the two guarantees, $1.5B of exposure at the fiscal year-end, and up to $15.7B of secured loans for rack purchases, none drawn at 1 November 2026. The 10-K says that nothing was owed under the October guarantees, so the $1.5B belongs to the June arrangement (I)."
+  }
  },
  "signals": [
   {
@@ -864,9 +1010,9 @@
   },
   {
    "id": "anthropic_spv",
-   "what": "A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; Broadcom gives residual-value support equal to the first lien, reported at about $43.5B (Benzinga; InvestTimes)",
+   "what": "A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; the FY2026 10-K caps Broadcom's residual-value guarantees for it at $43B (an estimated peak of $40B in Q2 FY2028; 72.5% of the lease amounts still owed, less the value recovered); an earlier June arrangement has a maximum of about $29B (Benzinga; InvestTimes; the 10-K through search text; FourWeekMBA)",
    "label": "F2",
-   "reading": "Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk of up to about 2% of the market value, not a P50 cost."
+   "reading": "Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk (the check gives its size against the market value), not a P50 cost."
   },
   {
    "id": "google_orders",
@@ -885,6 +1031,18 @@
    "what": "FY2026 free cash flow $45.3B; dividend up 11% to $0.72 a quarter; a new $20B buyback through 2027; $8.3B of debt repaid in FY2026; net debt about $28.6B (Broadcom; GuruFocus)",
    "label": "F2",
    "reading": "The payout does not change the path. Net debt is about 1.5% of the market value."
+  },
+  {
+   "id": "fy26_10k_segments",
+   "what": "FY2026 10-K: semiconductor solutions revenue $74,897M with operating income of $45,688M (FY2025: $36,858M and $21,232M); infrastructure software revenue $31,634M (FY2025: $27,029M); non-GAAP operating income $71,400M (the 10-K through search text; Broadcom release)",
+   "label": "F2",
+   "reading": "The segment margin for the year equals the Q4 margin while the AI share of the segment rose, so the AI margin is close to the segment margin. The check tests the rent model's AI margin against the full-year figures (E)."
+  },
+  {
+   "id": "fy26_10k_commitments",
+   "what": "FY2026 10-K: long-term supply commitments of $130.5B at 1 November 2026 ($132M a year before): $27.3B in FY2027, $96.5B in FY2028 and $5.8B in FY2029; at 3 May 2026 the lines were $55.2B for FY2027 and $72.9B for FY2028. Performance obligations (contracted future sales) $186.0B. One distributor 49% of revenue (32% in FY2025); the top five end customers about 50% (about 40%) (FourWeekMBA; Crowdfunded Wealth)",
+   "label": "F2",
+   "reading": "Broadcom has bought supply for FY2028 ahead of its sales: the FY2028 line is sized for its own view, not for our money path (the check gives the ratios). Between May and November the FY2027 line fell and the FY2028 line rose; the search text does not say whether supply moved to FY2028 or was taken early. In the money caps chips worlds the commitments are a cost that Broadcom carries."
   }
  ],
  "display": {
@@ -1262,6 +1420,100 @@
    0.45,
    0.7
   ],
+  "annual_report": {
+   "semis_margin_pct": {
+    "fy25": 57.6,
+    "fy26": 61.0
+   },
+   "software_margin_pct": {
+    "fy25": 76.8,
+    "fy26": 81.3
+   },
+   "ai_share_of_semis_pct": {
+    "q4": 84.0,
+    "fy26": 77.0
+   },
+   "ai_margin_at_other_semis_margin_pct": 59.5,
+   "ai_margin_allowed_fy26_pct": [
+    55.5,
+    64.2
+   ],
+   "rvg_caps_b": 72.0,
+   "credit_ceiling_b": 87.7,
+   "rvg_share_of_market_value_pct": {
+    "october_cap": 2.2,
+    "october_peak": 2.1,
+    "two_caps": 3.7,
+    "with_loans": 4.5
+   },
+   "owed_at_peak_b": 55.2,
+   "rvg_cost_at_peak_b": {
+    "0": 40.0,
+    "0.25": 26.2,
+    "0.5": 12.4,
+    "0.725": 0.0
+   },
+   "rvg_cost_at_peak_pct_of_market_value": {
+    "0": 2.1,
+    "0.25": 1.4,
+    "0.5": 0.6,
+    "0.725": 0.0
+   },
+   "commitments_move_b": {
+    "fy2027": -27.9,
+    "fy2028": 23.6
+   },
+   "commitments_fy2028_over_ai_pct": {
+    "money_p10": 72.0,
+    "money": 58.0,
+    "money_p90": 48.0,
+    "broadcom_view": 42.0
+   },
+   "semis_cost_share_pct": 35.0,
+   "commitments_fy2028_over_cost_pct": {
+    "money_p10": 183.0,
+    "money": 151.0,
+    "money_p90": 126.0,
+    "broadcom_view": 112.0
+   },
+   "cost_share_at_which_equal_pct": {
+    "money_p10": 64.0,
+    "money": 53.0,
+    "money_p90": 44.0,
+    "broadcom_view": 39.0
+   },
+   "commitments_ahead_of_need_b": {
+    "money_p10": 38.0,
+    "money": 25.0,
+    "money_p90": 11.0
+   },
+   "commitments_two_years_b": {
+    "at_2026_05_03": 128.1,
+    "at_2026_11_01": 123.8
+   },
+   "commitments_fy2027_over_ai_pct": {
+    "at_2026_05_03": {
+     "money": 44.0,
+     "broadcom_outlook": 44.0
+    },
+    "at_2026_11_01": {
+     "money": 22.0,
+     "broadcom_outlook": 22.0
+    }
+   },
+   "sales_supported_b": {
+    "q4_cost_share": 373.0,
+    "fit_cost_share": 334.0
+   },
+   "sales_supported_over_performance_obligations_x": {
+    "q4_cost_share": 2.0,
+    "fit_cost_share": 1.8
+   },
+   "commitments_over_fcf_x": {
+    "total": 2.9,
+    "fy2028": 2.1
+   }
+  },
   "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show."
  },
  "checks": [
@@ -1524,6 +1776,101 @@
    "check": "WP79: the levels fall as the hurdle rises",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "WP143: the FY2026 and FY2025 segment revenues add up to the company's revenue",
+   "ok": true,
+   "detail": [
+    106.531,
+    106.531
+   ]
+  },
+  {
+   "check": "WP143: the FY2026 segment margin is within 1 point of the Q4 margin that the check uses",
+   "ok": true,
+   "detail": [
+    0.61,
+    0.61
+   ]
+  },
+  {
+   "check": "WP143 (row 91 (c)): at this check's other-semiconductor margin the full-year figures give an AI margin inside the band that the Q4 figures allow",
+   "ok": true,
+   "detail": {
+    "ai_margin_fy26": 0.5947,
+    "q4_band": [
+     0.5739,
+     0.6309
+    ]
+   }
+  },
+  {
+   "check": "WP143: the rent model's AI margin now (P10-P90) lies inside what the FY2026 segment margin allows for other semiconductors at 50-80%",
+   "ok": true,
+   "detail": {
+    "margin_now": [
+     0.58,
+     0.6,
+     0.62
+    ],
+    "allowed_fy26": [
+     0.5547,
+     0.6421
+    ]
+   }
+  },
+  {
+   "check": "WP143: the software margin by difference rises from FY2025 to FY2026 and stays below the Q4 margin",
+   "ok": true,
+   "detail": [
+    0.7682,
+    0.8128,
+    0.83
+   ]
+  },
+  {
+   "check": "WP143: the October guarantee's estimated peak is not above its cap, and the cap is not above the first-lien part that the press reported",
+   "ok": true,
+   "detail": [
+    40.0,
+    43.0,
+    43.5
+   ]
+  },
+  {
+   "check": "WP143: the two caps add to the combined ceiling that the press reported",
+   "ok": true,
+   "detail": [
+    72.0,
+    72.0
+   ]
+  },
+  {
+   "check": "WP143: the supply-commitment year lines add to the total within $1B, and May's two lines to May's total",
+   "ok": true,
+   "detail": [
+    129.617,
+    130.5
+   ]
+  },
+  {
+   "check": "WP143: our P10-P90 FY2028 paths lie below Broadcom's FY2028 view, so the supply ahead of need is positive on each and falls from P10 to P90",
+   "ok": true,
+   "detail": {
+    "money_p10": 37.58,
+    "money": 25.0,
+    "money_p90": 10.71
+   }
+  },
+  {
+   "check": "WP143: the cost at the estimated peak falls to zero when the racks fetch the guaranteed share",
+   "ok": true,
+   "detail": {
+    "0": 40.0,
+    "0.25": 26.21,
+    "0.5": 12.41,
+    "0.725": 0.0
+   }
   }
  ],
  "checks_failed": []

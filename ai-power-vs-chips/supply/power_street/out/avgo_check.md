@@ -1,4 +1,4 @@
-# Broadcom: what the share price pays for, against our money path (as of 2026-12-19)
+# Broadcom: what the share price pays for, against our money path (inputs as of 2026-12-27; price of 2026-12-18)
 
 Inputs: supply/power_street/inputs/avgo_street.json (labels F2, E, S there); every number computed here is E. Source: supply/power_street/avgo_check.py. Numbers here are rounded half-up once, from the raw values.
 
@@ -56,9 +56,25 @@ Calendar-2027 AI revenue = Q1 FY2027 AI revenue ($26B guide) x (1/3 for January 
 
 FY2028 AI revenue: money_p10 $134B; money $166B; money_p90 $203B; broadcom_view $230B.
 
+## The FY2026 10-K (WP143; inputs from search text, F2; the ratios are E)
+
+| Segment | FY2025 revenue | FY2025 operating margin | FY2026 revenue | FY2026 operating margin |
+|---|---|---|---|---|
+| Semiconductor solutions | $36.9B | 57.6% | $74.9B | 61.0% |
+| Infrastructure software (operating income by difference, E) | $27.0B | 76.8% | $31.6B | 81.3% |
+
+- AI was 77% of the segment in FY2026 and 84% in Q4. At the other-semiconductor margin of this check (66%) the full-year figures give an AI margin of 59.5%, inside the 57%-63% that the Q4 figures allow. For other semiconductors at 50-80% the full-year figures allow 55.5%-64.2%.
+- Long-term supply commitments: $130.5B at 1 November 2026: $27.3B for FY2027 (-$27.9B since 3 May), $96.5B for FY2028 (+$23.6B) and $5.8B for FY2029. The FY2028 line is 42% of Broadcom's FY2028 AI view ($230B) and 58% of our money path ($166B; 72% at P10 and 48% at P90).
+- At the segment's Q4 cost share (35% of revenue) the FY2028 line is 112% of the segment's cost of sales on Broadcom's view and 151% on our money path. It equals the cost of sales at a cost share of 39% (the view) or 53% (our path).
+- If the FY2028 line is sized for Broadcom's view, then on our money path $25B of it is ahead of need ($11B at P90, $38B at P10). The FY2027 and FY2028 lines together were $128.1B at 3 May and $123.8B at 1 November; the FY2027 line went from 44% to 22% of the FY2027 AI revenue on our money path ($125.8B). The whole of the commitments is 2.9x the FY2026 free cash flow ($45.3B). It supports $373B of sales at a cost share of 35% and $334B at 39%: 2.0x and 1.8x the performance obligations.
+- Performance obligations (contracted future sales): $186.0B. One distributor: 49% of revenue (32% in FY2025); the top five end customers: about 50% (about 40%).
+
 ## Vendor financing
 
-Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027; Broadcom gives the vehicle residual-value support equal to the first-lien part, reported at about $43.5B (October 2026; Benzinga; InvestTimes; Yahoo Finance). [F2] Broadcom carries part of the value risk of the chips it sells to one buyer: if lease demand or chip values fall (as GPU rents did in November, WP58), Broadcom pays up to the support amount. At $43.5B it is 2% of the market value: small against the price, large as a sign that the buyer needs vendor credit to buy. It sits in our money caps chips worlds, not in our P50.
+Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027 (October 2026; Benzinga; InvestTimes; Yahoo Finance). The FY2026 10-K (search text) gives the terms of Broadcom's residual-value guarantees for that vehicle: five-year leases; a maximum potential liability capped at $43B (the press had put the first-lien part at about $43.5B); the contingent liability rises as AI racks are deployed and falls as the lessee pays, with an estimated peak of $40B in the second quarter of fiscal 2028; on a lease default Broadcom owes 72.5% of the amounts still owed on the lease, less the value received from a re-lease or sale of the racks; nothing was owed at 1 November 2026 because no rack had been deployed. Secondary reports of the filings add an earlier arrangement of June 2026 with an undiscounted maximum of about $29B at an 85% threshold, a combined ceiling of $72B, $1.5B of exposure at the fiscal year-end, and up to $15.7B of secured loan commitments for rack purchases, none drawn at 1 November 2026. [F2] Broadcom carries part of the value risk of the racks it sells: it pays only if a lessee defaults and the racks then fetch less than 72.5% of what is still owed (85% in the June arrangement). The caps are small against the market value (the check computes the shares), but vendor credit is now a programme (two guarantees, loan commitments, and the 10-K's words that some customers seek to lease), not one deal. It sits in our money caps chips worlds, not in our P50.
+
+- The October guarantee's cap ($43B) is 2.2% of the market value; the two caps ($72B) are 3.7%; with the loan commitments ($87.7B) 4.5%.
+- At the estimated peak ($40B) the lease amounts still owed are about $55.2B (the peak / 72.5%). On a default Broadcom pays $40.0B if the racks fetch nothing, $26.2B if they fetch 25% of what is owed, $12.4B at 50%, and nothing at 72.5% or more (2.1%, 1.4%, 0.6% and 0% of the market value).
 
 ## Signals
 
@@ -67,17 +83,19 @@ Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special
 | Q4 FY2026 revenue $35.4B and AI revenue $22.3B (+245%); FY2027 AI outlook raised to $125B from $115B; Q1 FY2027 AI guide $26B (+209%) (Broadcom; Futurum) | F2 | On a calendar basis the FY2027 outlook is about our 2027 path: the money model's vendor lens puts it at $137B, inside the plausible share of the custom-chip spend of the buyers Broadcom serves (0.59; P(above the band) 8.5%). |
 | Broadcom's September view of about $230B of FY2028 AI revenue and FY2028 EPS above $30; not restated in December (Dataconomy; AI Stock Wire) | F2 | The 2028 test. On our money path the XPUs take 59% of the served buyers' custom-chip spend; the $230B needs about 80%, above the plausible 45-70% in 78.5% of draws (vendor lens). Our path gives about $166B for FY2028. |
 | Gross margin 73% in Q4 FY2026 and about 71% guided for Q1 FY2027 as more AI revenue carries memory content; operating margin held at about 66% (Broadcom; Futurum) | F2 | The segment figures put the AI operating margin near 60% now (E), not the 40-54% that the rent model used before WP73. Rack systems with more pass-through memory would take it lower; the check's normal-margin grid covers part of that. |
-| A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; Broadcom gives residual-value support equal to the first lien, reported at about $43.5B (Benzinga; InvestTimes) | F2 | Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk of up to about 2% of the market value, not a P50 cost. |
+| A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; the FY2026 10-K caps Broadcom's residual-value guarantees for it at $43B (an estimated peak of $40B in Q2 FY2028; 72.5% of the lease amounts still owed, less the value recovered); an earlier June arrangement has a maximum of about $29B (Benzinga; InvestTimes; the 10-K through search text; FourWeekMBA) | F2 | Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk (the check gives its size against the market value), not a P50 cost. |
 | A November report said Google cut its planned 2027 TPU orders from Broadcom; Citi said in December that Google is asking for more, not less, and puts Broadcom's sales to Google at $34.4B in FY2027 and $43.6B in FY2028 (Stocktwits) | F2 | Alphabet is the largest served buyer in the vendor lens. Our path holds the XPU share of served spend at 0.59; a share lost to another design partner at Google moves Broadcom toward the money P10, not the custom-chip spend. |
 | After the results: FY2027 EPS $19.96 (Citi, raised 8%) and $19.48 (Bernstein, from $18.63); FY2027 revenue $179B and $176.1B; targets $515 (Citi), $475 (Bernstein, cut from $575), $420 (Melius, about 12x its FY2029 EPS of $34.25) (Stocktwits; TechFlow Post; Investing.com) | F2 | The Street raised its estimates and cut its multiples. Compare our calendar-2027 EPS and the P/E in the check. |
 | FY2026 free cash flow $45.3B; dividend up 11% to $0.72 a quarter; a new $20B buyback through 2027; $8.3B of debt repaid in FY2026; net debt about $28.6B (Broadcom; GuruFocus) | F2 | The payout does not change the path. Net debt is about 1.5% of the market value. |
+| FY2026 10-K: semiconductor solutions revenue $74,897M with operating income of $45,688M (FY2025: $36,858M and $21,232M); infrastructure software revenue $31,634M (FY2025: $27,029M); non-GAAP operating income $71,400M (the 10-K through search text; Broadcom release) | F2 | The segment margin for the year equals the Q4 margin while the AI share of the segment rose, so the AI margin is close to the segment margin. The check tests the rent model's AI margin against the full-year figures (E). |
+| FY2026 10-K: long-term supply commitments of $130.5B at 1 November 2026 ($132M a year before): $27.3B in FY2027, $96.5B in FY2028 and $5.8B in FY2029; at 3 May 2026 the lines were $55.2B for FY2027 and $72.9B for FY2028. Performance obligations (contracted future sales) $186.0B. One distributor 49% of revenue (32% in FY2025); the top five end customers about 50% (about 40%) (FourWeekMBA; Crowdfunded Wealth) | F2 | Broadcom has bought supply for FY2028 ahead of its sales: the FY2028 line is sized for its own view, not for our money path (the check gives the ratios). Between May and November the FY2027 line fell and the FY2028 line rose; the search text does not say whether supply moved to FY2028 or was taken early. In the money caps chips worlds the commitments are a cost that Broadcom carries. |
 
 ## Limits
 
 - AI revenue is calendar-year; Broadcom's fiscal year ends in early November. The Street's FY2027 EPS is put on a calendar basis with one factor (E).
 - The rent model's margin path is P50 only and holds the AI margin while the link is tight; a shift to rack systems with more pass-through memory would lower it. The spread comes from the served spend (P10-P90), the worlds and the normal-margin grid.
 - The fade after 2030 is ours (E): on every path AI revenue still grows in 2030. The check shows the value with no fade beside it.
-- The residual-value support for the Anthropic vehicle (about $43.5B) is not in the value; it is a tail cost in the money caps chips worlds.
+- The residual-value guarantees (caps of $43B and about $29B) and the long-term supply commitments ($130.5B) are not in the value; they are tail costs in the money caps chips worlds.
 - Other semiconductors and software are held simple: flat and +5% a year to 2030, then g (E).
 
 Checks failed: 0
