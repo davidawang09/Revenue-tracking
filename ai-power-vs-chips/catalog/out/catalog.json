@@ -3114,7 +3114,7 @@
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 236
    },
-   "last_commit": "2026-12-27",
+   "last_commit": "2026-12-28",
    "access_check": null
   },
   {
@@ -4277,7 +4277,7 @@
     "supply/power_street/inputs/avgo_street.json::signals": 9,
     "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-28",
    "access_check": null
   },
   {
