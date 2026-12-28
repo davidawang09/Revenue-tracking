@@ -4869,7 +4869,9 @@ to make a short on their own. The tests: the Q2 FY2027 AI guide (early March
 7. Limits. All figures are search text; no page was opened. The software
 segment's operating income was cut off. The June guarantee, the combined
 ceiling, the exposure at the year-end and the loan commitments come from press
-reports of the filings, not from the filings' own text. The search text does
+reports of the filings, not from the filings' own text. One of those reports
+gives $28B for the June guarantee in its title and the others about $29B; the
+shares of the market value are the same at either figure. The search text does
 not say what the supply commitments buy, how firm they are, or why the FY2027
 line fell. The filing date (16 December) rests on one summary. The cost at the
 peak assumes that the estimated peak is the guaranteed share of what is then
@@ -4889,19 +4891,20 @@ new output and gave the same files as before, and `docgen/book_charts_check.py`
 finds 0 differences in 4 charts.
 
 (2) Scans on the exports (main rev 1666, database rev 479; the other tabs did
-not change): the call table has no bad row; the database compare shows the 19
-known rows; the totals scan gives ok 39, rounding 24, explained 38, not a sum
-27, by hand 0, as before; the chart scan in auto mode reads 69 charts (38 with
-a changed source) and 2,367 decimal values, has no hit and finds no value
-outside its sources; the edge scan has 1,275 edge shares in 79 files and 236
-candidate lines (234 before; the 2 new lines are the new annual-report bullet
-in the main tab and in the report, whose 66%, 77% and 84% are the other-chip
-margin and the two AI shares); the past-date scan has 117 candidates (116
-before; the new one is a past price date); the share-move scan against ad69a92,
-run before the commit, lists no moved share; the stale-number scan on the main,
-rent and database tabs, the registry and the input file has no hit, and a
-keyword search over the exports, the report, the hand-kept inputs and the
-registry found no old value.
+not change; the call table and the edge, totals and past-date scans again on
+main rev 1667, after the last doc edit, with the same results): the call table
+has no bad row; the database compare shows the 19 known rows; the totals scan
+gives ok 39, rounding 24, explained 38, not a sum 27, by hand 0, as before; the
+chart scan in auto mode reads 69 charts (38 with a changed source) and 2,367
+decimal values, has no hit and finds no value outside its sources; the edge
+scan has 1,275 edge shares in 79 files and 236 candidate lines (234 before; the
+2 new lines are the new annual-report bullet in the main tab and in the report,
+whose 66%, 77% and 84% are the other-chip margin and the two AI shares); the
+past-date scan has 117 candidates (116 before; the new one is a past price
+date); the share-move scan against ad69a92, run before the commit, lists no
+moved share; the stale-number scan on the main, rent and database tabs, the
+registry and the input file has no hit, and a keyword search over the exports,
+the report, the hand-kept inputs and the registry found no old value.
 
 (3) The report has 88 pages (87 before), no overflow at phone width and no
 console error; its diff against the report of before has 9 spots, all in the
