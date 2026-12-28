@@ -579,6 +579,14 @@ if D30:
     check("WP144: the four hold 25-45% of PJM's cleared 2029/30 capacity", 0.25 <= _mw30 / _t["cleared_mw"] <= 0.45,
           r(_mw30 / _t["cleared_mw"], 4))
     check("WP144: every source id named in the WP144 inputs exists", all(i_ in _ids for i_ in _named), len(_named))
+    CAUSES = D30.get("causes")
+    if CAUSES:
+        _pr = CAUSES["press"]
+        check("WP144: the press figure for the fall in cleared supply (about 7 GW) is PJM's figure within 0.5 GW; the "
+              "pool-wide accreditation factor fell; the causes' source ids exist",
+              abs(_pr["cleared_lower_gw"] * 1000.0 - BRIDGE["cleared_down_mw"]) < 500.0 and
+              _t["pool_factor_pct"] < _t["pool_factor_prior_pct"] and CAUSES["source_id"] in _ids and _pr["source_id"] in _ids,
+              [r(BRIDGE["cleared_down_mw"], 1), _t["pool_factor_prior_pct"], _t["pool_factor_pct"]])
 
     DETAIL = {
         "_about": "WP144: PJM's detailed report on the 2029/30 auction, read on 28 December 2026. Inputs F and F2 in "
@@ -595,6 +603,12 @@ if D30:
         "shortfall": {"bridge_mw": {k_: r(v, 1) for k_, v in BRIDGE.items()},
                       "counting_the_plans_mw": {"2028/29": r(SHORT_PLANS_PRIOR, 1), "2029/30": r(SHORT_PLANS, 1)},
                       "share_of_the_rise_that_moved_into_plans": r((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 4)},
+        "causes": None if not CAUSES else {
+            "pjm_quote": CAUSES["quote"], "label": CAUSES["label"],
+            "pool_factor_pct": {"2028/29": _t["pool_factor_prior_pct"], "2029/30": _t["pool_factor_pct"]},
+            "press": {k_: CAUSES["press"][k_] for k_ in ("label", "date", "cleared_lower_gw", "of_which_lower_accreditation_gw",
+                                                          "demand_response_lower_gw", "areas_of_most_concern", "outage_warning",
+                                                          "backstop")}},
         "without_the_collar": {dy: {k_: r(v, 4) for k_, v in row.items()} for dy, row in UNC_ROWS.items()},
         "local": {a: {k_: r(v, 4) for k_, v in row.items()} for a, row in LOCAL.items()},
         "load_adder": {"by_zone": {z: {k_: r(v, 1) for k_, v in row.items()} for z, row in LA_CMP.items()},
@@ -624,6 +638,11 @@ if D30:
                       "counting_the_plans_gw": {"2028/29": r(SHORT_PLANS_PRIOR / 1000.0, 1), "2029/30": r(SHORT_PLANS / 1000.0, 1)},
                       "bridge_gw": {k_: r(v / 1000.0, 1) for k_, v in BRIDGE.items()},
                       "share_of_the_rise_that_moved_into_plans_pct": _pp((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 0)},
+        "causes": None if not CAUSES else {
+            "cleared_lower_gw": CAUSES["press"]["cleared_lower_gw"],
+            "of_which_lower_accreditation_gw": CAUSES["press"]["of_which_lower_accreditation_gw"],
+            "demand_response_lower_gw": CAUSES["press"]["demand_response_lower_gw"],
+            "pool_factor_pct": {"2028/29": _t["pool_factor_prior_pct"], "2029/30": _t["pool_factor_pct"]}},
         "without_the_collar": {dy: {"price": row["price"], "clearing_price": row["clearing_price"],
                                     "ratio": r(row["ratio_to_clearing_price"], 2), "k": r(row["k"], 1)}
                                for dy, row in UNC_ROWS.items()},
@@ -988,7 +1007,17 @@ if DETAIL_SHOW:
           "plans hold above the obligation rose by %s of the rise of the shortfall." % (
               _c1(BRIDGE["short_prior_mw"]), _c1(BRIDGE["requirement_up_mw"]), _c1(BRIDGE["frr_obligation_up_mw"]),
               _c1(BRIDGE["cleared_down_mw"]), _c1(BRIDGE["of_which_offered_down_mw"]), _c1(BRIDGE["of_which_uncleared_up_mw"]),
-              _c1(BRIDGE["short_mw"]), pct((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 0)), "",
+              _c1(BRIDGE["short_mw"]), pct((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 0)), ""]
+    if CAUSES:
+        L += ["Why offers fell, in PJM's words (F): '%s' The pool-wide accredited UCAP factor fell from %s%% to %s%% (F). "
+              "PJM's statements in the press (F2, %s): about %s GW less supply cleared than in the auction before, of which "
+              "%s GW from lower average accreditation; demand response offered and cleared down about %s GW; %s; PJM is most "
+              "concerned about %s." % (
+                  CAUSES["quote"], hu(_t["pool_factor_prior_pct"], 1), hu(_t["pool_factor_pct"], 1), CAUSES["press"]["date"],
+                  hu(CAUSES["press"]["cleared_lower_gw"], 0), hu(CAUSES["press"]["of_which_lower_accreditation_gw"], 0),
+                  hu(CAUSES["press"]["demand_response_lower_gw"], 0), CAUSES["press"]["outage_warning"],
+                  CAUSES["press"]["areas_of_most_concern"]), ""]
+    L += [
           "Resources named in the 2029/30 plans (%s) and not in the 2028/29 plans (%s): %s. No longer named: %s. %s" % (
               _f["lists"]["as_of_2029_30"], _f["lists"]["as_of_2028_29"], "; ".join(_f["lists"]["new"]),
               "; ".join(_f["lists"]["gone"]), _f["lists"]["note"]), "",

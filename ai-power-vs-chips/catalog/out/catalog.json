@@ -4118,11 +4118,11 @@
   },
   {
    "id": "ipp_street_check",
-   "ws": "WP70, WP78, WP79, WP132",
-   "title": "PJM plant owners: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (as of 2026-12-19)",
+   "ws": "WP70, WP78, WP79, WP132, WP144",
+   "title": "PJM plant owners: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (as of 2026-12-28)",
    "side": "power",
    "link": "generation owners",
-   "record": "company (4: Constellation, Vistra, Talen, NRG) x path after the price collar ends on 31 May 2030 (6: k = 0; the rent model's 2030 P10, P50 and P90 held; the cap held; PJM's uncapped 2028/29 price held) x year (2027-2030, then a perpetuity): cash flow with and without the capacity rent, the return at today's price, the k that the price pays for at a 10% cost of equity, the value at stake after the collar; a grid (cost of equity, growth, price, the cleared-MW basis, Talen's sold capacity cash); a normal-price test ($50, $95, $140); a reading rule for the 2029/30 auction result (clearing at $325, $300, $250 and $175: the lock and signal effects) and, from WP132 (2026-12-22), the result itself read against the rule ($337.83/MW-day, 16,313 MW short, 1,344 MW of new and uprated plants); a private-market cross-check (three 2026 plant sales, per kW); signals (7); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle for each company and path; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year (k = 0 and our P50 held), and the list of failed checks taken after every check",
+   "record": "company (4: Constellation, Vistra, Talen, NRG) x path after the price collar ends on 31 May 2030 (6: k = 0; the rent model's 2030 P10, P50 and P90 held; the cap held; PJM's uncapped price held, from its 2029/30 run since WP144) x year (2027-2030, then a perpetuity): cash flow with and without the capacity rent, the return at today's price, the k that the price pays for at a 10% cost of equity, the value at stake after the collar; a grid (cost of equity, growth, price, the cleared-MW basis, Talen's sold capacity cash); a normal-price test ($50, $95, $140); a reading rule for the 2029/30 auction result (clearing at $325, $300, $250 and $175: the lock and signal effects) and, from WP132 (2026-12-22), the result itself read against the rule ($337.83/MW-day, 16,313 MW short, 1,344 MW of new and uprated plants); a private-market cross-check (three 2026 plant sales, per kW); signals (11); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle for each company and path; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year (k = 0 and our P50 held), and the list of failed checks taken after every check; WP144 (2026-12-28): PJM's detailed 2029/30 report (the price without the collar by year, the capacity that utilities hold in their own plans above their obligation, the bridge of the shortfall, the local balance by area, the load-adjustment adder against Table B-9b), the four companies' 2029/30 cleared MW, Talen's capacity agreements and the price of the seven-year one, and the returns on the 2029/30 MW basis (a sensitivity)",
    "count": [
     "supply/power_street/inputs/ipp_street.json::sources",
     "supply/power_street/inputs/ipp_street.json::signals",
@@ -4135,14 +4135,14 @@
     "supply/power_street/out/ipp_check.json",
     "supply/power_street/out/ipp_check.md"
    ],
-   "source": "PJM's 2028/29 Base Residual Auction report (14 July 2026), its Inside Lines items on the 2028/29 result, FERC's acceptance of the price collar, the 2029/30 auction window and the 2029/30 result (22 December 2026), and Utility Dive's reports on the 2028/29 result (15 July 2026) and the reliability backstop (20 January 2026), opened in full; the companies' third-quarter 2026 results, guides and calls, filings (share counts), plant-sale terms and share prices, as search snippets (company releases and reprints, Fortune, Motley Fool, Webull, Finviz, FourWeekMBA, POWER Magazine, S&P Global, quote pages)",
+   "source": "PJM's 2028/29 Base Residual Auction report (14 July 2026), its Inside Lines items on the 2028/29 result, FERC's acceptance of the price collar, the 2029/30 auction window and the 2029/30 result (22 December 2026), its 2029/30 Base Residual Auction report, results workbook, planning parameters (report and workbook) and lists of resources in FRR capacity plans (read on 28 December 2026), and Utility Dive's reports on the 2028/29 result (15 July 2026), the reliability backstop (20 January 2026) and the 2029/30 result (23 December 2026), opened in full; the companies' third-quarter 2026 results, guides and calls, filings (share counts), plant-sale terms and share prices, as search snippets (company releases and reprints, Fortune, Motley Fool, Webull, Finviz, FourWeekMBA, POWER Magazine, S&P Global, quote pages); the companies' statements on the 2029/30 auction and Talen's capacity agreements, as search snippets (filing-summary pages, press pages, a trade association's page)",
    "source_type": "grid operator reports, company results and guides, press, quote pages",
    "host": "www.pjm.com, insidelines.pjm.com, www.utilitydive.com (opened in full); search snippets",
    "access": "session",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-28",
    "label": "F / F2 / E / S / I",
-   "gap": "The 2029/30 clearing price is PJM's result of 22 December 2026 ($337.83/MW-day, F); k keeps its $325 scale, and PJM's detailed report was not yet posted. The share prices are from before the result. No price feed: closes of 7-9 December 2026 from quote pages. Share counts from the latest filings found (Constellation's from 30 April 2026). The cost of equity (9-11%) is our estimate; Vistra's Cogentrix PJM MW, Talen's 2029 cash flow (from a per-share outlook) and the private cross-check's accredited factor are estimates; Talen's sold-capacity schedule is third-party analysis. The guides' energy margins are treated as lasting.",
-   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's plant-owner section, position table and seventy-fourth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns, (WP78) its entry levels and (WP79) its levels at 8-12%",
+   "gap": "The 2029/30 clearing price is PJM's result of 22 December 2026 ($337.83/MW-day, F); k keeps its $325 scale. The central case keeps the 2028/29 cleared MW; the 2029/30 MW are a sensitivity (WP144). The companies' 2029/30 figures and Talen's capacity agreements are search text (F2), not the filings; PJM's lists of resources in utility plans give no MW and no owner; the agreements that Talen added after 11 November 2026 and the prices of its other agreements are not known; PJM's files do not say why the load-adjustment adder is below Table B-9b in four zones. The share prices are from before the result. No price feed: closes of 7-9 December 2026 from quote pages. Share counts from the latest filings found (Constellation's from 30 April 2026). The cost of equity (9-11%) is our estimate; Vistra's Cogentrix PJM MW, Talen's 2029 cash flow (from a per-share outlook) and the private cross-check's accredited factor are estimates; Talen's sold-capacity schedule is third-party analysis. The guides' energy margins are treated as lasting.",
+   "feeds": "reads the rent model (inputs and output) and, from WP144, the Table B-9b output (gov/out/pjm_b9b.json), and feeds nothing back; the main tab's plant-owner section, position table and seventy-fourth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns, (WP78) its entry levels and (WP79) its levels at 8-12%",
    "files": [
     {
      "path": "supply/power_street/inputs/ipp_street.json",
@@ -4162,14 +4162,14 @@
     }
    ],
    "n_files": 4,
-   "bytes": 134783,
+   "bytes": 210429,
    "record_counts": {
-    "supply/power_street/inputs/ipp_street.json::sources": 32,
-    "supply/power_street/inputs/ipp_street.json::signals": 8,
+    "supply/power_street/inputs/ipp_street.json::sources": 45,
+    "supply/power_street/inputs/ipp_street.json::signals": 11,
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
    },
-   "last_commit": "2026-12-24",
+   "last_commit": "2026-12-28",
    "access_check": null
   },
   {

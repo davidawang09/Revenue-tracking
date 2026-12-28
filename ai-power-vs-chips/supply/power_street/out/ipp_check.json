@@ -1313,6 +1313,15 @@
     },
     "share_of_the_rise_that_moved_into_plans_pct": 42.0
    },
+   "causes": {
+    "cleared_lower_gw": 7.0,
+    "of_which_lower_accreditation_gw": 3.0,
+    "demand_response_lower_gw": 1.0,
+    "pool_factor_pct": {
+     "2028/29": 78.3,
+     "2029/30": 76.7
+    }
+   },
    "without_the_collar": {
     "2027/28": {
      "price": 529.8,
@@ -1609,6 +1618,24 @@
     "2029/30": 11979.9
    },
    "share_of_the_rise_that_moved_into_plans": 0.422
+  },
+  "causes": {
+   "pjm_quote": "The decrease in the offered amount of capacity resources in RPM is primarily from: i) resources changed commitments from RPM to the FRR entities' capacity commitment above the FRR obligation to serve load above the current 2026 load forecast, ii) decrease in the pool wide accredited UCAP factor because of increased severe winter weather risk where resource performance is lower, and (iii) a decline in DR resource offers and iv) other miscellaneous factors.",
+   "label": "F",
+   "pool_factor_pct": {
+    "2028/29": 78.3,
+    "2029/30": 76.7
+   },
+   "press": {
+    "label": "F2",
+    "date": "2026-12-23",
+    "cleared_lower_gw": 7.0,
+    "of_which_lower_accreditation_gw": 3.0,
+    "demand_response_lower_gw": 1.0,
+    "areas_of_most_concern": "the Baltimore, Washington, D.C. and Northern Virginia areas",
+    "outage_warning": "PJM warned in December 2026 that areas of its system with limited transmission and generation could face controlled outages on peak load days as early as summer 2027",
+    "backstop": "a reliability backstop auction in March 2027, if FERC authorizes it"
+   }
   },
   "without_the_collar": {
    "2027/28": {
@@ -2362,6 +2389,15 @@
    "check": "WP144: every source id named in the WP144 inputs exists",
    "ok": true,
    "detail": 12
+  },
+  {
+   "check": "WP144: the press figure for the fall in cleared supply (about 7 GW) is PJM's figure within 0.5 GW; the pool-wide accreditation factor fell; the causes' source ids exist",
+   "ok": true,
+   "detail": [
+    6851.6,
+    78.3,
+    76.7
+   ]
   }
  ],
  "checks_failed": []

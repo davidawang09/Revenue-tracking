@@ -4754,6 +4754,201 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM's detailed auction report: a first price after the collar, above the cap; the 16.3 GW shortfall leaves out 4.3 GW that utilities hold back (WP144; 2026-12-28)
+
+Result [F]/[F2]/[E]/[I]: the call does not change and no input of the gap model
+moves (the plant-owner Street file feeds no model). A run of the scheduled task
+took the next due row of the work plan, row 150 (a): PJM's detailed report on
+the 2029/30 auction. PJM's files give cleared MW by area, not by company; the
+companies' own figures fill that part. Three results. First, PJM's run of the
+auction without the collar cleared at $594.48 per MW-day ($892.16 in ComEd),
+against $554.72 in the 2028/29 run; on the check's scale that is k = 2.2 (2.0
+before). Second, the stated shortfall of 16.3 GW leaves out the capacity that
+utilities hold in their own plans (FRR) above their obligation: 4.3 GW, against
+0.3 GW a year before. PJM says the plans hold it for load above its forecast.
+So the shortfall is 12.0 GW on PJM's own forecast and 16.3 GW only if that
+extra load comes too. Third, Talen cleared 7,827 MW (10,180 MW a year before)
+and sold about 2.9 GW for 2029/30 outside the auction. One agreement, 750 MW
+for seven delivery years at about $100M a year, is about $365 per MW-day, 8%
+above the cap, with six of the seven years after the collar. It is the first
+stated price for PJM capacity after May 2030 in our records, at k = 1.2 against
+our P50 of 0.9. One agreement does not move P50. The stances stand: Vistra and
+Talen are the variant, at low conviction [I].
+
+1. The sources. PJM's files, opened in full on 2026-12-28 [F]: the 2029/2030
+Base Residual Auction report (22 December 2026), the results workbook, the
+planning-parameters report and workbook, and the lists of resources in FRR
+capacity plans for 2028/29 and 2029/30. Utility Dive's report of 23 December,
+read in full [F2]. PJM's files give no cleared MW by company, so the four
+companies' own figures come from two search batches (seven searches), all
+search text [F2]; no company page was opened. A script took PJM's tables from
+the files into the hand-kept input. The input now has 45 sources (32 before)
+and 11 signals (8 before).
+
+2. The price without the collar, on the same offers [F]; the ratio and k are
+ours [E].
+
+| Delivery year | Price without the collar ($/MW-day) | Clearing price | Ratio | k on the $325 scale |
+|---|---|---|---|---|
+| 2027/28 | 529.80 | 333.44 | 1.59 | 1.9 |
+| 2028/29 | 554.72 | 325.00 | 1.71 | 2.0 |
+| 2029/30 | 594.48 | 337.83 | 1.76 | 2.2 |
+
+k = (price - $95) / ($325 - $95), the check's scale. The 2029/30 run gives
+$892.16 in ComEd and $674.08 in MAAC, and $32.4B in all against $16.2B. PJM
+says it does not know how offers would have changed. The path named "PJM
+uncapped" now uses the newest run, so its returns move: Constellation 9.2%
+(9.0% before), Vistra 13.1% (12.9%), Talen 16.9% (16.5%) and NRG 19.2% (18.9%).
+No other stored leaf of the check moved: the other five paths, the k that each
+price pays for and the buy levels are the same.
+
+3. Capacity in utility plans (FRR), MW of UCAP [E from F].
+
+| Delivery year | Auction offers | Auction offers plus all FRR commitments | All FRR commitments | FRR obligation | Above the obligation |
+|---|---|---|---|---|---|
+| 2026/27 | 135,191.8 | 147,125 | 11,933.2 | n/a | n/a |
+| 2027/28 | 136,147.6 | 147,786 | 11,638.4 | n/a | n/a |
+| 2028/29 | 139,594.6 | 150,790 | 11,195.4 | 10,863.8 | 331.6 |
+| 2029/30 | 133,533.5 | 148,799.8 | 15,266.3 | 10,932.9 | 4,333.4 |
+
+All FRR commitments = PJM's by-type table (auction offers plus all FRR
+commitments) less the auction's offers; PJM gives whole MW before 2029/30. PJM
+[F]: the shortfall "excludes the amount of capacity committed in the FRR plan
+above the current FRR obligation", which the plans hold "to serve future
+expected load above the 2026 long term load forecast". Installed capacity in
+the plans rose from 13.8 GW to 19.5 GW [F]. Bridge of the stated shortfall, GW:
+6.8 + 2.7 (requirement) - 0.1 (FRR obligation) + 6.9 (less cleared: offers down
+6.1, not cleared up 0.8) = 16.3. PJM names the causes of the fall in offers in
+this order: the move into utility plans, a lower pool-wide accreditation factor
+(76.7%, 78.3% before) and fewer demand-response offers [F]. In the press PJM
+put lower accreditation at 3 GW of the about 7 GW fall in cleared supply and
+demand response at about 1 GW [F2]. The 12.0 GW is not a better shortfall than
+16.3 GW: it is the shortfall if PJM's forecast is right, and 16.3 GW is the
+shortfall if the utilities' extra load comes too.
+
+4. The four companies in 2029/30 [F2]; revenue and shares are ours [E].
+
+| Company | Cleared MW 2028/29 | Cleared MW 2029/30 | Change | Capacity revenue at $337.83 ($B) | Share of PJM's cleared |
+|---|---|---|---|---|---|
+| Constellation | 18,875 | 18,625 | -250 (-1%) | 2.30 | 14.2% |
+| Vistra | 10,924 | 12,529 | +1,605 (+15%) | 1.54 | 9.5% |
+| Talen | 10,180 | 7,827 | -2,353 (-23%) | 0.97 | 6.0% |
+| NRG | 6,839 | 6,203 | -636 (-9%) | 0.76 | 4.7% |
+
+Together 45,184 MW, 34% of PJM's cleared capacity. Talen's revenue at the
+clearing price is within 1% of the figure that it states (a check). Talen's
+agreements outside the auction are about 2.9 GW for 2029/30, of which the
+search text itemizes 2.04 GW: 750 MW for seven delivery years, 588 MW for one
+and 702 MW for three. The plants of these agreements are new in PJM's 2029/30
+list of resources in utility plans [F], and all load in such plans is in the
+AEP zone [F]. The search text does not name the buyer, does not say whether the
+MW are accredited or installed, and gives no price for the other agreements.
+
+5. Returns on the 2029/30 MW (a sensitivity; the central case keeps the 2028/29
+MW) [E].
+
+| Company | MW, central | Basis | MW | Return at k = 0 (central) | Return at our P50 (central) | k at 10% |
+|---|---|---|---|---|---|---|
+| Constellation | 18,875 | 2029/30 cleared | 18,625 | 6.8% (6.8%) | 7.8% (7.8%) | 3.01 |
+| Vistra | 13,074 | 2029/30 cleared | 12,529 | 10.2% (10.2%) | 11.4% (11.4%) | -0.16 |
+| Talen | 10,180 | 2029/30 cleared | 7,827 | 12.1% (11.5%) | 14.0% (13.9%) | -0.93 |
+| Talen | 10,180 | 2029/30 cleared plus capacity agreements | 10,727 | 11.3% (11.5%) | 13.9% (13.9%) | -0.41 |
+| NRG | 6,839 | 2029/30 cleared | 6,203 | 16.3% (16.1%) | 17.4% (17.4%) | -3.86 |
+
+No company changes side of the 10% hurdle. For Talen the true case is between
+the two bases, because the agreements are fixed for one, three and seven
+delivery years. Vistra's 2029/30 figure is below the MW that the central case
+uses (13,074 MW, with our estimate for the plants that it bought), and its
+return at k = 0 stays 10.2%.
+
+6. Where the capacity is [F]/[E]. Each zone's load pays for a part of the
+cleared capacity (its base obligation); plants inside the zone cover this share
+of it: DAYTON 33%, BGE 44%, PEPCO 45%, PS 51%, DEOK 56%, JCPL 56%, ATSI 72%,
+DOM 88%. Three zones hold more than their part: DPL 127%, PL 118%, COMED 114%.
+A low share is not a shortage by itself; the import limits decide. PJM said it
+is most concerned about the Baltimore, Washington, D.C. and Northern Virginia
+areas [F2]. The forecast peak that the auction used includes 22.3 GW of
+large-load adjustments; Table B-9b of the 2026 load forecast gives 27.4 GW for
+summer 2029. Eight zones are equal and four are lower in the auction's
+parameters (DOM 8,213 MW against 11,932 MW, AEP 6,311 against 7,051, COMED
+3,128 against 3,504, PS 702 against 938). PJM's files do not say why; we do not
+use the difference.
+
+7. What it means [I]. (1) Capacity rent is moving out of the capped auction and
+into contracts with utilities: offers into the auction fell 6.1 GW while
+capacity in utility plans rose from 11.2 GW to 15.3 GW. An owner whose plant a
+utility can use is paid above the cap, and for years after the collar. (2) For
+k, both outside readings are above our P50 of 0.9: the price without the collar
+(k = 2.2) and the first long contract (k = 1.2). We keep P50: one contract is
+thin evidence, policy sets what follows the collar, and the contract is below
+our P90 of 1.5. The variant in Vistra and Talen, whose prices pay for k of
+-0.11 and -0.48, has its first market evidence; conviction stays low. (3)
+Talen's cleared MW fell because capacity moved to agreements, not because
+plants left. (4) On PJM's own forecast the shortfall is 12.0 GW, inside the
+10-15 GW band of the WP46 reading rule and not above it. It is still the third
+and the largest shortfall, so the risk of a state hold stays raised. The room
+file, the rent model, the gap model and the call do not change.
+
+Checks. (1) The plant-owner check has 37 checks (20 before), none failed, and
+two runs give identical outputs. The new checks hold PJM's detailed totals
+against the release's figures, the bridge, the sums of the by-type rows, the
+zonal obligations and the load adjustments, Table B-9b's zone sum, the order of
+the prices without the collar, Talen's stated revenue, and the source ids. A
+leaf compare with the outputs of before shows that only the path named PJM
+uncapped moved among the stored values. The book check and the guide book do
+not read that path; their outputs did not change, and the book-charts check has
+0 differences on 4 charts.
+
+(2) Scans on the new exports of the doc: the call table has no bad row; the
+database compare shows the 19 known rows; the totals scan gives ok 39, rounding
+24, explained 38, not a sum 27, by hand 0, as before; the chart scan in auto
+mode reads 69 charts (38 with a changed source) and 2,367 decimal values, has
+no hit and finds no value outside its sources; the edge scan has 1,275 edge
+shares in 79 files and 236 candidate lines, as before; the past-date scan has
+112 candidates (117 before; none is a date that this package made stale); the
+share-move scan against f075355, run before the commit, lists the four moved
+returns and finds their old forms only in the change log, where they are marked
+"before"; the stale-number scan on the five tabs, the registry and the
+hand-kept inputs has no hit outside chance matches, and a keyword search over
+the exports found no old value in the doc's current-state text.
+
+(3) The report keeps 88 pages, with no overflow at phone width and no console
+error; its plant-owner section has the new run, the new heading and one new
+point. A keyword search found one old sentence in the report's table of dated
+events (it said that the detailed report was not yet posted); that row now
+gives two results of the detailed report. The report differs from the report of
+before in 27 spots, all in those places. The catalog chain gives 73 assets, 431
+files, 58 ledger rows and 0 problems. No full rebuild check in this package:
+the changed script is a leaf check, and the weekly check is due from 2026-12-29
+12:00 UTC.
+
+Limits. The companies' figures are search text, not the filings. PJM gives no
+MW and no owner for the resources in utility plans; the capacity above the
+obligation is our difference of PJM's tables, not a PJM figure. What Talen
+added to its agreements after 11 November 2026 is not in the search text.
+Constellation, Vistra and NRG state no capacity outside the auction in what we
+read.
+
+Files: `supply/power_street/inputs/ipp_street.json` (hand-kept);
+`supply/power_street/ipp_check.py` and `docgen/gen_summary_report.py`
+(changed); `supply/power_street/out/ipp_check.json` and `.md`; the registry,
+the catalog, the edge-scan record and the summary report.
+
+Sources:
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf [F]
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results.xlsx [F]
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf [F]
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction.xlsx [F]
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-frr-resource-list.pdf [F]
+https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-frr-resource-list.pdf [F]
+https://www.pjm.com/markets-and-operations/rpm [F]
+https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/ [F2]
+https://www.stocktitan.net/sec-filings/CEG/8-k-constellation-energy-corp-reports-material-event-5f77921da0de.html [F2] (search text)
+https://www.panabee.com/news/vistra-clears-12-529-mw-in-pjm-auction-implies-1-54-billion-in-annual-capacity-revenue [F2] (search text)
+https://www.globenewswire.com/news-release/2026/12/22/3426527/0/en/talen-energy-reports-pjm-auction-results-for-the-2029-2030-planning-year.html [F2] (search text)
+https://www.publicpower.org/periodical/article/talen-signs-750-mw-long-term-capacity-agreement [F2] (search text)
+https://www.stocktitan.net/sec-filings/NRG/8-k-nrg-energy-inc-reports-material-event-3775a00978f3.html [F2] (search text)
+
 ### Broadcom's annual report: the margin test passes; guarantees capped at $72B and supply bought for its own FY2028 view (WP143; 2026-12-27)
 
 Result [F2]/[E]/[I]: the call does not change and no input of the gap model
