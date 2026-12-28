@@ -1,6 +1,6 @@
 {
  "_about": "WP70: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Every number here is E (computed); inputs carry their own labels in ipp_street.json.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-28",
  "valuation_date": "2026-12-18",
  "valuation": {
   "cost_of_equity": [
@@ -63,7 +63,9 @@
   "p2930_used": 337.83,
   "p2930_label": "F",
   "uncapped_2028_29": 554.72,
-  "k_uncapped": 1.999
+  "uncapped_year_used": "2029/30",
+  "uncapped_used": 594.48,
+  "k_uncapped": 2.172
  },
  "paths": {
   "k0": {
@@ -87,8 +89,8 @@
    "text": "rent model 2030 P90 held (k = 1.5)"
   },
   "pjm_uncapped": {
-   "k": 1.999,
-   "text": "PJM's uncapped 2028/29 price held (k = 2.00)"
+   "k": 2.172,
+   "text": "PJM's uncapped 2029/30 price held (k = 2.17)"
   }
  },
  "levels_at_hurdle": {
@@ -100,7 +102,7 @@
     "ours_p50": 185.5591,
     "k1": 188.3332,
     "ours_p90": 202.2037,
-    "pjm_uncapped": 216.0405
+    "pjm_uncapped": 220.8361
    },
    "vst": {
     "k0": 139.2483,
@@ -108,7 +110,7 @@
     "ours_p50": 157.674,
     "k1": 159.7213,
     "ours_p90": 169.9578,
-    "pjm_uncapped": 180.1694
+    "pjm_uncapped": 183.7085
    },
    "tln": {
     "k0": 438.4664,
@@ -116,7 +118,7 @@
     "ours_p50": 550.2488,
     "k1": 562.6691,
     "ours_p90": 624.7704,
-    "pjm_uncapped": 686.7206
+    "pjm_uncapped": 708.1915
    },
    "nrg": {
     "k0": 155.8128,
@@ -124,7 +126,7 @@
     "ours_p50": 171.3704,
     "k1": 173.0991,
     "ours_p90": 181.7422,
-    "pjm_uncapped": 190.3643
+    "pjm_uncapped": 193.3526
    }
   }
  },
@@ -260,7 +262,7 @@
     "ours_p50": 0.0783,
     "k1": 0.0794,
     "ours_p90": 0.0848,
-    "pjm_uncapped": 0.0901
+    "pjm_uncapped": 0.0919
    },
    "grid_k": {
     "points": 27,
@@ -396,7 +398,7 @@
     "ours_p50": 0.1143,
     "k1": 0.1156,
     "ours_p90": 0.1223,
-    "pjm_uncapped": 0.1287
+    "pjm_uncapped": 0.1308
    },
    "grid_k": {
     "points": 54,
@@ -534,7 +536,7 @@
     "ours_p50": 0.1389,
     "k1": 0.1415,
     "ours_p90": 0.1537,
-    "pjm_uncapped": 0.1652
+    "pjm_uncapped": 0.1691
    },
    "grid_k": {
     "points": 54,
@@ -670,7 +672,7 @@
     "ours_p50": 0.1743,
     "k1": 0.1757,
     "ours_p90": 0.1826,
-    "pjm_uncapped": 0.1893
+    "pjm_uncapped": 0.1916
    },
    "grid_k": {
     "points": 27,
@@ -829,6 +831,24 @@
    "reading": "On PJM's own numbers the uncapped price is about 2x the cap rent (k about 2.0 on a $95 normal). Compare the k that each share price pays for, in the check."
   },
   {
+   "id": "pjm_uncapped_2029_30",
+   "what": "PJM (detailed report of 22 December 2026): without the collar, 2029/30 would have cleared at $594.48 ($892.16 in ComEd; $674.08 in MAAC), on the same offers; $32.4B against $16.2B",
+   "label": "F",
+   "reading": "The price without the collar rose in each of the three simulated years. The check computes the k of each. PJM does not know how offers would have changed without the collar."
+  },
+  {
+   "id": "capacity_in_utility_plans",
+   "what": "PJM (detailed report): the shortfall of 16,313.3 MW 'excludes the amount of capacity committed in the FRR plan above the current FRR obligation'; the utilities with their own capacity plans committed 'a significant amount of MWs above the current obligation to serve future expected load above the 2026 long term load forecast'; 'much of the reduction in supply is due to resources committing to serve counterparties outside of the RPM auction'",
+   "label": "F",
+   "reading": "Part of the fall in offered supply is capacity that moved into utility plans; it still exists, and it is held for load that the forecast does not count. The check sizes it from PJM's tables."
+  },
+  {
+   "id": "talen_capacity_agreements",
+   "what": "Talen (11 November and 22 December 2026): capacity agreements outside the auction of about 2.9 GW for 2029/30, among them 750 MW from Guernsey for seven delivery years (2029/30 to 2035/36) for about $100M a year; Guernsey County and Waterford are in PJM's list of resources in utility plans for 2029/30 and were not in the list for 2028/29",
+   "label": "F2",
+   "reading": "The first stated price for PJM capacity after the collar: a buyer pays for seven years. The check converts the stated revenue to $ per MW-day and to k."
+  },
+  {
    "id": "new_entry_needs_more",
    "what": "Aurora Energy Research: new generation needs 'significantly more' than the $325 cap to be built (Utility Dive, 15 July 2026)",
    "label": "F",
@@ -880,7 +900,7 @@
      "ours_p50": 7.8,
      "k1": 7.9,
      "ours_p90": 8.5,
-     "pjm_uncapped": 9.0
+     "pjm_uncapped": 9.2
     },
     "irr_gain_k0_to_ours_p50_points": 1.0,
     "k_at_10pct": 2.98,
@@ -891,7 +911,7 @@
      "ours_p50": 186.0,
      "k1": 188.0,
      "ours_p90": 202.0,
-     "pjm_uncapped": 216.0
+     "pjm_uncapped": 221.0
     },
     "levels_by_hurdle": {
      "0.08": {
@@ -965,7 +985,7 @@
      "ours_p50": 11.4,
      "k1": 11.6,
      "ours_p90": 12.2,
-     "pjm_uncapped": 12.9
+     "pjm_uncapped": 13.1
     },
     "irr_gain_k0_to_ours_p50_points": 1.3,
     "k_at_10pct": -0.11,
@@ -976,7 +996,7 @@
      "ours_p50": 158.0,
      "k1": 160.0,
      "ours_p90": 170.0,
-     "pjm_uncapped": 180.0
+     "pjm_uncapped": 184.0
     },
     "levels_by_hurdle": {
      "0.08": {
@@ -1050,7 +1070,7 @@
      "ours_p50": 13.9,
      "k1": 14.1,
      "ours_p90": 15.4,
-     "pjm_uncapped": 16.5
+     "pjm_uncapped": 16.9
     },
     "irr_gain_k0_to_ours_p50_points": 2.4,
     "k_at_10pct": -0.48,
@@ -1061,7 +1081,7 @@
      "ours_p50": 550.0,
      "k1": 563.0,
      "ours_p90": 625.0,
-     "pjm_uncapped": 687.0
+     "pjm_uncapped": 708.0
     },
     "levels_by_hurdle": {
      "0.08": {
@@ -1135,7 +1155,7 @@
      "ours_p50": 17.4,
      "k1": 17.6,
      "ours_p90": 18.3,
-     "pjm_uncapped": 18.9
+     "pjm_uncapped": 19.2
     },
     "irr_gain_k0_to_ours_p50_points": 1.3,
     "k_at_10pct": -3.4,
@@ -1146,7 +1166,7 @@
      "ours_p50": 171.0,
      "k1": 173.0,
      "ours_p90": 182.0,
-     "pjm_uncapped": 190.0
+     "pjm_uncapped": 193.0
     },
     "levels_by_hurdle": {
      "0.08": {
@@ -1209,7 +1229,7 @@
     }
    }
   },
-  "k_uncapped": 2.0,
+  "k_uncapped": 2.2,
   "k_ours": {
    "p10": 0.5,
    "p50": 0.9,
@@ -1244,6 +1264,257 @@
     "cogentrix_to_vistra": 1.9,
     "nrg_plants_to_ls_power": 0.4
    }
+  },
+  "wp144": {
+   "utility_plans": {
+    "all_gw": {
+     "2026/27": 11.9,
+     "2027/28": 11.6,
+     "2028/29": 11.2,
+     "2029/30": 15.3
+    },
+    "all_mw": {
+     "2026/27": 11933.0,
+     "2027/28": 11638.0,
+     "2028/29": 11195.0,
+     "2029/30": 15266.0
+    },
+    "above_mw": {
+     "2028/29": 332.0,
+     "2029/30": 4333.0
+    },
+    "above_gw": {
+     "2028/29": 0.3,
+     "2029/30": 4.3
+    },
+    "above_as_forecast_peak_gw": 4.7,
+    "icap_in_plans_gw": {
+     "2028/29": 13.8,
+     "2029/30": 19.5
+    }
+   },
+   "shortfall": {
+    "gw": {
+     "2028/29": 6.8,
+     "2029/30": 16.3
+    },
+    "counting_the_plans_gw": {
+     "2028/29": 6.5,
+     "2029/30": 12.0
+    },
+    "bridge_gw": {
+     "short_prior_mw": 6.8,
+     "requirement_up_mw": 2.7,
+     "frr_obligation_up_mw": 0.1,
+     "cleared_down_mw": 6.9,
+     "of_which_offered_down_mw": 6.1,
+     "of_which_uncleared_up_mw": 0.8,
+     "short_mw": 16.3
+    },
+    "share_of_the_rise_that_moved_into_plans_pct": 42.0
+   },
+   "without_the_collar": {
+    "2027/28": {
+     "price": 529.8,
+     "clearing_price": 333.44,
+     "ratio": 1.59,
+     "k": 1.9
+    },
+    "2028/29": {
+     "price": 554.72,
+     "clearing_price": 325.0,
+     "ratio": 1.71,
+     "k": 2.0
+    },
+    "2029/30": {
+     "price": 594.48,
+     "clearing_price": 337.83,
+     "ratio": 1.76,
+     "k": 2.2
+    }
+   },
+   "without_the_collar_value_b": 32.4,
+   "without_the_collar_comed": 892.16,
+   "without_the_collar_maac": 674.08,
+   "local": {
+    "MAAC": {
+     "gap_mw": 5314.0,
+     "cover_pct": 111.0
+    },
+    "EMAAC": {
+     "gap_mw": -959.0,
+     "cover_pct": 96.0
+    },
+    "SWMAAC": {
+     "gap_mw": -3299.0,
+     "cover_pct": 66.0
+    },
+    "PJM WEST": {
+     "gap_mw": -3751.0,
+     "cover_pct": 94.0
+    },
+    "PS": {
+     "gap_mw": -4062.0,
+     "cover_pct": 51.0
+    },
+    "DPL": {
+     "gap_mw": 829.0,
+     "cover_pct": 127.0
+    },
+    "PEPCO": {
+     "gap_mw": -2594.0,
+     "cover_pct": 45.0
+    },
+    "ATSI": {
+     "gap_mw": -2884.0,
+     "cover_pct": 72.0
+    },
+    "COMED": {
+     "gap_mw": 2503.0,
+     "cover_pct": 114.0
+    },
+    "BGE": {
+     "gap_mw": -2829.0,
+     "cover_pct": 44.0
+    },
+    "PL": {
+     "gap_mw": 1350.0,
+     "cover_pct": 118.0
+    },
+    "DAYTON": {
+     "gap_mw": -1937.0,
+     "cover_pct": 33.0
+    },
+    "DEOK": {
+     "gap_mw": -1835.0,
+     "cover_pct": 56.0
+    },
+    "DOM": {
+     "gap_mw": -2801.0,
+     "cover_pct": 88.0
+    },
+    "JCPL": {
+     "gap_mw": -2064.0,
+     "cover_pct": 56.0
+    }
+   },
+   "load_adder": {
+    "total_gw": 22.3,
+    "b9b_2029_gw": 27.4,
+    "differ": {
+     "PS": {
+      "adder_mw": 702.0,
+      "b9b_2029_mw": 938.0
+     },
+     "AEP": {
+      "adder_mw": 6311.0,
+      "b9b_2029_mw": 7051.0
+     },
+     "COMED": {
+      "adder_mw": 3128.0,
+      "b9b_2029_mw": 3504.0
+     },
+     "DOM": {
+      "adder_mw": 8213.0,
+      "b9b_2029_mw": 11932.0
+     }
+    },
+    "zones_equal": 8,
+    "frr_load_gw": 11.8,
+    "frr_part_of_adder_mw": 1691.0,
+    "rpm_part_gw": 20.6
+   },
+   "companies": {
+    "ceg": {
+     "mw_2029_30": 18625.0,
+     "mw_2028_29": 18875.0,
+     "change_mw": -250.0,
+     "change_pct": -1.0,
+     "revenue_2029_30_b": 2.3,
+     "share_of_pjm_cleared_pct": 14.2,
+     "outside_auction_gw": null
+    },
+    "vst": {
+     "mw_2029_30": 12529.0,
+     "mw_2028_29": 10924.0,
+     "change_mw": 1605.0,
+     "change_pct": 15.0,
+     "revenue_2029_30_b": 1.54,
+     "share_of_pjm_cleared_pct": 9.5,
+     "outside_auction_gw": null
+    },
+    "tln": {
+     "mw_2029_30": 7827.0,
+     "mw_2028_29": 10180.0,
+     "change_mw": -2353.0,
+     "change_pct": -23.0,
+     "revenue_2029_30_b": 0.97,
+     "share_of_pjm_cleared_pct": 6.0,
+     "outside_auction_gw": 2.9
+    },
+    "nrg": {
+     "mw_2029_30": 6203.0,
+     "mw_2028_29": 6839.0,
+     "change_mw": -636.0,
+     "change_pct": -9.0,
+     "revenue_2029_30_b": 0.76,
+     "share_of_pjm_cleared_pct": 4.7,
+     "outside_auction_gw": null
+    }
+   },
+   "together": {
+    "mw_2029_30": 45184.0,
+    "share_of_pjm_cleared_pct": 34.0
+   },
+   "agreement": {
+    "price": 365.0,
+    "above_the_2029_30_cap_pct": 8.0,
+    "k": 1.2,
+    "itemized_gw": 2.04,
+    "total_gw": 2.9,
+    "not_itemized_gw": 0.86
+   },
+   "sensitivity": {
+    "ceg": {
+     "cleared_2029_30": {
+      "mw": 18625.0,
+      "irr_k0_pct": 6.8,
+      "irr_ours_p50_pct": 7.8,
+      "k_at_10pct": 3.01
+     }
+    },
+    "vst": {
+     "cleared_2029_30": {
+      "mw": 12529.0,
+      "irr_k0_pct": 10.2,
+      "irr_ours_p50_pct": 11.4,
+      "k_at_10pct": -0.16
+     }
+    },
+    "tln": {
+     "cleared_2029_30": {
+      "mw": 7827.0,
+      "irr_k0_pct": 12.1,
+      "irr_ours_p50_pct": 14.0,
+      "k_at_10pct": -0.93
+     },
+     "cleared_plus_agreements": {
+      "mw": 10727.0,
+      "irr_k0_pct": 11.3,
+      "irr_ours_p50_pct": 13.9,
+      "k_at_10pct": -0.41
+     }
+    },
+    "nrg": {
+     "cleared_2029_30": {
+      "mw": 6203.0,
+      "irr_k0_pct": 16.3,
+      "irr_ours_p50_pct": 17.4,
+      "k_at_10pct": -3.86
+     }
+    }
+   },
+   "sides_of_the_hurdle_unchanged": true
   }
  },
  "new_contracts": {
@@ -1298,6 +1569,368 @@
    "shortfall": "above 10 GW: the risk of a state hold rises",
    "k_after_the_collar": "at the cap: our P50 (0.9) stays"
   }
+ },
+ "detail_2029_30": {
+  "_about": "WP144: PJM's detailed report on the 2029/30 auction, read on 28 December 2026. Inputs F and F2 in ipp_street.json (auction_2029_30_detail; each company's cleared_mw_2029_30; Talen's capacity_agreements); every number here is E. The central valuation keeps the 2028/29 cleared MW.",
+  "utility_plans": {
+   "all_frr_commitments_mw": {
+    "2026/27": 11933.2,
+    "2027/28": 11638.4,
+    "2028/29": 11195.4,
+    "2029/30": 15266.3
+   },
+   "frr_obligation_mw": {
+    "2028/29": 10863.8,
+    "2029/30": 10932.9
+   },
+   "above_the_obligation_mw": {
+    "2028/29": 331.6,
+    "2029/30": 4333.4
+   },
+   "above_as_forecast_peak_mw": 4693.9,
+   "icap_in_plans_mw": {
+    "2028/29": 13765.6,
+    "2029/30": 19456.7
+   },
+   "basis": "All FRR commitments = PJM's by-type table (auction offers plus all FRR commitments, offered column) less the auction's offered MW. Whole-MW totals before 2029/30, so those years are good to about 1 MW."
+  },
+  "shortfall": {
+   "bridge_mw": {
+    "short_prior_mw": 6831.3,
+    "requirement_up_mw": 2699.5,
+    "frr_obligation_up_mw": 69.1,
+    "cleared_down_mw": 6851.6,
+    "of_which_offered_down_mw": 6061.1,
+    "of_which_uncleared_up_mw": 790.5,
+    "short_mw": 16313.3
+   },
+   "counting_the_plans_mw": {
+    "2028/29": 6499.7,
+    "2029/30": 11979.9
+   },
+   "share_of_the_rise_that_moved_into_plans": 0.422
+  },
+  "without_the_collar": {
+   "2027/28": {
+    "price": 529.8,
+    "clearing_price": 333.44,
+    "ratio_to_clearing_price": 1.5889,
+    "k": 1.8904
+   },
+   "2028/29": {
+    "price": 554.72,
+    "clearing_price": 325.0,
+    "ratio_to_clearing_price": 1.7068,
+    "k": 1.9988
+   },
+   "2029/30": {
+    "price": 594.48,
+    "clearing_price": 337.83,
+    "ratio_to_clearing_price": 1.7597,
+    "k": 2.1717
+   }
+  },
+  "local": {
+   "MAAC": {
+    "obligation_mw": 46893.1,
+    "internal_cleared_mw": 52206.9,
+    "internal_less_obligation_mw": 5313.8,
+    "cover": 1.1133
+   },
+   "EMAAC": {
+    "obligation_mw": 25114.2,
+    "internal_cleared_mw": 24155.7,
+    "internal_less_obligation_mw": -958.5,
+    "cover": 0.9618
+   },
+   "SWMAAC": {
+    "obligation_mw": 9825.9,
+    "internal_cleared_mw": 6526.9,
+    "internal_less_obligation_mw": -3299.0,
+    "cover": 0.6643
+   },
+   "PJM WEST": {
+    "obligation_mw": 60482.2,
+    "internal_cleared_mw": 56731.4,
+    "internal_less_obligation_mw": -3750.8,
+    "cover": 0.938
+   },
+   "PS": {
+    "obligation_mw": 8239.2,
+    "internal_cleared_mw": 4176.9,
+    "internal_less_obligation_mw": -4062.3,
+    "cover": 0.507
+   },
+   "DPL": {
+    "obligation_mw": 3070.8,
+    "internal_cleared_mw": 3899.8,
+    "internal_less_obligation_mw": 829.0,
+    "cover": 1.27
+   },
+   "PEPCO": {
+    "obligation_mw": 4734.7,
+    "internal_cleared_mw": 2140.8,
+    "internal_less_obligation_mw": -2593.9,
+    "cover": 0.4522
+   },
+   "ATSI": {
+    "obligation_mw": 10289.9,
+    "internal_cleared_mw": 7406.4,
+    "internal_less_obligation_mw": -2883.5,
+    "cover": 0.7198
+   },
+   "COMED": {
+    "obligation_mw": 17643.7,
+    "internal_cleared_mw": 20146.4,
+    "internal_less_obligation_mw": 2502.7,
+    "cover": 1.1418
+   },
+   "BGE": {
+    "obligation_mw": 5091.2,
+    "internal_cleared_mw": 2262.0,
+    "internal_less_obligation_mw": -2829.2,
+    "cover": 0.4443
+   },
+   "PL": {
+    "obligation_mw": 7356.3,
+    "internal_cleared_mw": 8706.0,
+    "internal_less_obligation_mw": 1349.7,
+    "cover": 1.1835
+   },
+   "DAYTON": {
+    "obligation_mw": 2906.5,
+    "internal_cleared_mw": 969.3,
+    "internal_less_obligation_mw": -1937.2,
+    "cover": 0.3335
+   },
+   "DEOK": {
+    "obligation_mw": 4195.1,
+    "internal_cleared_mw": 2360.2,
+    "internal_less_obligation_mw": -1834.9,
+    "cover": 0.5626
+   },
+   "DOM": {
+    "obligation_mw": 24090.9,
+    "internal_cleared_mw": 21290.4,
+    "internal_less_obligation_mw": -2800.5,
+    "cover": 0.8838
+   },
+   "JCPL": {
+    "obligation_mw": 4646.9,
+    "internal_cleared_mw": 2582.7,
+    "internal_less_obligation_mw": -2064.2,
+    "cover": 0.5558
+   }
+  },
+  "load_adder": {
+   "by_zone": {
+    "BGE": {
+     "adder_mw": 110.0,
+     "b9b_2029_mw": 110.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "JCPL": {
+     "adder_mw": 1.0,
+     "b9b_2029_mw": 1.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "METED": {
+     "adder_mw": 10.0,
+     "b9b_2029_mw": 10.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "PECO": {
+     "adder_mw": 517.0,
+     "b9b_2029_mw": 517.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "PS": {
+     "adder_mw": 702.0,
+     "b9b_2029_mw": 938.0,
+     "adder_less_b9b_mw": -236.0
+    },
+    "AEP": {
+     "adder_mw": 6311.0,
+     "b9b_2029_mw": 7051.0,
+     "adder_less_b9b_mw": -740.0
+    },
+    "APS": {
+     "adder_mw": 590.0,
+     "b9b_2029_mw": 590.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "ATSI": {
+     "adder_mw": 431.0,
+     "b9b_2029_mw": 431.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "COMED": {
+     "adder_mw": 3128.0,
+     "b9b_2029_mw": 3504.0,
+     "adder_less_b9b_mw": -376.0
+    },
+    "DAYTON": {
+     "adder_mw": 411.0,
+     "b9b_2029_mw": 411.0,
+     "adder_less_b9b_mw": 0.0
+    },
+    "DOM": {
+     "adder_mw": 8213.0,
+     "b9b_2029_mw": 11932.0,
+     "adder_less_b9b_mw": -3719.0
+    },
+    "PL (incl. UGI)": {
+     "adder_mw": 1876.0,
+     "b9b_2029_mw": 1876.0,
+     "adder_less_b9b_mw": 0.0
+    }
+   },
+   "total": {
+    "adder_mw": 22300.0,
+    "b9b_2029_mw": 27371.0,
+    "adder_less_b9b_mw": -5071.0,
+    "rpm_part_mw": 20609.1,
+    "frr_part_mw": 1690.9
+   },
+   "frr_load_mw": 11842.4
+  },
+  "companies": {
+   "ceg": {
+    "mw_2029_30": 18625.0,
+    "mw_2028_29": 18875.0,
+    "change_mw": -250.0,
+    "change_share": -0.0132,
+    "outside_auction_mw": null,
+    "revenue_2029_30_b": 2.2966,
+    "revenue_stated_b": null,
+    "share_of_pjm_cleared": 0.1417,
+    "label": "F2"
+   },
+   "vst": {
+    "mw_2029_30": 12529.0,
+    "mw_2028_29": 10924.0,
+    "change_mw": 1605.0,
+    "change_share": 0.1469,
+    "outside_auction_mw": null,
+    "revenue_2029_30_b": 1.5449,
+    "revenue_stated_b": null,
+    "share_of_pjm_cleared": 0.0953,
+    "label": "F2"
+   },
+   "tln": {
+    "mw_2029_30": 7827.0,
+    "mw_2028_29": 10180.0,
+    "change_mw": -2353.0,
+    "change_share": -0.2311,
+    "outside_auction_mw": 2900.0,
+    "revenue_2029_30_b": 0.9651,
+    "revenue_stated_b": 0.965,
+    "share_of_pjm_cleared": 0.0595,
+    "label": "F2"
+   },
+   "nrg": {
+    "mw_2029_30": 6203.0,
+    "mw_2028_29": 6839.0,
+    "change_mw": -636.0,
+    "change_share": -0.093,
+    "outside_auction_mw": null,
+    "revenue_2029_30_b": 0.7649,
+    "revenue_stated_b": null,
+    "share_of_pjm_cleared": 0.0472,
+    "label": "F2"
+   }
+  },
+  "together": {
+   "mw_2029_30": 45184.0,
+   "mw_2028_29": 46818.0,
+   "share_of_pjm_cleared": 0.3437
+  },
+  "agreement": {
+   "mw": 750.0,
+   "first": "2029/30",
+   "last": "2035/36",
+   "delivery_years": 7,
+   "delivery_years_after_the_collar": 6,
+   "revenue_m_a_year": 100.0,
+   "price_usd_mw_day": 365.2968,
+   "ratio_to_2029_30_cap": 1.0813,
+   "k": 1.1752,
+   "itemized_mw": 2040.0,
+   "total_2029_30_mw": 2900.0,
+   "not_itemized_mw": 860.0,
+   "label": "F2"
+  },
+  "sensitivity_2029_30_mw": {
+   "ceg": {
+    "mw_central": 18875.0,
+    "irr_k0_central": 0.0681,
+    "irr_ours_p50_central": 0.0783,
+    "bases": {
+     "cleared_2029_30": {
+      "mw": 18625.0,
+      "irr_k0": 0.0682,
+      "irr_ours_p50": 0.0783,
+      "k_at_hurdle": 3.0054,
+      "side_k0_same": true,
+      "side_ours_p50_same": true
+     }
+    }
+   },
+   "vst": {
+    "mw_central": 13074.0,
+    "irr_k0_central": 0.1016,
+    "irr_ours_p50_central": 0.1143,
+    "bases": {
+     "cleared_2029_30": {
+      "mw": 12529.0,
+      "irr_k0": 0.1022,
+      "irr_ours_p50": 0.1144,
+      "k_at_hurdle": -0.1588,
+      "side_k0_same": true,
+      "side_ours_p50_same": true
+     }
+    }
+   },
+   "tln": {
+    "mw_central": 10180.0,
+    "irr_k0_central": 0.1145,
+    "irr_ours_p50_central": 0.1389,
+    "bases": {
+     "cleared_2029_30": {
+      "mw": 7827.0,
+      "irr_k0": 0.1211,
+      "irr_ours_p50": 0.1396,
+      "k_at_hurdle": -0.9296,
+      "side_k0_same": true,
+      "side_ours_p50_same": true
+     },
+     "cleared_plus_agreements": {
+      "mw": 10727.0,
+      "irr_k0": 0.1129,
+      "irr_ours_p50": 0.1388,
+      "k_at_hurdle": -0.4065,
+      "side_k0_same": true,
+      "side_ours_p50_same": true
+     }
+    }
+   },
+   "nrg": {
+    "mw_central": 6839.0,
+    "irr_k0_central": 0.161,
+    "irr_ours_p50_central": 0.1743,
+    "bases": {
+     "cleared_2029_30": {
+      "mw": 6203.0,
+      "irr_k0": 0.1625,
+      "irr_ours_p50": 0.1745,
+      "k_at_hurdle": -3.8551,
+      "side_k0_same": true,
+      "side_ours_p50_same": true
+     }
+    }
+   }
+  },
+  "sides_of_the_hurdle_unchanged": true
  },
  "checks": [
   {
@@ -1373,9 +2006,9 @@
    ]
   },
   {
-   "check": "PJM's uncapped 2028/29 price means a k between 1.5 and 2.5",
+   "check": "PJM's uncapped 2029/30 price means a k between 1.5 and 2.5",
    "ok": true,
-   "detail": 1.999
+   "detail": 2.172
   },
   {
    "check": "the rent model's P50 for 2030 matches its own 2030 rent path within 0.03",
@@ -1405,7 +2038,7 @@
      "ours_p50": 185.56,
      "k1": 188.33,
      "ours_p90": 202.2,
-     "pjm_uncapped": 216.04
+     "pjm_uncapped": 220.84
     },
     "vst": {
      "k0": 139.25,
@@ -1413,7 +2046,7 @@
      "ours_p50": 157.67,
      "k1": 159.72,
      "ours_p90": 169.96,
-     "pjm_uncapped": 180.17
+     "pjm_uncapped": 183.71
     },
     "tln": {
      "k0": 438.47,
@@ -1421,7 +2054,7 @@
      "ours_p50": 550.25,
      "k1": 562.67,
      "ours_p90": 624.77,
-     "pjm_uncapped": 686.72
+     "pjm_uncapped": 708.19
     },
     "nrg": {
      "k0": 155.81,
@@ -1429,7 +2062,7 @@
      "ours_p50": 171.37,
      "k1": 173.1,
      "ours_p90": 181.74,
-     "pjm_uncapped": 190.36
+     "pjm_uncapped": 193.35
     }
    }
   },
@@ -1621,6 +2254,114 @@
      ]
     }
    }
+  },
+  {
+   "check": "WP144: PJM's detailed totals match the release's figures to the MW",
+   "ok": true,
+   "detail": [
+    131466.2,
+    10932.9,
+    142399.1,
+    16313.3,
+    133533.5,
+    1343.7
+   ]
+  },
+  {
+   "check": "WP144: cleared plus the shortfall equals the auction's requirement net of FRR",
+   "ok": true,
+   "detail": 147779.5
+  },
+  {
+   "check": "WP144: the requirement rose by PJM's stated figure (within 1 MW)",
+   "ok": true,
+   "detail": 2699.5
+  },
+  {
+   "check": "WP144: the bridge of the shortfall closes",
+   "ok": true,
+   "detail": {
+    "short_prior_mw": 6831.3,
+    "requirement_up_mw": 2699.5,
+    "frr_obligation_up_mw": 69.1,
+    "cleared_down_mw": 6851.6,
+    "of_which_offered_down_mw": 6061.1,
+    "of_which_uncleared_up_mw": 790.5,
+    "short_mw": 16313.3
+   }
+  },
+  {
+   "check": "WP144: the by-type rows sum to PJM's whole-MW totals (offered and cleared)",
+   "ok": true,
+   "detail": [
+    148799.8,
+    147063.5
+   ]
+  },
+  {
+   "check": "WP144: capacity in utility plans is the same from the offered and the cleared columns (within 0.6 MW)",
+   "ok": true,
+   "detail": [
+    15266.3,
+    15266.3
+   ]
+  },
+  {
+   "check": "WP144: the FRR obligation is the FRR load times the pool requirement (within 1 MW)",
+   "ok": true,
+   "detail": 10932.9
+  },
+  {
+   "check": "WP144: the zonal adders sum to the RTO adder, and the auction's zonal adjustments to the workbook's total",
+   "ok": true,
+   "detail": [
+    22300.0,
+    20609.1
+   ]
+  },
+  {
+   "check": "WP144: the zonal base obligations sum to the cleared total (within 0.6 MW)",
+   "ok": true,
+   "detail": 131466.2
+  },
+  {
+   "check": "WP144: the forecast peak of the parameters is the stored forecast peak (within 1 MW)",
+   "ok": true,
+   "detail": 171915.5
+  },
+  {
+   "check": "WP144: Table B-9b's zones sum to its RTO figure for 2029",
+   "ok": true,
+   "detail": 27371
+  },
+  {
+   "check": "WP144: no area cleared more than it offered",
+   "ok": true,
+   "detail": 18
+  },
+  {
+   "check": "WP144: the price without the collar is above the clearing price in each simulated year and rises each year",
+   "ok": true,
+   "detail": {
+    "2027/28": 1.589,
+    "2028/29": 1.707,
+    "2029/30": 1.76
+   }
+  },
+  {
+   "check": "WP144: Talen's stated 2029/30 capacity revenue is cleared MW x price x 365 within 1%",
+   "ok": true,
+   "detail": 0.9651
+  },
+  {
+   "check": "WP144: the four hold 25-45% of PJM's cleared 2029/30 capacity",
+   "ok": true,
+   "detail": 0.3437
+  },
+  {
+   "check": "WP144: every source id named in the WP144 inputs exists",
+   "ok": true,
+   "detail": 12
   }
  ],
  "checks_failed": []

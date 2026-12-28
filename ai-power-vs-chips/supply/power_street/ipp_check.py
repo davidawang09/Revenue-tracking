@@ -21,7 +21,8 @@ Method
      without rent + k x the full-year rent at the cap) growing at g; mid-year discounting from the valuation date;
      tax 25%. Talen: the capacity cash it sold on 1 October 2026 is a claim ahead of the shares.
   3. Readings: (a) the return (IRR) at today's price for each k: 0, the rent model's 2030 P10 / P50 / P90 held for good,
-     1, and the k of PJM's own uncapped simulation for 2028/29; (b) the k that the price pays for at a 10% cost of
+     1, and the k of PJM's own uncapped simulation (the newest delivery year simulated: 2029/30 since WP144); (b)
+     the k that the price pays for at a 10% cost of
      equity, and the steady capacity price that k means; (c) the value at stake after the collar (k = 1 less k = 0) as
      a share of the market value, and the value of each $10/MW-day of steady price after the collar.
   4. Grid: cost of equity x growth x price x the cleared-MW basis (Vistra) x the sold capacity cash (Talen).
@@ -29,10 +30,15 @@ Method
      the signal effect (k after the collar scaled to where the price clears between normal and the cap).
   6. Private-market cross-check: 2026 prices per kW for PJM gas plants and for fleets partly or wholly outside PJM,
      against the capacity rent per kW.
+  7. WP144 (2026-12-28), PJM's detailed report on the 2029/30 auction: the capacity that utilities hold in their own
+     plans (FRR) above their obligation, the bridge of the shortfall, the price without the collar by year, the local
+     balance by area, the load-adjustment adder against the forecast's Table B-9b, the four companies' 2029/30
+     cleared MW, the price of Talen's seven-year capacity agreement, and the returns on the 2029/30 MW basis (a
+     sensitivity: the central case keeps the 2028/29 basis).
 
 Labels: inputs carry their own labels in ipp_street.json (F, F2, E, S); every number computed here is E.
 Reads: supply/power_street/inputs/ipp_street.json; supply/rent/inputs/rent_inputs.json;
-supply/rent/out/rent_balance.json.
+supply/rent/out/rent_balance.json; gov/out/pjm_b9b.json (WP144).
 Writes: supply/power_street/out/ipp_check.json and supply/power_street/out/ipp_check.md.
 Run from ai-power-vs-chips/:  python3 -I supply/power_street/ipp_check.py
 """
@@ -92,7 +98,8 @@ NORMAL = NORMALS[1]
 K_OURS = dict(zip(("p10", "p50", "p90"), GO_IN["forward"]["mult_override"]["2030"]))
 AI_SHARE = GO_IN["ai_share"]
 UNC = P["uncapped_simulation"]
-K_UNCAPPED = (UNC["2028/29"] - NORMAL) / (CAP - NORMAL)
+UNC_DY = "2029/30" if "2029/30" in UNC else "2028/29"      # WP144: the newest delivery year that PJM simulated
+K_UNCAPPED = (UNC[UNC_DY] - NORMAL) / (CAP - NORMAL)
 P2930_INPUT = next(d for d in DYS if d["dy"] == "2029/30")["price"]
 
 
@@ -228,7 +235,7 @@ PATHS = {"k0": 0.0, "ours_p10": K_OURS["p10"], "ours_p50": K_OURS["p50"], "k1": 
 PATH_TEXT = {"k0": "normal after the collar (k = 0)", "ours_p10": "rent model 2030 P10 held (k = %s)" % K_OURS["p10"],
              "ours_p50": "rent model 2030 P50 held (k = %s)" % K_OURS["p50"], "k1": "cap held for good (k = 1)",
              "ours_p90": "rent model 2030 P90 held (k = %s)" % K_OURS["p90"],
-             "pjm_uncapped": "PJM's uncapped 2028/29 price held (k = %s)" % hu(K_UNCAPPED, 2)}
+             "pjm_uncapped": "PJM's uncapped %s price held (k = %s)" % (UNC_DY, hu(K_UNCAPPED, 2))}
 
 def k_reading(k):
     """Plain reading of the k that a price pays for at the hurdle. Far outside 0-1 the price is set by other things."""
@@ -395,7 +402,7 @@ check("the return at the solved k equals the cost of equity used to solve it",
 check("Talen's sold capacity cash sums to the $1.5B face", abs(sum(CO["tln"]["debt_like"].values()) - 1.5) < 1e-9,
       sum(CO["tln"]["debt_like"].values()))
 check("growth below the cost of equity on the whole grid", max(GROWTHS) < min(RATES), [max(GROWTHS), min(RATES)])
-check("PJM's uncapped 2028/29 price means a k between 1.5 and 2.5", 1.5 <= K_UNCAPPED <= 2.5, r(K_UNCAPPED, 3))
+check("PJM's uncapped %s price means a k between 1.5 and 2.5" % UNC_DY, 1.5 <= K_UNCAPPED <= 2.5, r(K_UNCAPPED, 3))
 check("the rent model's P50 for 2030 matches its own 2030 rent path within 0.03",
       abs(GO_OUT["rent_path_b"]["2030"][1] / GO_OUT["rent_now_b"][1] - K_OURS["p50"]) < 0.03,
       [r(GO_OUT["rent_path_b"]["2030"][1] / GO_OUT["rent_now_b"][1], 3), K_OURS["p50"]])
@@ -442,6 +449,209 @@ check("WP78: on each clearing price of the rule, the price is at or below the le
           for co in CO for row in RAW[co]["reading_rule_2029_30"].values()),
       {co: {p_: [r(row["level_k0"], 2), r(row["level_signal"], 2)] for p_, row in RAW[co]["reading_rule_2029_30"].items()}
        for co in CO})
+# ------------------------------------------------------------------ WP144 (2026-12-28): PJM's detailed 2029/30 report
+# The facts are inputs (F, F2) in ipp_street.json; every number computed here is E. The central valuation keeps the
+# 2028/29 cleared MW; part (g) sizes what the 2029/30 figures would change (a sensitivity, not a new central case).
+D30 = P.get("auction_2029_30_detail")
+DETAIL, DETAIL_SHOW = None, None
+if D30:
+    _A29, _A30 = P["auction_2028_29"], P["auction_2029_30"]
+    _t, _f, _ld = D30["totals"], D30["frr"], D30["load"]
+    _dys = ("2026/27", "2027/28", "2028/29", "2029/30")
+    # (a) capacity in utility plans (FRR): PJM's by-type table counts the auction plus all FRR commitments
+    _off_rows = sum(v[0] for v in _f["by_type_2029_30"].values())
+    _clr_rows = sum(v[1] for v in _f["by_type_2029_30"].values())
+    FRR_ALL = {dy: _f["by_type_offered_total_mw"][dy] - _f["rpm_offered_mw"][dy] for dy in _dys}
+    FRR_ALL["2029/30"] = _off_rows - _f["rpm_offered_mw"]["2029/30"]      # the rows carry one decimal; the total is whole MW
+    _frr_from_cleared = _clr_rows - (_t["cleared_annual_mw"] + _t["cleared_summer_mw"] + _t["cleared_winter_mw"])
+    ABOVE = FRR_ALL["2029/30"] - _t["frr_obligation_mw"]
+    ABOVE_PRIOR = FRR_ALL["2028/29"] - _A29["frr_mw"]
+    # (b) the shortfall: requirement = cleared + FRR obligation + shortfall
+    _req = _t["cleared_mw"] + _t["frr_obligation_mw"] + _t["short_mw"]
+    _req_prior = _A29["cleared_mw"] + _A29["frr_mw"] + _A29["short_mw"]
+    BRIDGE = {"short_prior_mw": _A29["short_mw"], "requirement_up_mw": _req - _req_prior,
+              "frr_obligation_up_mw": _t["frr_obligation_mw"] - _A29["frr_mw"],
+              "cleared_down_mw": _A29["cleared_mw"] - _t["cleared_mw"],
+              "of_which_offered_down_mw": _t["offered_prior_mw"] - _t["offered_mw"],
+              "of_which_uncleared_up_mw": _t["uncleared_mw"] - _t["uncleared_prior_mw"], "short_mw": _t["short_mw"]}
+    SHORT_PLANS = _t["short_mw"] - ABOVE
+    SHORT_PLANS_PRIOR = _A29["short_mw"] - ABOVE_PRIOR
+    # (c) the price without the collar by simulated year: against that year's clearing price (the cap), and as k
+    _clear = {d_["dy"]: d_["price"] for d_ in DYS}
+    UNC_ROWS = {dy: {"price": UNC[dy], "clearing_price": _clear[dy], "ratio_to_clearing_price": UNC[dy] / _clear[dy],
+                     "k": (UNC[dy] - NORMAL) / (CAP - NORMAL)} for dy in ("2027/28", "2028/29", "2029/30")}
+    # (d) local balance: internal resources cleared against the area's base obligation
+    LOCAL = {a: {"obligation_mw": v[0], "internal_cleared_mw": v[1], "internal_less_obligation_mw": v[1] - v[0],
+                 "cover": v[1] / v[0]} for a, v in D30["local"].items()}
+    # (e) the load-adjustment adder of the planning parameters against the forecast's Table B-9b (summer 2029)
+    B9 = J("gov/out/pjm_b9b.json")
+    _b9 = {z: float(v["2029"]) for z, v in B9["zones"].items()}
+    _b9["PL (incl. UGI)"] = _b9["PL"] + _b9["UGI"]
+    _adder = _ld["la_adder_by_zone_mw"]
+    _zones_b9 = [z for z in _b9 if z not in ("PL", "UGI") and (_b9[z] or _adder.get(z))]
+    LA_CMP = {z: {"adder_mw": _adder.get(z, 0.0), "b9b_2029_mw": _b9[z], "adder_less_b9b_mw": _adder.get(z, 0.0) - _b9[z]}
+              for z in _zones_b9}
+    LA_TOTAL = {"adder_mw": _ld["rto"]["la_adder_mw"], "b9b_2029_mw": float(B9["rto"]["2029"]),
+                "adder_less_b9b_mw": _ld["rto"]["la_adder_mw"] - float(B9["rto"]["2029"]),
+                "rpm_part_mw": _ld["rpm_adjustment_total_mw"],
+                "frr_part_mw": _ld["rto"]["la_adder_mw"] - _ld["rpm_adjustment_total_mw"]}
+    _frr_load = sum(_ld["frr_portion_by_zone_mw"].values())
+    # (f) the four companies in 2029/30, and the stated revenue of Talen's seven-year agreement as a price
+    COMP30 = {}
+    for co in CO:
+        _c = S["companies"][co]["cleared_mw_2029_30"]
+        COMP30[co] = {"mw_2029_30": _c["reported"], "mw_2028_29": CO[co]["mw_reported"],
+                      "change_mw": _c["reported"] - CO[co]["mw_reported"],
+                      "change_share": _c["reported"] / CO[co]["mw_reported"] - 1.0,
+                      "outside_auction_mw": _c.get("outside_auction_mw"),
+                      "revenue_2029_30_b": _c["reported"] * P2930_INPUT * 365 / 1e9, "revenue_stated_b": _c.get("revenue_b"),
+                      "share_of_pjm_cleared": _c["reported"] / _t["cleared_mw"], "label": _c["label"]}
+    _mw30 = sum(v["mw_2029_30"] for v in COMP30.values())
+    _ag = S["companies"]["tln"]["capacity_agreements"]
+    _a7 = next(x for x in _ag["items"] if x["revenue_m_a_year"])
+    AG_PRICE = _a7["revenue_m_a_year"] * 1e6 / (_a7["mw"] * 365.0)
+    AGREEMENT = {"mw": _a7["mw"], "first": _a7["first"], "last": _a7["last"], "delivery_years": _a7["delivery_years"],
+                 "delivery_years_after_the_collar": _a7["delivery_years"] - 1, "revenue_m_a_year": _a7["revenue_m_a_year"],
+                 "price_usd_mw_day": AG_PRICE, "ratio_to_2029_30_cap": AG_PRICE / P2930_INPUT,
+                 "k": (AG_PRICE - NORMAL) / (CAP - NORMAL), "itemized_mw": sum(x["mw"] for x in _ag["items"]),
+                 "total_2029_30_mw": _ag["total_2029_30_mw"],
+                 "not_itemized_mw": _ag["total_2029_30_mw"] - sum(x["mw"] for x in _ag["items"]), "label": _ag["label"]}
+    # (g) the returns on the 2029/30 MW basis (the same MW in every year, as in the central case)
+    SENS = {}
+    for co in CO:
+        _bases = {"cleared_2029_30": COMP30[co]["mw_2029_30"]}
+        if COMP30[co]["outside_auction_mw"]:
+            _bases["cleared_plus_agreements"] = COMP30[co]["mw_2029_30"] + COMP30[co]["outside_auction_mw"]
+        _rows = {}
+        for _bid, _mw in _bases.items():
+            _i0, _i50 = irr(co, 0.0, mw=_mw), irr(co, K_OURS["p50"], mw=_mw)
+            assert _i0 is not None and _i50 is not None, (co, _bid)
+            _rows[_bid] = {"mw": _mw, "irr_k0": _i0, "irr_ours_p50": _i50, "k_at_hurdle": solve_k(co, mw=_mw)[0],
+                           "side_k0_same": (_i0 >= HURDLE) == (RAW[co]["irr"]["k0"] >= HURDLE),
+                           "side_ours_p50_same": (_i50 >= HURDLE) == (RAW[co]["irr"]["ours_p50"] >= HURDLE)}
+        SENS[co] = {"mw_central": CO[co]["mw_used"], "irr_k0_central": RAW[co]["irr"]["k0"],
+                    "irr_ours_p50_central": RAW[co]["irr"]["ours_p50"], "bases": _rows}
+    SIDES_SAME = all(b_["side_k0_same"] and b_["side_ours_p50_same"] for v in SENS.values() for b_ in v["bases"].values())
+
+    _ids = {x["id"] for x in S["sources"]}
+    _named = list(D30["source_ids"]) + list(_ag["source_ids"]) + [i_ for co in CO for i_ in
+                                                                    S["companies"][co]["cleared_mw_2029_30"]["source_ids"]]
+    check("WP144: PJM's detailed totals match the release's figures to the MW",
+          all(abs(a_ - b_) < 0.6 for a_, b_ in ((_t["cleared_mw"], _A30["cleared_mw"]), (_t["frr_obligation_mw"], _A30["frr_mw"]),
+                                                (_t["total_mw"], _A30["total_mw"]), (_t["short_mw"], _A30["short_mw"]),
+                                                (_t["offered_mw"], _A30["offered_mw"]), (_t["new_total_mw"], _A30["new_gen_mw"]))),
+          [_t["cleared_mw"], _t["frr_obligation_mw"], _t["total_mw"], _t["short_mw"], _t["offered_mw"], _t["new_total_mw"]])
+    check("WP144: cleared plus the shortfall equals the auction's requirement net of FRR",
+          abs(_t["cleared_mw"] + _t["short_mw"] - _t["rpm_requirement_mw"]) < 0.11, r(_t["cleared_mw"] + _t["short_mw"], 1))
+    check("WP144: the requirement rose by PJM's stated figure (within 1 MW)",
+          abs(BRIDGE["requirement_up_mw"] - _t["requirement_change_mw"]) < 1.0, r(BRIDGE["requirement_up_mw"], 1))
+    check("WP144: the bridge of the shortfall closes",
+          abs(BRIDGE["short_prior_mw"] + BRIDGE["requirement_up_mw"] - BRIDGE["frr_obligation_up_mw"] + BRIDGE["cleared_down_mw"]
+              - BRIDGE["short_mw"]) < 0.11 and
+          abs(BRIDGE["of_which_offered_down_mw"] + BRIDGE["of_which_uncleared_up_mw"] - BRIDGE["cleared_down_mw"]) < 0.11,
+          {k_: r(v, 1) for k_, v in BRIDGE.items()})
+    check("WP144: the by-type rows sum to PJM's whole-MW totals (offered and cleared)",
+          abs(_off_rows - _f["by_type_offered_total_mw"]["2029/30"]) < 1.0 and
+          abs(_clr_rows - _f["by_type_cleared_total_mw"]["2029/30"]) < 1.0, [r(_off_rows, 1), r(_clr_rows, 1)])
+    check("WP144: capacity in utility plans is the same from the offered and the cleared columns (within 0.6 MW)",
+          abs(FRR_ALL["2029/30"] - _frr_from_cleared) < 0.6, [r(FRR_ALL["2029/30"], 1), r(_frr_from_cleared, 1)])
+    check("WP144: the FRR obligation is the FRR load times the pool requirement (within 1 MW)",
+          abs(_frr_load * _t["fpr"] - _t["frr_obligation_mw"]) < 1.0, r(_frr_load * _t["fpr"], 1))
+    check("WP144: the zonal adders sum to the RTO adder, and the auction's zonal adjustments to the workbook's total",
+          abs(sum(_adder.values()) - _ld["rto"]["la_adder_mw"]) < 0.11 and
+          abs(sum(_ld["rpm_adjustment_by_zone_mw"].values()) - _ld["rpm_adjustment_total_mw"]) < 0.11,
+          [r(sum(_adder.values()), 1), r(sum(_ld["rpm_adjustment_by_zone_mw"].values()), 1)])
+    check("WP144: the zonal base obligations sum to the cleared total (within 0.6 MW)",
+          abs(sum(_ld["rpm_base_obligation_by_zone_mw"].values()) - _t["cleared_mw"]) < 0.6,
+          r(sum(_ld["rpm_base_obligation_by_zone_mw"].values()), 1))
+    check("WP144: the forecast peak of the parameters is the stored forecast peak (within 1 MW)",
+          abs(_ld["rto"]["prelim_total_mw"] - _A30["peak_forecast_mw"]) < 1.0, _ld["rto"]["prelim_total_mw"])
+    check("WP144: Table B-9b's zones sum to its RTO figure for 2029",
+          abs(sum(v for z, v in _b9.items() if z != "PL (incl. UGI)") - float(B9["rto"]["2029"])) < 0.5, B9["rto"]["2029"])
+    check("WP144: no area cleared more than it offered", all(v[1] <= v[0] + 1e-9 for v in D30["by_area"].values()),
+          len(D30["by_area"]))
+    check("WP144: the price without the collar is above the clearing price in each simulated year and rises each year",
+          all(v["ratio_to_clearing_price"] > 1.0 for v in UNC_ROWS.values()) and
+          UNC["2027/28"] < UNC["2028/29"] < UNC["2029/30"], {dy: r(v["ratio_to_clearing_price"], 3) for dy, v in UNC_ROWS.items()})
+    check("WP144: Talen's stated 2029/30 capacity revenue is cleared MW x price x 365 within 1%",
+          abs(COMP30["tln"]["revenue_2029_30_b"] / COMP30["tln"]["revenue_stated_b"] - 1.0) < 0.01,
+          r(COMP30["tln"]["revenue_2029_30_b"], 4))
+    check("WP144: the four hold 25-45% of PJM's cleared 2029/30 capacity", 0.25 <= _mw30 / _t["cleared_mw"] <= 0.45,
+          r(_mw30 / _t["cleared_mw"], 4))
+    check("WP144: every source id named in the WP144 inputs exists", all(i_ in _ids for i_ in _named), len(_named))
+
+    DETAIL = {
+        "_about": "WP144: PJM's detailed report on the 2029/30 auction, read on 28 December 2026. Inputs F and F2 in "
+                  "ipp_street.json (auction_2029_30_detail; each company's cleared_mw_2029_30; Talen's capacity_agreements); "
+                  "every number here is E. The central valuation keeps the 2028/29 cleared MW.",
+        "utility_plans": {"all_frr_commitments_mw": {dy: r(v, 1) for dy, v in FRR_ALL.items()},
+                          "frr_obligation_mw": {"2028/29": _A29["frr_mw"], "2029/30": _t["frr_obligation_mw"]},
+                          "above_the_obligation_mw": {"2028/29": r(ABOVE_PRIOR, 1), "2029/30": r(ABOVE, 1)},
+                          "above_as_forecast_peak_mw": r(ABOVE / _t["fpr"], 1),
+                          "icap_in_plans_mw": _f["icap_commitments_mw"],
+                          "basis": "All FRR commitments = PJM's by-type table (auction offers plus all FRR commitments, "
+                                   "offered column) less the auction's offered MW. Whole-MW totals before 2029/30, so "
+                                   "those years are good to about 1 MW."},
+        "shortfall": {"bridge_mw": {k_: r(v, 1) for k_, v in BRIDGE.items()},
+                      "counting_the_plans_mw": {"2028/29": r(SHORT_PLANS_PRIOR, 1), "2029/30": r(SHORT_PLANS, 1)},
+                      "share_of_the_rise_that_moved_into_plans": r((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 4)},
+        "without_the_collar": {dy: {k_: r(v, 4) for k_, v in row.items()} for dy, row in UNC_ROWS.items()},
+        "local": {a: {k_: r(v, 4) for k_, v in row.items()} for a, row in LOCAL.items()},
+        "load_adder": {"by_zone": {z: {k_: r(v, 1) for k_, v in row.items()} for z, row in LA_CMP.items()},
+                       "total": {k_: r(v, 1) for k_, v in LA_TOTAL.items()}, "frr_load_mw": r(_frr_load, 1)},
+        "companies": {co: {k_: (r(v, 4) if isinstance(v, float) else v) for k_, v in row.items()} for co, row in COMP30.items()},
+        "together": {"mw_2029_30": _mw30, "mw_2028_29": sum(c_["mw_reported"] for c_ in CO.values()),
+                     "share_of_pjm_cleared": r(_mw30 / _t["cleared_mw"], 4)},
+        "agreement": {k_: (r(v, 4) if isinstance(v, float) else v) for k_, v in AGREEMENT.items()},
+        "sensitivity_2029_30_mw": {co: {"mw_central": v["mw_central"], "irr_k0_central": r(v["irr_k0_central"], 4),
+                                        "irr_ours_p50_central": r(v["irr_ours_p50_central"], 4),
+                                        "bases": {b_: {k_: (r(x, 4) if isinstance(x, float) else x) for k_, x in row.items()}
+                                                  for b_, row in v["bases"].items()}} for co, v in SENS.items()},
+        "sides_of_the_hurdle_unchanged": SIDES_SAME,
+    }
+
+    def _pp(x, n=1):
+        return r(100 * x, n)
+
+    DETAIL_SHOW = {
+        "utility_plans": {"all_gw": {dy: r(v / 1000.0, 1) for dy, v in FRR_ALL.items()},
+                          "all_mw": {dy: r(v, 0) for dy, v in FRR_ALL.items()},
+                          "above_mw": {"2028/29": r(ABOVE_PRIOR, 0), "2029/30": r(ABOVE, 0)},
+                          "above_gw": {"2028/29": r(ABOVE_PRIOR / 1000.0, 1), "2029/30": r(ABOVE / 1000.0, 1)},
+                          "above_as_forecast_peak_gw": r(ABOVE / _t["fpr"] / 1000.0, 1),
+                          "icap_in_plans_gw": {dy: r(v / 1000.0, 1) for dy, v in _f["icap_commitments_mw"].items()}},
+        "shortfall": {"gw": {"2028/29": r(_A29["short_mw"] / 1000.0, 1), "2029/30": r(_t["short_mw"] / 1000.0, 1)},
+                      "counting_the_plans_gw": {"2028/29": r(SHORT_PLANS_PRIOR / 1000.0, 1), "2029/30": r(SHORT_PLANS / 1000.0, 1)},
+                      "bridge_gw": {k_: r(v / 1000.0, 1) for k_, v in BRIDGE.items()},
+                      "share_of_the_rise_that_moved_into_plans_pct": _pp((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 0)},
+        "without_the_collar": {dy: {"price": row["price"], "clearing_price": row["clearing_price"],
+                                    "ratio": r(row["ratio_to_clearing_price"], 2), "k": r(row["k"], 1)}
+                               for dy, row in UNC_ROWS.items()},
+        "without_the_collar_value_b": UNC["value_b_2029_30"], "without_the_collar_comed": UNC["comed_2029_30"],
+        "without_the_collar_maac": UNC["maac_2029_30"],
+        "local": {a: {"gap_mw": r(row["internal_less_obligation_mw"], 0), "cover_pct": _pp(row["cover"], 0)}
+                  for a, row in LOCAL.items()},
+        "load_adder": {"total_gw": r(LA_TOTAL["adder_mw"] / 1000.0, 1), "b9b_2029_gw": r(LA_TOTAL["b9b_2029_mw"] / 1000.0, 1),
+                       "differ": {z: {"adder_mw": r(row["adder_mw"], 0), "b9b_2029_mw": r(row["b9b_2029_mw"], 0)}
+                                  for z, row in LA_CMP.items() if abs(row["adder_less_b9b_mw"]) > 0.5},
+                       "zones_equal": sum(1 for row in LA_CMP.values() if abs(row["adder_less_b9b_mw"]) <= 0.5),
+                       "frr_load_gw": r(_frr_load / 1000.0, 1), "frr_part_of_adder_mw": r(LA_TOTAL["frr_part_mw"], 0),
+                       "rpm_part_gw": r(LA_TOTAL["rpm_part_mw"] / 1000.0, 1)},
+        "companies": {co: {"mw_2029_30": r(row["mw_2029_30"], 0), "mw_2028_29": r(row["mw_2028_29"], 0),
+                           "change_mw": r(row["change_mw"], 0), "change_pct": _pp(row["change_share"], 0),
+                           "revenue_2029_30_b": r(row["revenue_2029_30_b"], 2), "share_of_pjm_cleared_pct": _pp(row["share_of_pjm_cleared"], 1),
+                           "outside_auction_gw": None if not row["outside_auction_mw"] else r(row["outside_auction_mw"] / 1000.0, 1)}
+                      for co, row in COMP30.items()},
+        "together": {"mw_2029_30": r(_mw30, 0), "share_of_pjm_cleared_pct": _pp(_mw30 / _t["cleared_mw"], 0)},
+        "agreement": {"price": r(AG_PRICE, 0), "above_the_2029_30_cap_pct": _pp(AG_PRICE / P2930_INPUT - 1.0, 0),
+                      "k": r(AGREEMENT["k"], 1), "itemized_gw": r(AGREEMENT["itemized_mw"] / 1000.0, 2),
+                      "total_gw": r(AGREEMENT["total_2029_30_mw"] / 1000.0, 1), "not_itemized_gw": r(AGREEMENT["not_itemized_mw"] / 1000.0, 2)},
+        "sensitivity": {co: {b_: {"mw": r(row["mw"], 0), "irr_k0_pct": _pp(row["irr_k0"]), "irr_ours_p50_pct": _pp(row["irr_ours_p50"]),
+                                  "k_at_10pct": r(row["k_at_hurdle"], 2)} for b_, row in v["bases"].items()}
+                        for co, v in SENS.items()},
+        "sides_of_the_hurdle_unchanged": SIDES_SAME,
+    }
+
 # WP79: the failed list is taken after every check (the two WP78 checks of the reading rule above came after it).
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
@@ -508,6 +718,9 @@ DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places th
                        "rough_k": {k_: r(v, 1) for k_, v in k_private.items()},
                        "rough_k_scaled": {k_: r(v, 1) for k_, v in k_private_scaled.items()}}}
 
+if DETAIL_SHOW:
+    DISPLAY["wp144"] = DETAIL_SHOW
+
 # WP135: contracts approved after the guides, sized per $10/MWh of premium over the wholesale price (not in the valuation)
 NEW_CONTRACTS = {}
 for co in S["companies"]:
@@ -535,7 +748,8 @@ OUT = {
                    "state_used": GO_OUT["state_used"]},
     "pjm": {"cap": CAP, "floor": FLOOR, "collar_end": P["collar_end"], "p2930_used": P2930_INPUT,
             "p2930_label": next(d for d in DYS if d["dy"] == "2029/30")["label"],
-            "uncapped_2028_29": UNC["2028/29"], "k_uncapped": r(K_UNCAPPED, 3)},
+            "uncapped_2028_29": UNC["2028/29"], "uncapped_year_used": UNC_DY, "uncapped_used": UNC[UNC_DY],
+            "k_uncapped": r(K_UNCAPPED, 3)},
     "paths": {p_: {"k": r(v, 3), "text": PATH_TEXT[p_]} for p_, v in PATHS.items()},
     "levels_at_hurdle": {"_about": "WP78: the value per share at the hurdle (10%) on each path after the collar: the price at "
                                    "or below which a buyer earns at least 10% a year on that path. It does not depend on the "
@@ -549,6 +763,7 @@ OUT = {
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
     "new_contracts": NEW_CONTRACTS,
     "result_2029_30": RESULT,
+    "detail_2029_30": DETAIL,
     "checks": checks, "checks_failed": failed,
 }
 os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
@@ -593,9 +808,9 @@ L = ["# PJM plant owners: what the share prices pay for, against our capacity pa
      "Source: supply/power_street/ipp_check.py. Numbers here are rounded half-up once, from the raw values.", "",
      "k = the share of the capacity rent at the cap that lasts after the collar ends on %s. k = 0: the price returns to "
      "normal ($%s/MW-day); k = 1: it stays at the cap ($%s) for good. The rent model's 2030 multiplier is %s / %s / %s "
-     "(P10 / P50 / P90); PJM's own run of the 2028/29 auction without the collar cleared at $%s, which is k = %s. "
+     "(P10 / P50 / P90); PJM's own run of the %s auction without the collar cleared at $%s, which is k = %s. "
      "Central: cost of equity %s, growth %s, tax %s. The 2029/30 price is $%s (%s) until the result of 22 December."
-     % (P["collar_end"], hu(NORMAL, 0), hu(CAP, 0), K_OURS["p10"], K_OURS["p50"], K_OURS["p90"], hu(UNC["2028/29"], 2),
+     % (P["collar_end"], hu(NORMAL, 0), hu(CAP, 0), K_OURS["p10"], K_OURS["p50"], K_OURS["p90"], UNC_DY, hu(UNC[UNC_DY], 2),
         hu(K_UNCAPPED, 2), pct(R_MID, 0), pct(G_MID, 0), pct(TAX, 0), hu(P2930_INPUT, 2), P2930_LABEL), "",
      "## Result (E)", "",
      "- The return at today's price if the rent model's P50 holds after the collar (k = %s), against a return to normal "
@@ -606,8 +821,8 @@ L = ["# PJM plant owners: what the share prices pay for, against our capacity pa
      "- Most exposed: %s. The capacity rent is %s of its 2027 cash flow, and %s of its market value rests on the rent "
      "after the collar (the value at k = 1 less the value at k = 0)." % (
          CO[most]["name"], pct(RAW[most]["rent_share_of_2027_fcf"], 0), pct(RAW[most]["stake_share"], 0)),
-     "- Outside readings: PJM's own uncapped run of 2028/29 means k = %s; the 2026 private plant sales mean k of about "
-     "%s to %s (rough). %s" % (hu(K_UNCAPPED, 1), hu(k_priv[0], 1), hu(k_priv[1], 1),
+     "- Outside readings: PJM's own uncapped run of %s means k = %s; the 2026 private plant sales mean k of about "
+     "%s to %s (rough). %s" % (UNC_DY, hu(K_UNCAPPED, 1), hu(k_priv[0], 1), hu(k_priv[1], 1),
                                ("Both are above the k that the prices of %s pay for." % " and ".join(below_outside))
                                if below_outside else "Compare them with the k of each price below."), "",
      "## The four companies", "",
@@ -700,8 +915,8 @@ L += ["",
       "- The rent model's own rule (WP46, README): at the cap with a shortfall of up to about 7 GW, no change; 10-15 GW "
       "short, the risk of a state hold rises; below about $300/MW-day, or more than about 2 GW of new generation, the plant "
       "owners' 2029 rent goes from capped to open.",
-      "- After the result: put the clearing price in ipp_street.json (delivery year 2029/30, label F) and each company's "
-      "cleared MW when they report it, then re-run.", "",
+      "- After the result (done in WP132 and WP144): the clearing price is in ipp_street.json (delivery year 2029/30, "
+      "label F), and each company's 2029/30 cleared MW is in its cleared_mw_2029_30 block (F2); see the WP144 section.", "",
       "## Private-market cross-check (rough)", "",
       "Prices per kW (deal value over nameplate): %s." % "; ".join(
           "%s $%s" % (deals[k_]["short"], hu_c(v)) for k_, v in per_kw.items()),
@@ -734,6 +949,98 @@ if NEW_CONTRACTS:
                 c["usd_a_share_per_10_per_mwh_at_full_ramp"], r(100.0 * c["share_of_2027_guide_mid_per_10_per_mwh"], 1),
                 c["usd_m_a_year_per_10_per_mwh_at_the_first_step"]))
     L += ["", "Basis [E]: MW x 8,760 hours x the capacity factor x $10/MWh, before tax. The contract prices are not public."]
+if DETAIL_SHOW:
+    def _c1(x):
+        return "{:,.1f}".format(Decimal(hu(x, 1)))
+
+    _sh = DETAIL_SHOW
+    L += ["", "## PJM's detailed report on the 2029/30 auction (WP144, read on 28 December 2026)", "",
+          "Inputs: PJM's auction report, results workbook, planning parameters and lists of resources in utility plans (F); "
+          "the companies' own 2029/30 figures from search text (F2). Every number computed from them is E. The central "
+          "valuation above keeps the 2028/29 cleared MW.", "",
+          "Price without the collar, on the same offers (F; the ratio and k are E):", "",
+          "| Delivery year | Price without the collar ($/MW-day) | Clearing price | Ratio | k on the $%s scale |" % hu(CAP, 0),
+          "|---|---|---|---|---|"]
+    for dy, row in UNC_ROWS.items():
+        L.append("| %s | %s | %s | %s | %s |" % (dy, hu(row["price"], 2), hu(row["clearing_price"], 2),
+                                                hu(row["ratio_to_clearing_price"], 2), hu(row["k"], 1)))
+    L += ["", "For 2029/30 the run gives $%s in ComEd and $%s in MAAC and its child areas, and $%sB in all against $%sB. "
+          "PJM does not know how offers would have changed without the collar." % (
+              hu(UNC["comed_2029_30"], 2), hu(UNC["maac_2029_30"], 2), hu(UNC["value_b_2029_30"], 1), hu(_A30["value_b"], 1)), "",
+          "Capacity in utility plans (FRR), MW of UCAP (E from PJM's tables; PJM gives whole MW before 2029/30):", "",
+          "| Delivery year | Auction offers | Auction offers plus all FRR commitments | All FRR commitments | FRR obligation | "
+          "Above the obligation |", "|---|---|---|---|---|---|"]
+    for dy in _dys:
+        _obl = {"2028/29": _A29["frr_mw"], "2029/30": _t["frr_obligation_mw"]}.get(dy)
+        _abv = {"2028/29": ABOVE_PRIOR, "2029/30": ABOVE}.get(dy)
+        _tot = _off_rows if dy == "2029/30" else _f["by_type_offered_total_mw"][dy]
+        L.append("| %s | %s | %s | %s | %s | %s |" % (
+            dy, _c1(_f["rpm_offered_mw"][dy]), _c1(_tot) if dy == "2029/30" else hu_c(_tot), _c1(FRR_ALL[dy]),
+            "n/a" if _obl is None else _c1(_obl), "n/a" if _abv is None else _c1(_abv)))
+    L += ["", "PJM's shortfall of %s MW '%s'. Counting that capacity, the shortfall is %s GW (2028/29: %s GW against %s GW "
+          "as PJM states it). The capacity above the obligation would carry %s GW of forecast peak at the pool requirement "
+          "(%s); PJM says the plans hold it '%s'. Installed capacity in the plans: %s GW, from %s GW (F)." % (
+              _c1(_t["short_mw"]), _f["quote_excludes"], hu(SHORT_PLANS / 1000.0, 1), hu(SHORT_PLANS_PRIOR / 1000.0, 1),
+              hu(_A29["short_mw"] / 1000.0, 1), hu(ABOVE / _t["fpr"] / 1000.0, 1), _t["fpr"], _f["quote_future_load"],
+              hu(_f["icap_commitments_mw"]["2029/30"] / 1000.0, 1), hu(_f["icap_commitments_mw"]["2028/29"] / 1000.0, 1)), "",
+          "Bridge of the shortfall (MW of UCAP): %s for 2028/29; requirement up %s; FRR obligation up %s (it lowers the "
+          "shortfall); auction cleared down %s (offered down %s, not cleared up %s); %s for 2029/30. The capacity that the "
+          "plans hold above the obligation rose by %s of the rise of the shortfall." % (
+              _c1(BRIDGE["short_prior_mw"]), _c1(BRIDGE["requirement_up_mw"]), _c1(BRIDGE["frr_obligation_up_mw"]),
+              _c1(BRIDGE["cleared_down_mw"]), _c1(BRIDGE["of_which_offered_down_mw"]), _c1(BRIDGE["of_which_uncleared_up_mw"]),
+              _c1(BRIDGE["short_mw"]), pct((ABOVE - ABOVE_PRIOR) / (_t["short_mw"] - _A29["short_mw"]), 0)), "",
+          "Resources named in the 2029/30 plans (%s) and not in the 2028/29 plans (%s): %s. No longer named: %s. %s" % (
+              _f["lists"]["as_of_2029_30"], _f["lists"]["as_of_2028_29"], "; ".join(_f["lists"]["new"]),
+              "; ".join(_f["lists"]["gone"]), _f["lists"]["note"]), "",
+          "Local balance (F; the gap and the cover are E): internal resources cleared against the area's base obligation "
+          "(PS, DPL and ATSI are PJM's 'equivalent' areas in the workbook).", "",
+          "| Area | Base obligation (MW) | Internal resources cleared (MW) | Cleared less obligation (MW) | Cover |",
+          "|---|---|---|---|---|"]
+    for a, row in sorted(LOCAL.items(), key=lambda kv: kv[1]["internal_less_obligation_mw"]):
+        L.append("| %s | %s | %s | %s | %s |" % (a, _c1(row["obligation_mw"]), _c1(row["internal_cleared_mw"]),
+                                                ("-" if row["internal_less_obligation_mw"] < 0 else "+") +
+                                                _c1(abs(row["internal_less_obligation_mw"])), pct(row["cover"], 0)))
+    L += ["", "Large-load adjustments in the 2029/30 forecast peak (the planning parameters' adder, F) against Table B-9b of "
+          "the 2026 load forecast for summer 2029 (F): %s MW against %s MW. %d zones are equal; these differ: %s. PJM's "
+          "files do not say why (the workbook points to Manual 19, Attachment B). The FRR load in the forecast peak is %s MW, "
+          "all in the AEP zone; %s MW of the adder is FRR load and %s MW is in the auction's load." % (
+              hu_c(LA_TOTAL["adder_mw"]), hu_c(LA_TOTAL["b9b_2029_mw"]),
+              sum(1 for row in LA_CMP.values() if abs(row["adder_less_b9b_mw"]) <= 0.5),
+              "; ".join("%s %s against %s" % (z, hu_c(row["adder_mw"]), hu_c(row["b9b_2029_mw"]))
+                        for z, row in LA_CMP.items() if abs(row["adder_less_b9b_mw"]) > 0.5),
+              _c1(_frr_load), _c1(LA_TOTAL["frr_part_mw"]), _c1(LA_TOTAL["rpm_part_mw"])), "",
+          "The four companies in 2029/30 (F2; revenue and shares are E):", "",
+          "| Company | Cleared MW 2028/29 | Cleared MW 2029/30 | Change | Capacity revenue at $%s ($B) | Share of PJM's cleared |"
+          % hu(P2930_INPUT, 2), "|---|---|---|---|---|---|"]
+    for co, row in COMP30.items():
+        L.append("| %s | %s | %s | %s (%s%%) | %s | %s |" % (
+            CO[co]["name"], hu_c(row["mw_2028_29"]), hu_c(row["mw_2029_30"]),
+            ("-" if row["change_mw"] < 0 else "+") + hu_c(abs(row["change_mw"])),
+            ("-" if row["change_share"] < 0 else "+") + hu(abs(100 * row["change_share"]), 0),
+            hu(row["revenue_2029_30_b"], 2), pct(row["share_of_pjm_cleared"], 1)))
+    L += ["", "Together: %s MW, %s of PJM's cleared 2029/30 capacity. Talen's figure leaves out capacity agreements of about "
+          "%s GW for 2029/30 (F2), of which the search text itemizes %s GW." % (
+              hu_c(_mw30), pct(_mw30 / _t["cleared_mw"], 0), hu(AGREEMENT["total_2029_30_mw"] / 1000.0, 1),
+              hu(AGREEMENT["itemized_mw"] / 1000.0, 2)), "",
+          "Talen's seven-year agreement (F2; the price is E): %s MW for %s to %s for about $%sM a year is about $%s per "
+          "MW-day (365 days), %s above the 2029/30 cap, and k = %s on the model's scale; %d of its %d delivery years are "
+          "after the collar. The MW basis (UCAP or installed) is not stated." % (
+              hu_c(AGREEMENT["mw"]), AGREEMENT["first"], AGREEMENT["last"], hu(AGREEMENT["revenue_m_a_year"], 0),
+              hu(AG_PRICE, 0), pct(AG_PRICE / P2930_INPUT - 1.0, 0), hu(AGREEMENT["k"], 1),
+              AGREEMENT["delivery_years_after_the_collar"], AGREEMENT["delivery_years"]), "",
+          "Returns on the 2029/30 MW basis (a sensitivity; the same MW in every year, as in the central case):", "",
+          "| Company | MW, central | Basis | MW | Return at k = 0 (central) | Return at our P50 (central) | k at %s |"
+          % pct(HURDLE, 0), "|---|---|---|---|---|---|---|"]
+    for co, v in SENS.items():
+        for b_, row in v["bases"].items():
+            L.append("| %s | %s | %s | %s | %s (%s) | %s (%s) | %s |" % (
+                CO[co]["name"], hu_c(v["mw_central"]),
+                "2029/30 cleared" if b_ == "cleared_2029_30" else "2029/30 cleared plus capacity agreements",
+                hu_c(row["mw"]), ip(row["irr_k0"]), ip(v["irr_k0_central"]), ip(row["irr_ours_p50"]),
+                ip(v["irr_ours_p50_central"]), hu(row["k_at_hurdle"], 2)))
+    L += ["", "No company changes side of the %s hurdle on either path: %s. For Talen the true case is between the two "
+          "bases: the agreements are fixed for one, three and seven delivery years, so part of that revenue does not "
+          "return to normal at k = 0." % (pct(HURDLE, 0), "true" if SIDES_SAME else "false")]
 L += ["", "## Limits", "",
       "- The cash-flow guides include energy margins that rose with AI load (higher forward power prices) and nuclear "
       "contract premiums; the check treats all cash flow other than the capacity rent as lasting. If part of it is also "
@@ -744,7 +1051,8 @@ L += ["", "## Limits", "",
       "(Constellation's is from 30 April 2026).",
       "- Constellation's and Talen's later-year cash flows are their own outlooks (F2) with our splits (E); Vistra's and "
       "NRG's later years grow at g from the 2027 guide (E).",
-      "- Cleared MW for 2028/29 stands in for every year; Vistra's figure adds an estimate for the Cogentrix plants (E).",
+      "- Cleared MW for 2028/29 stands in for every year; Vistra's figure adds an estimate for the Cogentrix plants (E). "
+      "The 2029/30 figures, and the returns on that basis, are in the WP144 section.",
       "", "Checks failed: %d" % len(failed)]
 with open(os.path.join(ROOT, "supply/power_street/out/ipp_check.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(L) + "\n")
