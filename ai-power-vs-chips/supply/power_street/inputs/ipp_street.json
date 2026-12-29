@@ -1,6 +1,6 @@
 {
   "_about": "Hand-kept inputs for the plant-owner market check (WP70): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (the generation_owners link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "valuation_date": "2026-12-18",
   "valuation": {
     "cost_of_equity": [0.09, 0.10, 0.11],
@@ -34,7 +34,7 @@
   "companies": {
     "ceg": {
       "name": "Constellation",
-      "price": {"central": 243.23, "date": "2026-12-07", "label": "F2", "basis": "Close of 7 December 2026: $243.23 (Massive). Close of 11 December: $225.93, -3.1%, near the 52-week low of $225.43 (CoinGlass); 16 December: $252.00, +4.0% (Stock Alarm; 52-week range $225.43-378.50)."},
+      "price": {"central": 275.06, "date": "2026-12-28", "label": "F2", "kind": "a quote; the page's date stamp is not certain", "basis": "Quote of 28 December 2026: $275.06, down $5.60 (1.99%) from a previous close of $280.66 (Morningstar's quote page in search text; the search result carries an age tag, so the date stamp is not certain). Last close of 22 December: $280.73 (TipRanks). One article says that the shares gained 12% in the week to 23 December and were down 0.80% late on 24 December (The Inference). Before WP146: the close of 7 December, $243.23 (Massive); 11 December $225.93 (CoinGlass); 16 December $252.00 (Stock Alarm).", "previous": {"central": 243.23, "date": "2026-12-07"}, "before_result": {"price": 280.73, "date": "2026-12-22", "kind": "close"}, "after_result": {"price": 275.06, "date": "2026-12-28", "kind": "quote"}, "sources": ["px_ceg_morningstar", "px_ceg_tipranks", "px_ceg_inference"]},
       "shares_m": {"value": 361.190063, "date": "2026-04-30", "label": "F2", "basis": "361,190,063 shares at 30 April 2026 (first-quarter 10-Q cover); the 50 million shares issued for Calpine in January 2026 are in it. No later count found."},
       "fcf_guide_b": {"2027": [4.2, 4.2], "2028": [5.75, 6.5], "2029": [5.75, 6.5]},
       "fcf_label": "F2 / E",
@@ -47,7 +47,7 @@
     },
     "vst": {
       "name": "Vistra",
-      "price": {"central": 137.04, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $137.04, up 4.57% from $131.05 (AAII); close of 8 December $131.04 (Kalshi)."},
+      "price": {"central": 148.84, "date": "2026-12-21", "label": "F2", "kind": "a close, one session before the result", "basis": "Close of 21 December 2026: $148.84, up about 6% on the day; the search text ties the move to an Amazon-backed nuclear project agreement, which we have not checked (the price panel of a MarketBeat page in search text). A Google Finance snippet without a date says that the shares rebounded from early-December lows to approach $149. No dated price after the result of 22 December was found. Before WP146: the close of 9 December, $137.04 (AAII).", "previous": {"central": 137.04, "date": "2026-12-09"}, "before_result": {"price": 148.84, "date": "2026-12-21", "kind": "close"}, "after_result": null, "sources": ["px_vst_marketbeat", "px_vst_google"]},
       "shares_m": {"value": 339.0, "date": "2026-11-02", "label": "F2", "basis": "About 339 million shares at 2 November 2026, after the 5 million shares issued for Cogentrix on 30 October (Vistra's third-quarter release, in a reprint)."},
       "fcf_guide_b": {"2027": [4.3, 5.1]},
       "fcf_label": "F2",
@@ -60,7 +60,7 @@
     },
     "tln": {
       "name": "Talen",
-      "price": {"central": 378.56, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $378.56; 52-week range $279.77-449.84 (FinancialContent). Another quote page gives a prior close of $365.47; $385.01 on 4 December."},
+      "price": {"central": 433.97, "date": "2026-12-23", "label": "F2", "kind": "an intraday figure, the first session after the result", "basis": "In the session of 23 December 2026 the shares traded near $433.97, up 2.96% (Kalkine); this is an intraday figure, not a close. A MarketScreener page gives a last close of $437.54 without a clear date. The search text says that the result came after the close of 22 December. Before WP146: the close of 9 December, $378.56 (FinancialContent).", "previous": {"central": 378.56, "date": "2026-12-09"}, "before_result": {"price": null, "date": "2026-12-22", "kind": "close implied by the move of the next session", "implied_from": {"price": 433.97, "change_pct": 2.96}}, "after_result": {"price": 433.97, "date": "2026-12-23", "kind": "intraday"}, "other_quotes": [{"price": 437.54, "kind": "last close; the date is not clear", "source": "px_tln_marketscreener"}], "sources": ["px_tln_kalkine", "px_tln_marketscreener", "px_tln_inference"]},
       "shares_m": {"value": 43.51, "date": "2026-12", "label": "F2 / E", "basis": "43.51 million shares (quote page, F2); matches 47,914,259 shares at 5 August 2026 less about 0.6 million bought in the third quarter and about 3.8 million retired from the accelerated buyback on 1 October (F2). The rest of the accelerated buyback settles by the first quarter of 2027."},
       "fcf_guide_b": {"2027": [1.5, 1.75], "2029": [2.27, 2.43]},
       "fcf_label": "F2 / E",
@@ -73,7 +73,7 @@
     },
     "nrg": {
       "name": "NRG",
-      "price": {"central": 97.08, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $97.08, after $98.67 (Upstox; 52-week range $79.65-189.50); 7 December close $98.69 (Motley Fool)."},
+      "price": {"central": 109.45, "date": "2026-12-24", "label": "F2", "kind": "a price of the day; the search text does not name the page", "basis": "Price as of 24 December 2026: $109.45, up 0.61% in the session (a quote page in search text; the search summary does not name the page, and its wording matches Trading Economics). A second page gives $107.82 for 22 December. Before WP146: the close of 9 December, $97.08 (Upstox).", "previous": {"central": 97.08, "date": "2026-12-09"}, "before_result": {"price": 107.82, "date": "2026-12-22", "kind": "price of the day"}, "after_result": {"price": 109.45, "date": "2026-12-24", "kind": "price of the day"}, "sources": ["px_nrg_quote"]},
       "shares_m": {"value": 210.02128, "date": "2026-10-31", "label": "F2", "basis": "210,021,280 shares at 31 October 2026 (third-quarter 10-Q cover); $977M of buybacks done through 31 October."},
       "fcf_guide_b": {"2027": [2.9, 3.4]},
       "fcf_label": "F2",
@@ -148,6 +148,15 @@
     {"id": "vst_bra_2029_30", "who": "Panabee", "what": "Vistra Clears 12,529 MW in PJM Auction, Implies $1.54 Billion in Annual Capacity Revenue (December 2026); search text", "url": "https://www.panabee.com/news/vistra-clears-12-529-mw-in-pjm-auction-implies-1-54-billion-in-annual-capacity-revenue", "access": "F2"},
     {"id": "tln_bra_2029_30", "who": "GlobeNewswire", "what": "Talen Energy Reports PJM Auction Results for the 2029/2030 Planning Year (22 December 2026); search text", "url": "https://www.globenewswire.com/news-release/2026/12/22/3426527/0/en/talen-energy-reports-pjm-auction-results-for-the-2029-2030-planning-year.html", "access": "F2"},
     {"id": "tln_capacity_agreement", "who": "American Public Power Association", "what": "Talen Signs 750 MW Long-Term Capacity Agreement (November 2026); search text", "url": "https://www.publicpower.org/periodical/article/talen-signs-750-mw-long-term-capacity-agreement", "access": "F2"},
-    {"id": "nrg_bra_2029_30", "who": "Stock Titan", "what": "Filing-summary page: NRG's 8-K on the 2029/30 auction (22 December 2026); search text", "url": "https://www.stocktitan.net/sec-filings/NRG/8-k-nrg-energy-inc-reports-material-event-3775a00978f3.html", "access": "F2"}
+    {"id": "nrg_bra_2029_30", "who": "Stock Titan", "what": "Filing-summary page: NRG's 8-K on the 2029/30 auction (22 December 2026); search text", "url": "https://www.stocktitan.net/sec-filings/NRG/8-k-nrg-energy-inc-reports-material-event-3775a00978f3.html", "access": "F2"},
+    {"id": "px_ceg_morningstar", "who": "Morningstar", "what": "Quote page for Constellation: $275.06 as of 28 December 2026 and a previous close of $280.66; search text", "url": "https://www.morningstar.com/stocks/xnas/ceg/quote", "access": "F2"},
+    {"id": "px_ceg_tipranks", "who": "TipRanks", "what": "Note on Constellation's 8-K on the auction, with the last close of 22 December 2026 ($280.73); search text", "url": "https://www.tipranks.com/news/company-announcements/constellation-energy-plants-clear-2029-2030-pjm-capacity-auction", "access": "F2"},
+    {"id": "px_ceg_inference", "who": "The Inference", "what": "Article on the auction and Constellation, with the share moves of the week to 23 December; search text", "url": "https://theinference.org/article/pjm-s-biggest-ever-capacity-shortfall-pays-constellation-nothing-extra-at-the-cap", "access": "F2"},
+    {"id": "px_vst_marketbeat", "who": "MarketBeat", "what": "Price panel of a MarketBeat page on Vistra: the close of 21 December 2026 ($148.84); search text", "url": "https://www.marketbeat.com/instant-alerts/aveo-capital-partners-llc-makes-new-investment-in-vistra-corp-nysevst-2025-02-17/", "access": "F2"},
+    {"id": "px_vst_google", "who": "Google Finance", "what": "Quote page for Vistra: an undated snippet on the rebound to about $149; search text", "url": "https://www.google.com/finance/quote/VST%3ANYSE", "access": "F2"},
+    {"id": "px_tln_kalkine", "who": "Kalkine", "what": "Article on Talen's shares in the session of 23 December 2026 (near $433.97, up 2.96%); search text", "url": "https://kalkine.com/news/energy/talen-energy-nasdaqtln-stock-edges-higher-today-after-pjm-auction-clears-7827-mw-for-20292030", "access": "F2"},
+    {"id": "px_tln_marketscreener", "who": "MarketScreener", "what": "Page with Talen's release on the auction and a last close of $437.54 (no clear date); search text", "url": "https://au.marketscreener.com/news/talen-energy-reports-pjm-auction-results-for-the-2029-2030-planning-year-ce7959dadb88f620", "access": "F2"},
+    {"id": "px_tln_inference", "who": "The Inference", "what": "Article on Talen's auction result, with a share snapshot late on 22 December; search text", "url": "https://theinference.org/article/talen-energy-locks-965-million-at-pjm-s-price-ceiling", "access": "F2"},
+    {"id": "px_nrg_quote", "who": "Trading Economics (attribution inferred from the wording of the search text; not certain)", "what": "Quote page for NRG: $109.45 as of 24 December 2026, up 0.61% in the session; search text", "url": "https://tradingeconomics.com/nrg:us:stock", "access": "F2"}
   ]
 }

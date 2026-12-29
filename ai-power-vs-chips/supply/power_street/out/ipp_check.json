@@ -1,6 +1,6 @@
 {
  "_about": "WP70: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Every number here is E (computed); inputs carry their own labels in ipp_street.json.",
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "valuation_date": "2026-12-18",
  "valuation": {
   "cost_of_equity": [
@@ -226,10 +226,10 @@
  "companies": {
   "ceg": {
    "name": "Constellation",
-   "price": 243.23,
-   "price_date": "2026-12-07",
+   "price": 275.06,
+   "price_date": "2026-12-28",
    "shares_m": 361.190063,
-   "market_value_b": 87.85,
+   "market_value_b": 99.35,
    "mw_reported": 18875.0,
    "mw_used": 18875.0,
    "fcf_guide_path_b": {
@@ -243,86 +243,86 @@
     "2029": 4.937,
     "2030": 4.986
    },
-   "fcf_yield_2027": 0.0478,
+   "fcf_yield_2027": 0.0423,
    "rent_2027_pre_tax_b": 1.631,
    "rent_full_year_pre_tax_b": 1.585,
    "rent_share_of_2027_fcf": 0.2912,
-   "k_at_hurdle": 2.979,
+   "k_at_hurdle": 4.126,
    "k_reading": "more than the cap held for good; k is not a useful reading",
    "reading_note": "Constellation's price rests on its nuclear contracts, its growth outlook and a low required return more than on the capacity rent: at a 10% cost of equity it needs far more than the cap held for good, so k is not a useful reading; read the return on each path.",
-   "steady_price": 780.1,
+   "steady_price": 1044.0,
    "value_k0_b": 58.0,
    "value_k1_b": 68.02,
-   "stake_share": 0.1141,
-   "per_10_share": 0.005,
-   "stake_ai_share_p50": 0.073,
+   "stake_share": 0.1009,
+   "per_10_share": 0.0044,
+   "stake_ai_share_p50": 0.0645,
    "irr": {
-    "k0": 0.0681,
-    "ours_p10": 0.0738,
-    "ours_p50": 0.0783,
-    "k1": 0.0794,
-    "ours_p90": 0.0848,
-    "pjm_uncapped": 0.0919
+    "k0": 0.0611,
+    "ours_p10": 0.0663,
+    "ours_p50": 0.0703,
+    "k1": 0.0713,
+    "ours_p90": 0.0762,
+    "pjm_uncapped": 0.0826
    },
    "grid_k": {
     "points": 27,
-    "min": 0.69,
-    "p10": 1.398,
-    "median": 2.979,
-    "p90": 4.76,
-    "max": 5.693,
+    "min": 1.495,
+    "p10": 2.31,
+    "median": 4.126,
+    "p90": 6.17,
+    "max": 7.24,
     "share_at_or_above_0": 1.0,
-    "share_at_or_above_ours_p50": 0.963
+    "share_at_or_above_ours_p50": 1.0
    },
    "grid_irr": {
     "points": 9,
     "k0": [
-     0.0549,
-     0.0818
+     0.0483,
+     0.0743
     ],
     "ours_p50": [
-     0.0648,
-     0.0924
+     0.0572,
+     0.0839
     ],
     "k1": [
-     0.0659,
-     0.0936
+     0.0582,
+     0.0849
     ]
    },
    "normal_sensitivity": {
     "50": {
      "normal": 50.0,
-     "k": 2.6568,
-     "steady_price": 780.6124,
-     "irr_k0": 0.0658,
-     "irr_k1": 0.0794,
-     "stake_share": 0.1364
+     "k": 3.6164,
+     "steady_price": 1044.5133,
+     "irr_k0": 0.059,
+     "irr_k1": 0.0713,
+     "stake_share": 0.1206
     },
     "95": {
      "normal": 95.0,
-     "k": 2.9789,
-     "steady_price": 780.1466,
-     "irr_k0": 0.0681,
-     "irr_k1": 0.0794,
-     "stake_share": 0.1141
+     "k": 4.1263,
+     "steady_price": 1044.0475,
+     "irr_k0": 0.0611,
+     "irr_k1": 0.0713,
+     "stake_share": 0.1009
     },
     "140": {
      "normal": 140.0,
-     "k": 3.4577,
-     "steady_price": 779.6809,
-     "irr_k0": 0.0704,
-     "irr_k1": 0.0794,
-     "stake_share": 0.0917
+     "k": 4.8842,
+     "steady_price": 1043.5818,
+     "irr_k0": 0.0632,
+     "irr_k1": 0.0713,
+     "stake_share": 0.0811
     }
    },
    "reading_rule_2029_30": {
     "325": {
      "price": 325.0,
      "rent_change_2029_30_m": 0.0,
-     "irr_k0": 0.0681,
-     "irr_ours_p50": 0.0783,
+     "irr_k0": 0.0611,
+     "irr_ours_p50": 0.0703,
      "k_signal": 0.9,
-     "irr_signal": 0.0783,
+     "irr_signal": 0.0703,
      "level_k0": 160.4534,
      "level_ours_p50": 185.4204,
      "level_signal": 185.4204
@@ -330,10 +330,10 @@
     "300": {
      "price": 300.0,
      "rent_change_2029_30_m": -172.2344,
-     "irr_k0": 0.068,
-     "irr_ours_p50": 0.0782,
+     "irr_k0": 0.061,
+     "irr_ours_p50": 0.0702,
      "k_signal": 0.8022,
-     "irr_signal": 0.0771,
+     "irr_signal": 0.0692,
      "level_k0": 160.1831,
      "level_ours_p50": 185.15,
      "level_signal": 182.4362
@@ -341,10 +341,10 @@
     "250": {
      "price": 250.0,
      "rent_change_2029_30_m": -516.7031,
-     "irr_k0": 0.0678,
-     "irr_ours_p50": 0.078,
+     "irr_k0": 0.0609,
+     "irr_ours_p50": 0.0701,
      "k_signal": 0.6065,
-     "irr_signal": 0.0748,
+     "irr_signal": 0.0671,
      "level_k0": 159.6424,
      "level_ours_p50": 184.6094,
      "level_signal": 176.468
@@ -352,10 +352,10 @@
     "175": {
      "price": 175.0,
      "rent_change_2029_30_m": -1033.4063,
-     "irr_k0": 0.0676,
-     "irr_ours_p50": 0.0778,
+     "irr_k0": 0.0607,
+     "irr_ours_p50": 0.0699,
      "k_signal": 0.313,
-     "irr_signal": 0.0712,
+     "irr_signal": 0.064,
      "level_k0": 158.8315,
      "level_ours_p50": 183.7985,
      "level_signal": 167.5157
@@ -364,10 +364,10 @@
   },
   "vst": {
    "name": "Vistra",
-   "price": 137.04,
-   "price_date": "2026-12-09",
+   "price": 148.84,
+   "price_date": "2026-12-21",
    "shares_m": 339.0,
-   "market_value_b": 46.46,
+   "market_value_b": 50.46,
    "mw_reported": 10924.0,
    "mw_used": 13074.0,
    "fcf_guide_path_b": {
@@ -379,86 +379,86 @@
     "2029": 3.93,
     "2030": 3.97
    },
-   "fcf_yield_2027": 0.1012,
+   "fcf_yield_2027": 0.0931,
    "rent_2027_pre_tax_b": 1.129,
    "rent_full_year_pre_tax_b": 1.098,
    "rent_share_of_2027_fcf": 0.1802,
-   "k_at_hurdle": -0.108,
-   "k_reading": "about none of the rent after the collar",
+   "k_at_hurdle": 0.469,
+   "k_reading": "part of the rent after the collar",
    "reading_note": null,
-   "steady_price": 70.2,
+   "steady_price": 202.8,
    "value_k0_b": 47.21,
    "value_k1_b": 54.15,
-   "stake_share": 0.1494,
-   "per_10_share": 0.0065,
-   "stake_ai_share_p50": 0.0956,
+   "stake_share": 0.1376,
+   "per_10_share": 0.006,
+   "stake_ai_share_p50": 0.088,
    "irr": {
-    "k0": 0.1016,
-    "ours_p10": 0.1087,
-    "ours_p50": 0.1143,
-    "k1": 0.1156,
-    "ours_p90": 0.1223,
-    "pjm_uncapped": 0.1308
+    "k0": 0.0937,
+    "ours_p10": 0.1004,
+    "ours_p50": 0.1056,
+    "k1": 0.1069,
+    "ours_p90": 0.1131,
+    "pjm_uncapped": 0.1212
    },
    "grid_k": {
     "points": 54,
-    "min": -2.373,
-    "p10": -1.571,
-    "median": -0.223,
-    "p90": 1.139,
-    "max": 2.084,
-    "share_at_or_above_0": 0.407,
-    "share_at_or_above_ours_p50": 0.148
+    "min": -1.889,
+    "p10": -1.037,
+    "median": 0.414,
+    "p90": 1.971,
+    "max": 3.014,
+    "share_at_or_above_0": 0.593,
+    "share_at_or_above_ours_p50": 0.37
    },
    "grid_irr": {
     "points": 18,
     "k0": [
-     0.0848,
-     0.1222
+     0.0775,
+     0.1134
     ],
     "ours_p50": [
-     0.0971,
-     0.133
+     0.0891,
+     0.1236
     ],
     "k1": [
-     0.0984,
-     0.1342
+     0.0903,
+     0.1247
     ]
    },
    "normal_sensitivity": {
     "50": {
      "normal": 50.0,
-     "k": 0.079,
-     "steady_price": 71.72,
-     "irr_k0": 0.0986,
-     "irr_k1": 0.1155,
-     "stake_share": 0.1786
+     "k": 0.561,
+     "steady_price": 204.2849,
+     "irr_k0": 0.0909,
+     "irr_k1": 0.1068,
+     "stake_share": 0.1645
     },
     "95": {
      "normal": 95.0,
-     "k": -0.1079,
-     "steady_price": 70.1909,
-     "irr_k0": 0.1016,
-     "irr_k1": 0.1156,
-     "stake_share": 0.1494
+     "k": 0.4685,
+     "steady_price": 202.7558,
+     "irr_k0": 0.0937,
+     "irr_k1": 0.1069,
+     "stake_share": 0.1376
     },
     "140": {
      "normal": 140.0,
-     "k": -0.3856,
-     "steady_price": 68.6619,
-     "irr_k0": 0.1045,
-     "irr_k1": 0.1157,
-     "stake_share": 0.1202
+     "k": 0.331,
+     "steady_price": 201.2268,
+     "irr_k0": 0.0965,
+     "irr_k1": 0.107,
+     "stake_share": 0.1106
     }
    },
    "reading_rule_2029_30": {
     "325": {
      "price": 325.0,
      "rent_change_2029_30_m": 0.0,
-     "irr_k0": 0.1015,
-     "irr_ours_p50": 0.1142,
+     "irr_k0": 0.0937,
+     "irr_ours_p50": 0.1055,
      "k_signal": 0.9,
-     "irr_signal": 0.1142,
+     "irr_signal": 0.1055,
      "level_k0": 139.146,
      "level_ours_p50": 157.5716,
      "level_signal": 157.5716
@@ -466,10 +466,10 @@
     "300": {
      "price": 300.0,
      "rent_change_2029_30_m": -119.3003,
-     "irr_k0": 0.1014,
-     "irr_ours_p50": 0.114,
+     "irr_k0": 0.0935,
+     "irr_ours_p50": 0.1054,
      "k_signal": 0.8022,
-     "irr_signal": 0.1127,
+     "irr_signal": 0.1041,
      "level_k0": 138.9465,
      "level_ours_p50": 157.3721,
      "level_signal": 155.3694
@@ -477,10 +477,10 @@
     "250": {
      "price": 250.0,
      "rent_change_2029_30_m": -357.9008,
-     "irr_k0": 0.1011,
-     "irr_ours_p50": 0.1137,
+     "irr_k0": 0.0933,
+     "irr_ours_p50": 0.1051,
      "k_signal": 0.6065,
-     "irr_signal": 0.1097,
+     "irr_signal": 0.1014,
      "level_k0": 138.5475,
      "level_ours_p50": 156.9732,
      "level_signal": 150.9648
@@ -488,10 +488,10 @@
     "175": {
      "price": 175.0,
      "rent_change_2029_30_m": -715.8015,
-     "irr_k0": 0.1006,
-     "irr_ours_p50": 0.1133,
+     "irr_k0": 0.0929,
+     "irr_ours_p50": 0.1047,
      "k_signal": 0.313,
-     "irr_signal": 0.1051,
+     "irr_signal": 0.0971,
      "level_k0": 137.949,
      "level_ours_p50": 156.3747,
      "level_signal": 144.3579
@@ -500,10 +500,10 @@
   },
   "tln": {
    "name": "Talen",
-   "price": 378.56,
-   "price_date": "2026-12-09",
+   "price": 433.97,
+   "price_date": "2026-12-23",
    "shares_m": 43.51,
-   "market_value_b": 16.47,
+   "market_value_b": 18.88,
    "mw_reported": 10180.0,
    "mw_used": 10180.0,
    "fcf_guide_path_b": {
@@ -517,86 +517,86 @@
     "2029": 1.709,
     "2030": 1.726
    },
-   "fcf_yield_2027": 0.0987,
+   "fcf_yield_2027": 0.0861,
    "rent_2027_pre_tax_b": 0.879,
    "rent_full_year_pre_tax_b": 0.855,
    "rent_share_of_2027_fcf": 0.4059,
-   "k_at_hurdle": -0.482,
+   "k_at_hurdle": -0.036,
    "k_reading": "about none of the rent after the collar",
    "reading_note": null,
-   "steady_price": -15.9,
+   "steady_price": 86.7,
    "value_k0_b": 19.08,
    "value_k1_b": 24.48,
-   "stake_share": 0.3281,
-   "per_10_share": 0.0143,
-   "stake_ai_share_p50": 0.21,
+   "stake_share": 0.2862,
+   "per_10_share": 0.0124,
+   "stake_ai_share_p50": 0.1832,
    "irr": {
-    "k0": 0.1145,
-    "ours_p10": 0.1285,
-    "ours_p50": 0.1389,
-    "k1": 0.1415,
-    "ours_p90": 0.1537,
-    "pjm_uncapped": 0.1691
+    "k0": 0.1009,
+    "ours_p10": 0.1136,
+    "ours_p50": 0.1231,
+    "k1": 0.1254,
+    "ours_p90": 0.1366,
+    "pjm_uncapped": 0.1507
    },
    "grid_k": {
     "points": 54,
-    "min": -1.41,
-    "p10": -1.127,
-    "median": -0.635,
-    "p90": -0.046,
-    "max": 0.407,
-    "share_at_or_above_0": 0.093,
-    "share_at_or_above_ours_p50": 0.0
+    "min": -1.097,
+    "p10": -0.764,
+    "median": -0.196,
+    "p90": 0.485,
+    "max": 1.009,
+    "share_at_or_above_0": 0.389,
+    "share_at_or_above_ours_p50": 0.019
    },
    "grid_irr": {
     "points": 18,
     "k0": [
-     0.0989,
-     0.141
+     0.0861,
+     0.1243
     ],
     "ours_p50": [
-     0.1226,
-     0.1674
+     0.1076,
+     0.1482
     ],
     "k1": [
-     0.1251,
-     0.1702
+     0.1098,
+     0.1507
     ]
    },
    "normal_sensitivity": {
     "50": {
      "normal": 50.0,
-     "k": -0.2381,
-     "steady_price": -15.4695,
-     "irr_k0": 0.1087,
-     "irr_k1": 0.1414,
-     "stake_share": 0.3923
+     "k": 0.1351,
+     "steady_price": 87.1394,
+     "irr_k0": 0.0957,
+     "irr_k1": 0.1254,
+     "stake_share": 0.3422
     },
     "95": {
      "normal": 95.0,
-     "k": -0.4823,
-     "steady_price": -15.9353,
-     "irr_k0": 0.1145,
-     "irr_k1": 0.1415,
-     "stake_share": 0.3281
+     "k": -0.0362,
+     "steady_price": 86.6736,
+     "irr_k0": 0.1009,
+     "irr_k1": 0.1254,
+     "stake_share": 0.2862
     },
     "140": {
      "normal": 140.0,
-     "k": -0.8454,
-     "steady_price": -16.401,
-     "irr_k0": 0.1201,
-     "irr_k1": 0.1415,
-     "stake_share": 0.2639
+     "k": -0.2908,
+     "steady_price": 86.2078,
+     "irr_k0": 0.106,
+     "irr_k1": 0.1255,
+     "stake_share": 0.2302
     }
    },
    "reading_rule_2029_30": {
     "325": {
      "price": 325.0,
      "rent_change_2029_30_m": 0.0,
-     "irr_k0": 0.1143,
-     "irr_ours_p50": 0.1388,
+     "irr_k0": 0.1008,
+     "irr_ours_p50": 0.123,
      "k_signal": 0.9,
-     "irr_signal": 0.1388,
+     "irr_signal": 0.123,
      "level_k0": 437.8453,
      "level_ours_p50": 549.6277,
      "level_signal": 549.6277
@@ -604,10 +604,10 @@
     "300": {
      "price": 300.0,
      "rent_change_2029_30_m": -92.8925,
-     "irr_k0": 0.114,
-     "irr_ours_p50": 0.1384,
+     "irr_k0": 0.1006,
+     "irr_ours_p50": 0.1227,
      "k_signal": 0.8022,
-     "irr_signal": 0.1359,
+     "irr_signal": 0.1204,
      "level_k0": 436.635,
      "level_ours_p50": 548.4175,
      "level_signal": 536.2672
@@ -615,10 +615,10 @@
     "250": {
      "price": 250.0,
      "rent_change_2029_30_m": -278.6775,
-     "irr_k0": 0.1134,
-     "irr_ours_p50": 0.1377,
+     "irr_k0": 0.1001,
+     "irr_ours_p50": 0.1221,
      "k_signal": 0.6065,
-     "irr_signal": 0.1301,
+     "irr_signal": 0.1152,
      "level_k0": 434.2145,
      "level_ours_p50": 545.997,
      "level_signal": 509.5462
@@ -626,10 +626,10 @@
     "175": {
      "price": 175.0,
      "rent_change_2029_30_m": -557.355,
-     "irr_k0": 0.1124,
-     "irr_ours_p50": 0.1367,
+     "irr_k0": 0.0993,
+     "irr_ours_p50": 0.1213,
      "k_signal": 0.313,
-     "irr_signal": 0.1212,
+     "irr_signal": 0.1072,
      "level_k0": 430.5838,
      "level_ours_p50": 542.3662,
      "level_signal": 469.4646
@@ -638,10 +638,10 @@
   },
   "nrg": {
    "name": "NRG",
-   "price": 97.08,
-   "price_date": "2026-12-09",
+   "price": 109.45,
+   "price_date": "2026-12-24",
    "shares_m": 210.02128,
-   "market_value_b": 20.39,
+   "market_value_b": 22.99,
    "mw_reported": 6839.0,
    "mw_used": 6839.0,
    "fcf_guide_path_b": {
@@ -653,86 +653,86 @@
     "2029": 2.761,
     "2030": 2.789
    },
-   "fcf_yield_2027": 0.1545,
+   "fcf_yield_2027": 0.137,
    "rent_2027_pre_tax_b": 0.591,
    "rent_full_year_pre_tax_b": 0.574,
    "rent_share_of_2027_fcf": 0.1407,
-   "k_at_hurdle": -3.398,
+   "k_at_hurdle": -2.682,
    "k_reading": "below the value with no rent after the collar; k is not a useful reading",
    "reading_note": "Most of NRG's cash flow is retail power and home services, which the market prices at a higher return than plants: the price is below the value with no capacity rent after the collar, so k is not a useful reading; read the return on each path.",
-   "steady_price": -686.5,
+   "steady_price": -521.9,
    "value_k0_b": 32.72,
    "value_k1_b": 36.35,
-   "stake_share": 0.1781,
-   "per_10_share": 0.0077,
-   "stake_ai_share_p50": 0.114,
+   "stake_share": 0.1579,
+   "per_10_share": 0.0069,
+   "stake_ai_share_p50": 0.1011,
    "irr": {
-    "k0": 0.161,
-    "ours_p10": 0.1685,
-    "ours_p50": 0.1743,
-    "k1": 0.1757,
-    "ours_p90": 0.1826,
-    "pjm_uncapped": 0.1916
+    "k0": 0.1422,
+    "ours_p10": 0.1491,
+    "ours_p50": 0.1544,
+    "k1": 0.1558,
+    "ours_p90": 0.1622,
+    "pjm_uncapped": 0.1705
    },
    "grid_k": {
     "points": 27,
-    "min": -4.694,
-    "p10": -4.332,
-    "median": -3.398,
-    "p90": -2.374,
-    "max": -1.833,
+    "min": -4.192,
+    "p10": -3.752,
+    "median": -2.682,
+    "p90": -1.51,
+    "max": -0.868,
     "share_at_or_above_0": 0.0,
     "share_at_or_above_ours_p50": 0.0
    },
    "grid_irr": {
     "points": 9,
     "k0": [
-     0.1396,
-     0.1843
+     0.1223,
+     0.1637
     ],
     "ours_p50": [
-     0.1526,
-     0.1979
+     0.1342,
+     0.1763
     ],
     "k1": [
-     0.154,
-     0.1993
+     0.1355,
+     0.1777
     ]
    },
    "normal_sensitivity": {
     "50": {
      "normal": 50.0,
-     "k": -2.6725,
-     "steady_price": -684.9306,
-     "irr_k0": 0.1579,
-     "irr_k1": 0.1756,
-     "stake_share": 0.2129
+     "k": -2.074,
+     "steady_price": -520.3435,
+     "irr_k0": 0.1393,
+     "irr_k1": 0.1557,
+     "stake_share": 0.1888
     },
     "95": {
      "normal": 95.0,
-     "k": -3.3977,
-     "steady_price": -686.4596,
-     "irr_k0": 0.161,
-     "irr_k1": 0.1757,
-     "stake_share": 0.1781
+     "k": -2.6821,
+     "steady_price": -521.8725,
+     "irr_k0": 0.1422,
+     "irr_k1": 0.1558,
+     "stake_share": 0.1579
     },
     "140": {
      "normal": 140.0,
-     "k": -4.4756,
-     "steady_price": -687.9887,
-     "irr_k0": 0.1641,
-     "irr_k1": 0.1758,
-     "stake_share": 0.1432
+     "k": -3.586,
+     "steady_price": -523.4016,
+     "irr_k0": 0.145,
+     "irr_k1": 0.1559,
+     "stake_share": 0.127
     }
    },
    "reading_rule_2029_30": {
     "325": {
      "price": 325.0,
      "rent_change_2029_30_m": 0.0,
-     "irr_k0": 0.1609,
-     "irr_ours_p50": 0.1741,
+     "irr_k0": 0.1421,
+     "irr_ours_p50": 0.1543,
      "k_signal": 0.9,
-     "irr_signal": 0.1741,
+     "irr_signal": 0.1543,
      "level_k0": 155.7263,
      "level_ours_p50": 171.284,
      "level_signal": 171.284
@@ -740,10 +740,10 @@
     "300": {
      "price": 300.0,
      "rent_change_2029_30_m": -62.4059,
-     "irr_k0": 0.1606,
-     "irr_ours_p50": 0.1739,
+     "irr_k0": 0.1419,
+     "irr_ours_p50": 0.1541,
      "k_signal": 0.8022,
-     "irr_signal": 0.1725,
+     "irr_signal": 0.1528,
      "level_k0": 155.5579,
      "level_ours_p50": 171.1155,
      "level_signal": 169.4245
@@ -751,10 +751,10 @@
     "250": {
      "price": 250.0,
      "rent_change_2029_30_m": -187.2176,
-     "irr_k0": 0.1601,
-     "irr_ours_p50": 0.1734,
+     "irr_k0": 0.1415,
+     "irr_ours_p50": 0.1537,
      "k_signal": 0.6065,
-     "irr_signal": 0.1692,
+     "irr_signal": 0.1498,
      "level_k0": 155.221,
      "level_ours_p50": 170.7787,
      "level_signal": 165.7055
@@ -762,10 +762,10 @@
     "175": {
      "price": 175.0,
      "rent_change_2029_30_m": -374.4353,
-     "irr_k0": 0.1594,
-     "irr_ours_p50": 0.1726,
+     "irr_k0": 0.1409,
+     "irr_ours_p50": 0.1531,
      "k_signal": 0.313,
-     "irr_signal": 0.1641,
+     "irr_signal": 0.1452,
      "level_k0": 154.7157,
      "level_ours_p50": 170.2733,
      "level_signal": 160.127
@@ -780,7 +780,7 @@
   "rent_full_year_pre_tax_b": 4.111,
   "rent_model_capacity_part_p50_b": 11.5,
   "share_of_rent_model_capacity_part": 0.3575,
-  "market_value_b": 171.17
+  "market_value_b": 191.67
  },
  "private_market": {
   "per_kw": {
@@ -889,21 +889,21 @@
   "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
   "companies": {
    "ceg": {
-    "market_value_b": 87.9,
-    "fcf_yield_2027_pct": 4.8,
+    "market_value_b": 99.3,
+    "fcf_yield_2027_pct": 4.2,
     "mw_used": 18875.0,
     "rent_full_year_b": 1.58,
     "rent_share_of_2027_fcf_pct": 29.0,
     "irr_pct": {
-     "k0": 6.8,
-     "ours_p10": 7.4,
-     "ours_p50": 7.8,
-     "k1": 7.9,
-     "ours_p90": 8.5,
-     "pjm_uncapped": 9.2
+     "k0": 6.1,
+     "ours_p10": 6.6,
+     "ours_p50": 7.0,
+     "k1": 7.1,
+     "ours_p90": 7.6,
+     "pjm_uncapped": 8.3
     },
-    "irr_gain_k0_to_ours_p50_points": 1.0,
-    "k_at_10pct": 2.98,
+    "irr_gain_k0_to_ours_p50_points": 0.9,
+    "k_at_10pct": 4.13,
     "k_reading": "more than the cap held for good; k is not a useful reading",
     "levels": {
      "k0": 161.0,
@@ -935,18 +935,18 @@
       "ours_p50": 153.0
      }
     },
-    "steady_price": 780.0,
-    "stake_pct": 11.0,
-    "per_10_pct": 0.5,
-    "stake_ai_pct": 7.0,
+    "steady_price": 1044.0,
+    "stake_pct": 10.0,
+    "per_10_pct": 0.4,
+    "stake_ai_pct": 6.0,
     "grid_k": [
-     0.69,
-     5.69
+     1.5,
+     7.24
     ],
     "grid_k_share_at_or_above_0_pct": 100.0,
     "grid_irr_k0_pct": [
-     5.5,
-     8.2
+     4.8,
+     7.4
     ],
     "rule_rent_change_m": {
      "325": 0.0,
@@ -955,10 +955,10 @@
      "175": -1033.0
     },
     "rule_irr_signal_pct": {
-     "325": 7.8,
-     "300": 7.7,
-     "250": 7.5,
-     "175": 7.1
+     "325": 7.0,
+     "300": 6.9,
+     "250": 6.7,
+     "175": 6.4
     },
     "rule_level_k0": {
      "325": 160.0,
@@ -974,22 +974,22 @@
     }
    },
    "vst": {
-    "market_value_b": 46.5,
-    "fcf_yield_2027_pct": 10.1,
+    "market_value_b": 50.5,
+    "fcf_yield_2027_pct": 9.3,
     "mw_used": 13074.0,
     "rent_full_year_b": 1.1,
     "rent_share_of_2027_fcf_pct": 18.0,
     "irr_pct": {
-     "k0": 10.2,
-     "ours_p10": 10.9,
-     "ours_p50": 11.4,
-     "k1": 11.6,
-     "ours_p90": 12.2,
-     "pjm_uncapped": 13.1
+     "k0": 9.4,
+     "ours_p10": 10.0,
+     "ours_p50": 10.6,
+     "k1": 10.7,
+     "ours_p90": 11.3,
+     "pjm_uncapped": 12.1
     },
-    "irr_gain_k0_to_ours_p50_points": 1.3,
-    "k_at_10pct": -0.11,
-    "k_reading": "about none of the rent after the collar",
+    "irr_gain_k0_to_ours_p50_points": 1.2,
+    "k_at_10pct": 0.47,
+    "k_reading": "part of the rent after the collar",
     "levels": {
      "k0": 139.0,
      "ours_p10": 149.0,
@@ -1020,18 +1020,18 @@
       "ours_p50": 130.0
      }
     },
-    "steady_price": 70.0,
-    "stake_pct": 15.0,
+    "steady_price": 203.0,
+    "stake_pct": 14.0,
     "per_10_pct": 0.6,
-    "stake_ai_pct": 10.0,
+    "stake_ai_pct": 9.0,
     "grid_k": [
-     -2.37,
-     2.08
+     -1.89,
+     3.01
     ],
-    "grid_k_share_at_or_above_0_pct": 41.0,
+    "grid_k_share_at_or_above_0_pct": 59.0,
     "grid_irr_k0_pct": [
-     8.5,
-     12.2
+     7.8,
+     11.3
     ],
     "rule_rent_change_m": {
      "325": 0.0,
@@ -1040,10 +1040,10 @@
      "175": -716.0
     },
     "rule_irr_signal_pct": {
-     "325": 11.4,
-     "300": 11.3,
-     "250": 11.0,
-     "175": 10.5
+     "325": 10.6,
+     "300": 10.4,
+     "250": 10.1,
+     "175": 9.7
     },
     "rule_level_k0": {
      "325": 139.0,
@@ -1059,21 +1059,21 @@
     }
    },
    "tln": {
-    "market_value_b": 16.5,
-    "fcf_yield_2027_pct": 9.9,
+    "market_value_b": 18.9,
+    "fcf_yield_2027_pct": 8.6,
     "mw_used": 10180.0,
     "rent_full_year_b": 0.85,
     "rent_share_of_2027_fcf_pct": 41.0,
     "irr_pct": {
-     "k0": 11.5,
-     "ours_p10": 12.8,
-     "ours_p50": 13.9,
-     "k1": 14.1,
-     "ours_p90": 15.4,
-     "pjm_uncapped": 16.9
+     "k0": 10.1,
+     "ours_p10": 11.4,
+     "ours_p50": 12.3,
+     "k1": 12.5,
+     "ours_p90": 13.7,
+     "pjm_uncapped": 15.1
     },
-    "irr_gain_k0_to_ours_p50_points": 2.4,
-    "k_at_10pct": -0.48,
+    "irr_gain_k0_to_ours_p50_points": 2.2,
+    "k_at_10pct": -0.04,
     "k_reading": "about none of the rent after the collar",
     "levels": {
      "k0": 438.0,
@@ -1105,18 +1105,18 @@
       "ours_p50": 447.0
      }
     },
-    "steady_price": -16.0,
-    "stake_pct": 33.0,
-    "per_10_pct": 1.4,
-    "stake_ai_pct": 21.0,
+    "steady_price": 87.0,
+    "stake_pct": 29.0,
+    "per_10_pct": 1.2,
+    "stake_ai_pct": 18.0,
     "grid_k": [
-     -1.41,
-     0.41
+     -1.1,
+     1.01
     ],
-    "grid_k_share_at_or_above_0_pct": 9.0,
+    "grid_k_share_at_or_above_0_pct": 39.0,
     "grid_irr_k0_pct": [
-     9.9,
-     14.1
+     8.6,
+     12.4
     ],
     "rule_rent_change_m": {
      "325": 0.0,
@@ -1125,10 +1125,10 @@
      "175": -557.0
     },
     "rule_irr_signal_pct": {
-     "325": 13.9,
-     "300": 13.6,
-     "250": 13.0,
-     "175": 12.1
+     "325": 12.3,
+     "300": 12.0,
+     "250": 11.5,
+     "175": 10.7
     },
     "rule_level_k0": {
      "325": 438.0,
@@ -1144,21 +1144,21 @@
     }
    },
    "nrg": {
-    "market_value_b": 20.4,
-    "fcf_yield_2027_pct": 15.4,
+    "market_value_b": 23.0,
+    "fcf_yield_2027_pct": 13.7,
     "mw_used": 6839.0,
     "rent_full_year_b": 0.57,
     "rent_share_of_2027_fcf_pct": 14.0,
     "irr_pct": {
-     "k0": 16.1,
-     "ours_p10": 16.8,
-     "ours_p50": 17.4,
-     "k1": 17.6,
-     "ours_p90": 18.3,
-     "pjm_uncapped": 19.2
+     "k0": 14.2,
+     "ours_p10": 14.9,
+     "ours_p50": 15.4,
+     "k1": 15.6,
+     "ours_p90": 16.2,
+     "pjm_uncapped": 17.1
     },
-    "irr_gain_k0_to_ours_p50_points": 1.3,
-    "k_at_10pct": -3.4,
+    "irr_gain_k0_to_ours_p50_points": 1.2,
+    "k_at_10pct": -2.68,
     "k_reading": "below the value with no rent after the collar; k is not a useful reading",
     "levels": {
      "k0": 156.0,
@@ -1190,18 +1190,18 @@
       "ours_p50": 142.0
      }
     },
-    "steady_price": -686.0,
-    "stake_pct": 18.0,
-    "per_10_pct": 0.8,
-    "stake_ai_pct": 11.0,
+    "steady_price": -522.0,
+    "stake_pct": 16.0,
+    "per_10_pct": 0.7,
+    "stake_ai_pct": 10.0,
     "grid_k": [
-     -4.69,
-     -1.83
+     -4.19,
+     -0.87
     ],
     "grid_k_share_at_or_above_0_pct": 0.0,
     "grid_irr_k0_pct": [
-     14.0,
-     18.4
+     12.2,
+     16.4
     ],
     "rule_rent_change_m": {
      "325": 0.0,
@@ -1210,10 +1210,10 @@
      "175": -374.0
     },
     "rule_irr_signal_pct": {
-     "325": 17.4,
-     "300": 17.2,
-     "250": 16.9,
-     "175": 16.4
+     "325": 15.4,
+     "300": 15.3,
+     "250": 15.0,
+     "175": 14.5
     },
     "rule_level_k0": {
      "325": 156.0,
@@ -1487,43 +1487,209 @@
     "ceg": {
      "cleared_2029_30": {
       "mw": 18625.0,
-      "irr_k0_pct": 6.8,
-      "irr_ours_p50_pct": 7.8,
-      "k_at_10pct": 3.01
+      "irr_k0_pct": 6.1,
+      "irr_ours_p50_pct": 7.0,
+      "k_at_10pct": 4.17
      }
     },
     "vst": {
      "cleared_2029_30": {
       "mw": 12529.0,
-      "irr_k0_pct": 10.2,
-      "irr_ours_p50_pct": 11.4,
-      "k_at_10pct": -0.16
+      "irr_k0_pct": 9.4,
+      "irr_ours_p50_pct": 10.6,
+      "k_at_10pct": 0.44
      }
     },
     "tln": {
      "cleared_2029_30": {
       "mw": 7827.0,
-      "irr_k0_pct": 12.1,
-      "irr_ours_p50_pct": 14.0,
-      "k_at_10pct": -0.93
+      "irr_k0_pct": 10.7,
+      "irr_ours_p50_pct": 12.4,
+      "k_at_10pct": -0.35
      },
      "cleared_plus_agreements": {
       "mw": 10727.0,
-      "irr_k0_pct": 11.3,
-      "irr_ours_p50_pct": 13.9,
-      "k_at_10pct": -0.41
+      "irr_k0_pct": 10.0,
+      "irr_ours_p50_pct": 12.3,
+      "k_at_10pct": 0.02
      }
     },
     "nrg": {
      "cleared_2029_30": {
       "mw": 6203.0,
-      "irr_k0_pct": 16.3,
-      "irr_ours_p50_pct": 17.4,
-      "k_at_10pct": -3.86
+      "irr_k0_pct": 14.4,
+      "irr_ours_p50_pct": 15.5,
+      "k_at_10pct": -3.07
      }
     }
    },
-   "sides_of_the_hurdle_unchanged": true
+   "sides_of_the_hurdle_unchanged": false
+  },
+  "wp146": {
+   "ceg": {
+    "price": 275.06,
+    "price_date": "2026-12-28",
+    "price_kind": "a quote; the page's date stamp is not certain",
+    "previous": 243.23,
+    "previous_date": "2026-12-07",
+    "move_pct": 13.1,
+    "before_result": 280.73,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": false,
+    "run_up_pct": 15.4,
+    "after_result": 275.06,
+    "after_result_date": "2026-12-28",
+    "after_result_kind": "quote",
+    "reaction_pct": -2.0,
+    "level_k0": 161.0,
+    "level_ours_p50": 186.0,
+    "price_to_level_k0_pct": -41.6,
+    "price_to_level_ours_p50_pct": -32.5,
+    "side_k0": "above the level",
+    "irr_previous_price_pct": {
+     "k0": 6.8,
+     "ours_p50": 7.8
+    },
+    "other_quotes": []
+   },
+   "vst": {
+    "price": 148.84,
+    "price_date": "2026-12-21",
+    "price_kind": "a close, one session before the result",
+    "previous": 137.04,
+    "previous_date": "2026-12-09",
+    "move_pct": 8.6,
+    "before_result": 148.84,
+    "before_result_date": "2026-12-21",
+    "before_result_implied": false,
+    "run_up_pct": 8.6,
+    "after_result": null,
+    "after_result_date": null,
+    "after_result_kind": null,
+    "reaction_pct": null,
+    "level_k0": 139.0,
+    "level_ours_p50": 158.0,
+    "price_to_level_k0_pct": -6.4,
+    "price_to_level_ours_p50_pct": 5.9,
+    "side_k0": "above the level",
+    "irr_previous_price_pct": {
+     "k0": 10.2,
+     "ours_p50": 11.4
+    },
+    "other_quotes": []
+   },
+   "tln": {
+    "price": 433.97,
+    "price_date": "2026-12-23",
+    "price_kind": "an intraday figure, the first session after the result",
+    "previous": 378.56,
+    "previous_date": "2026-12-09",
+    "move_pct": 14.6,
+    "before_result": 421.49,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": true,
+    "run_up_pct": 11.3,
+    "after_result": 433.97,
+    "after_result_date": "2026-12-23",
+    "after_result_kind": "intraday",
+    "reaction_pct": 3.0,
+    "level_k0": 438.0,
+    "level_ours_p50": 550.0,
+    "price_to_level_k0_pct": 1.0,
+    "price_to_level_ours_p50_pct": 26.8,
+    "side_k0": "at or below the level",
+    "irr_previous_price_pct": {
+     "k0": 11.5,
+     "ours_p50": 13.9
+    },
+    "other_quotes": [
+     {
+      "price": 437.54,
+      "kind": "last close; the date is not clear",
+      "price_to_level_k0_pct": 0.2,
+      "irr_k0_pct": 10.0,
+      "irr_ours_p50_pct": 12.2
+     }
+    ]
+   },
+   "nrg": {
+    "price": 109.45,
+    "price_date": "2026-12-24",
+    "price_kind": "a price of the day; the search text does not name the page",
+    "previous": 97.08,
+    "previous_date": "2026-12-09",
+    "move_pct": 12.7,
+    "before_result": 107.82,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": false,
+    "run_up_pct": 11.1,
+    "after_result": 109.45,
+    "after_result_date": "2026-12-24",
+    "after_result_kind": "price of the day",
+    "reaction_pct": 1.5,
+    "level_k0": 156.0,
+    "level_ours_p50": 171.0,
+    "price_to_level_k0_pct": 42.4,
+    "price_to_level_ours_p50_pct": 56.6,
+    "side_k0": "at or below the level",
+    "irr_previous_price_pct": {
+     "k0": 16.1,
+     "ours_p50": 17.4
+    },
+    "other_quotes": []
+   }
+  },
+  "k_by_hurdle": {
+   "_about": "WP146: the k that the price pays for at each hurdle, 2 places; step_per_point: the move in k for one point of the cost of equity around 10% (from 9% to 10%, from 10% to 11%).",
+   "by_company": {
+    "ceg": {
+     "0.08": 1.9,
+     "0.09": 2.98,
+     "0.10": 4.13,
+     "0.11": 5.33,
+     "0.12": 6.59
+    },
+    "vst": {
+     "0.08": -0.97,
+     "0.09": -0.27,
+     "0.10": 0.47,
+     "0.11": 1.25,
+     "0.12": 2.07
+    },
+    "tln": {
+     "0.08": -0.76,
+     "0.09": -0.41,
+     "0.10": -0.04,
+     "0.11": 0.35,
+     "0.12": 0.77
+    },
+    "nrg": {
+     "0.08": -3.74,
+     "0.09": -3.23,
+     "0.10": -2.68,
+     "0.11": -2.1,
+     "0.12": -1.49
+    }
+   },
+   "step_per_point": {
+    "ceg": [
+     1.14,
+     1.2
+    ],
+    "vst": [
+     0.74,
+     0.78
+    ],
+    "tln": [
+     0.37,
+     0.39
+    ],
+    "nrg": [
+     0.54,
+     0.58
+    ]
+   },
+   "gap_ours_p10_p90": 1.0
   }
  },
  "new_contracts": {
@@ -1553,6 +1719,175 @@
     "basis": "Utility Dive, 22 December 2026: 1.2 GW from the 2.4 GW plant; the campus ramps from 100 MW at the end of 2027 to 1.2 GW at the end of 2031. Capacity factor 0.93 for a US nuclear plant (E). The contract price is not public, so the check sizes the cash per $10/MWh of premium over the wholesale price."
    }
   ]
+ },
+ "price_moves": {
+  "_about": "WP146: the share prices around the 2029/30 result. Facts: ipp_street.json (F2). Moves, levels and returns: computed here (E), as fractions.",
+  "by_company": {
+   "ceg": {
+    "price": 275.06,
+    "price_date": "2026-12-28",
+    "price_kind": "a quote; the page's date stamp is not certain",
+    "previous": 243.23,
+    "previous_date": "2026-12-07",
+    "move": 0.130864,
+    "before_result": 280.73,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": false,
+    "run_up": 0.154175,
+    "after_result": 275.06,
+    "after_result_date": "2026-12-28",
+    "after_result_kind": "quote",
+    "reaction": -0.020197,
+    "level_k0": 160.592101,
+    "level_ours_p50": 185.559086,
+    "price_to_level_k0": -0.416156,
+    "price_to_level_ours_p50": -0.325387,
+    "side_k0": "above the level",
+    "irr_previous_price": {
+     "k0": 0.068089,
+     "ours_p50": 0.078322
+    },
+    "other_quotes": []
+   },
+   "vst": {
+    "price": 148.84,
+    "price_date": "2026-12-21",
+    "price_kind": "a close, one session before the result",
+    "previous": 137.04,
+    "previous_date": "2026-12-09",
+    "move": 0.086106,
+    "before_result": 148.84,
+    "before_result_date": "2026-12-21",
+    "before_result_implied": false,
+    "run_up": 0.086106,
+    "after_result": null,
+    "after_result_date": null,
+    "after_result_kind": null,
+    "reaction": null,
+    "level_k0": 139.248331,
+    "level_ours_p50": 157.674019,
+    "price_to_level_k0": -0.064443,
+    "price_to_level_ours_p50": 0.059352,
+    "side_k0": "above the level",
+    "irr_previous_price": {
+     "k0": 0.10158,
+     "ours_p50": 0.11426
+    },
+    "other_quotes": []
+   },
+   "tln": {
+    "price": 433.97,
+    "price_date": "2026-12-23",
+    "price_kind": "an intraday figure, the first session after the result",
+    "previous": 378.56,
+    "previous_date": "2026-12-09",
+    "move": 0.14637,
+    "before_result": 421.493784,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": true,
+    "run_up": 0.113413,
+    "after_result": 433.97,
+    "after_result_date": "2026-12-23",
+    "after_result_kind": "intraday",
+    "reaction": 0.0296,
+    "level_k0": 438.466361,
+    "level_ours_p50": 550.24881,
+    "price_to_level_k0": 0.010361,
+    "price_to_level_ours_p50": 0.267942,
+    "side_k0": "at or below the level",
+    "irr_previous_price": {
+     "k0": 0.114513,
+     "ours_p50": 0.138945
+    },
+    "other_quotes": [
+     {
+      "price": 437.54,
+      "kind": "last close; the date is not clear",
+      "price_to_level_k0": 0.002117,
+      "irr_k0": 0.100194,
+      "irr_ours_p50": 0.12223
+     }
+    ]
+   },
+   "nrg": {
+    "price": 109.45,
+    "price_date": "2026-12-24",
+    "price_kind": "a price of the day; the search text does not name the page",
+    "previous": 97.08,
+    "previous_date": "2026-12-09",
+    "move": 0.127421,
+    "before_result": 107.82,
+    "before_result_date": "2026-12-22",
+    "before_result_implied": false,
+    "run_up": 0.11063,
+    "after_result": 109.45,
+    "after_result_date": "2026-12-24",
+    "after_result_kind": "price of the day",
+    "reaction": 0.015118,
+    "level_k0": 155.812764,
+    "level_ours_p50": 171.370422,
+    "price_to_level_k0": 0.423598,
+    "price_to_level_ours_p50": 0.565742,
+    "side_k0": "at or below the level",
+    "irr_previous_price": {
+     "k0": 0.161003,
+     "ours_p50": 0.174265
+    },
+    "other_quotes": []
+   }
+  }
+ },
+ "k_by_hurdle": {
+  "_about": "WP146: the k that each price pays for at each hurdle of the band, and its move per point of the cost of equity around 10%, against the gap between our P10 and P90 (E).",
+  "by_company": {
+   "ceg": {
+    "0.08": 1.8982,
+    "0.09": 2.9833,
+    "0.10": 4.1263,
+    "0.11": 5.3287,
+    "0.12": 6.592
+   },
+   "vst": {
+    "0.08": -0.9689,
+    "0.09": -0.2702,
+    "0.10": 0.4685,
+    "0.11": 1.2484,
+    "0.12": 2.0704
+   },
+   "tln": {
+    "0.08": -0.7574,
+    "0.09": -0.4068,
+    "0.10": -0.0362,
+    "0.11": 0.355,
+    "0.12": 0.7671
+   },
+   "nrg": {
+    "0.08": -3.7391,
+    "0.09": -3.227,
+    "0.10": -2.6821,
+    "0.11": -2.1034,
+    "0.12": -1.4901
+   }
+  },
+  "step_per_point": {
+   "ceg": {
+    "down": 1.143,
+    "up": 1.2024
+   },
+   "vst": {
+    "down": 0.7387,
+    "up": 0.7799
+   },
+   "tln": {
+    "down": 0.3706,
+    "up": 0.3912
+   },
+   "nrg": {
+    "down": 0.5449,
+    "up": 0.5787
+   }
+  },
+  "gap_ours_p10_p90": 1.0
  },
  "result_2029_30": {
   "date": "2026-12-22",
@@ -1890,14 +2225,14 @@
   "sensitivity_2029_30_mw": {
    "ceg": {
     "mw_central": 18875.0,
-    "irr_k0_central": 0.0681,
-    "irr_ours_p50_central": 0.0783,
+    "irr_k0_central": 0.0611,
+    "irr_ours_p50_central": 0.0703,
     "bases": {
      "cleared_2029_30": {
       "mw": 18625.0,
-      "irr_k0": 0.0682,
-      "irr_ours_p50": 0.0783,
-      "k_at_hurdle": 3.0054,
+      "irr_k0": 0.0612,
+      "irr_ours_p50": 0.0703,
+      "k_at_hurdle": 4.1682,
       "side_k0_same": true,
       "side_ours_p50_same": true
      }
@@ -1905,14 +2240,14 @@
    },
    "vst": {
     "mw_central": 13074.0,
-    "irr_k0_central": 0.1016,
-    "irr_ours_p50_central": 0.1143,
+    "irr_k0_central": 0.0937,
+    "irr_ours_p50_central": 0.1056,
     "bases": {
      "cleared_2029_30": {
       "mw": 12529.0,
-      "irr_k0": 0.1022,
-      "irr_ours_p50": 0.1144,
-      "k_at_hurdle": -0.1588,
+      "irr_k0": 0.0943,
+      "irr_ours_p50": 0.1057,
+      "k_at_hurdle": 0.4426,
       "side_k0_same": true,
       "side_ours_p50_same": true
      }
@@ -1920,44 +2255,44 @@
    },
    "tln": {
     "mw_central": 10180.0,
-    "irr_k0_central": 0.1145,
-    "irr_ours_p50_central": 0.1389,
+    "irr_k0_central": 0.1009,
+    "irr_ours_p50_central": 0.1231,
     "bases": {
      "cleared_2029_30": {
       "mw": 7827.0,
-      "irr_k0": 0.1211,
-      "irr_ours_p50": 0.1396,
-      "k_at_hurdle": -0.9296,
+      "irr_k0": 0.1069,
+      "irr_ours_p50": 0.1237,
+      "k_at_hurdle": -0.3493,
       "side_k0_same": true,
       "side_ours_p50_same": true
      },
      "cleared_plus_agreements": {
       "mw": 10727.0,
-      "irr_k0": 0.1129,
-      "irr_ours_p50": 0.1388,
-      "k_at_hurdle": -0.4065,
-      "side_k0_same": true,
+      "irr_k0": 0.0995,
+      "irr_ours_p50": 0.123,
+      "k_at_hurdle": 0.0169,
+      "side_k0_same": false,
       "side_ours_p50_same": true
      }
     }
    },
    "nrg": {
     "mw_central": 6839.0,
-    "irr_k0_central": 0.161,
-    "irr_ours_p50_central": 0.1743,
+    "irr_k0_central": 0.1422,
+    "irr_ours_p50_central": 0.1544,
     "bases": {
      "cleared_2029_30": {
       "mw": 6203.0,
-      "irr_k0": 0.1625,
-      "irr_ours_p50": 0.1745,
-      "k_at_hurdle": -3.8551,
+      "irr_k0": 0.1436,
+      "irr_ours_p50": 0.1547,
+      "k_at_hurdle": -3.0662,
       "side_k0_same": true,
       "side_ours_p50_same": true
      }
     }
    }
   },
-  "sides_of_the_hurdle_unchanged": true
+  "sides_of_the_hurdle_unchanged": false
  },
  "checks": [
   {
@@ -2398,6 +2733,110 @@
     78.3,
     76.7
    ]
+  },
+  {
+   "check": "WP146: every price that moved has its earlier price, a kind and a date in the input; the price of the check is the newest dated figure, and where a figure after the result exists the check uses it",
+   "ok": true,
+   "detail": {
+    "ceg": [
+     "2026-12-07",
+     "2026-12-22",
+     "2026-12-28"
+    ],
+    "vst": [
+     "2026-12-09",
+     "2026-12-21",
+     "2026-12-21"
+    ],
+    "tln": [
+     "2026-12-09",
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "nrg": [
+     "2026-12-09",
+     "2026-12-22",
+     "2026-12-24"
+    ]
+   }
+  },
+  {
+   "check": "WP146: the side of each price against its level at k = 0 agrees with the return at k = 0 against the hurdle",
+   "ok": true,
+   "detail": {
+    "ceg": [
+     -0.4162,
+     0.0611
+    ],
+    "vst": [
+     -0.0644,
+     0.0937
+    ],
+    "tln": [
+     0.0104,
+     0.1009
+    ],
+    "nrg": [
+     0.4236,
+     0.1422
+    ]
+   }
+  },
+  {
+   "check": "WP146: the k at each hurdle from the solver equals the k from the two levels at that hurdle, and at 10% the stored k",
+   "ok": true,
+   "detail": {
+    "ceg": {
+     "0.08": 1.898,
+     "0.09": 2.983,
+     "0.10": 4.126,
+     "0.11": 5.329,
+     "0.12": 6.592
+    },
+    "vst": {
+     "0.08": -0.969,
+     "0.09": -0.27,
+     "0.10": 0.469,
+     "0.11": 1.248,
+     "0.12": 2.07
+    },
+    "tln": {
+     "0.08": -0.757,
+     "0.09": -0.407,
+     "0.10": -0.036,
+     "0.11": 0.355,
+     "0.12": 0.767
+    },
+    "nrg": {
+     "0.08": -3.739,
+     "0.09": -3.227,
+     "0.10": -2.682,
+     "0.11": -2.103,
+     "0.12": -1.49
+    }
+   }
+  },
+  {
+   "check": "WP146: k rises with the cost of equity at every step of the band",
+   "ok": true,
+   "detail": {
+    "ceg": {
+     "down": 1.143,
+     "up": 1.202
+    },
+    "vst": {
+     "down": 0.739,
+     "up": 0.78
+    },
+    "tln": {
+     "down": 0.371,
+     "up": 0.391
+    },
+    "nrg": {
+     "down": 0.545,
+     "up": 0.579
+    }
+   }
   }
  ],
  "checks_failed": []

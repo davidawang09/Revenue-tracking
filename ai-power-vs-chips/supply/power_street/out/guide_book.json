@@ -1,6 +1,6 @@
 {
  "_about": "WP99 (2026-12-19): what the January capex guides do to the book. Reading A of WP98 (the guide moves chips, not the power build) mapped into the book check's four worlds: the weights move on the money axis; inside each world the money path of Nvidia and Broadcom moves with WP98's posterior chips, and (WP100) Micron's memory case moves at the memory model's response to the chip count. Returns, weights, levels, crossings and chances E. See supply/power_street/guide_book.py.",
- "as_of": "2026-12-27",
+ "as_of": "2026-12-29",
  "hurdle": 0.1,
  "basis": {
   "reading": "A (central) of recon/capex_guide_reading.py",
@@ -31,8 +31,8 @@
  ],
  "still": [
   "nrg",
-  "tln",
   "sie",
+  "tln",
   "vst",
   "gev",
   "ceg",
@@ -7279,8 +7279,8 @@
     ],
     "still": [
      "nrg",
-     "tln",
      "sie",
+     "tln",
      "vst",
      "gev",
      "ceg",

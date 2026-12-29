@@ -1,6 +1,6 @@
 # What the January capex guides do to the book (WP99 and WP100, 2026-12-19)
 
-Reading A of WP98: the guide sum moves the weight on the money-ample worlds and the money path inside each world. Returns a year at today's price against the 10% hurdle [E]. Weighted = over the four worlds at the weights after the guide; our map = our P50 path after the guide. Power-side names do not move: NRG, Talen, Siemens Energy, Vistra, GE Vernova, Constellation, Vertiv.
+Reading A of WP98: the guide sum moves the weight on the money-ample worlds and the money path inside each world. Returns a year at today's price against the 10% hurdle [E]. Weighted = over the four worlds at the weights after the guide; our map = our P50 path after the guide. Power-side names do not move: NRG, Siemens Energy, Talen, Vistra, GE Vernova, Constellation, Vertiv.
 
 Our map reads the 'ours' chip world; far above our modes that world keeps little weight (in brackets after the money-ample weight), so read the weighted columns there.
 

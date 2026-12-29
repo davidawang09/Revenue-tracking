@@ -672,6 +672,67 @@ if D30:
     }
 
 # WP79: the failed list is taken after every check (the two WP78 checks of the reading rule above came after it).
+# ------------------------------------------------------------------ WP146: the share prices after the 2029/30 result
+# The facts are in ipp_street.json (price.previous, price.before_result, price.after_result; F2, search text). Every move
+# below is computed here [E]; none of them is typed into the input.
+PRICE_MOVES = {}
+for co in CO:
+    pr = S["companies"][co]["price"]
+    if "previous" not in pr:
+        continue
+    prev, br, ar = pr["previous"]["central"], pr.get("before_result"), pr.get("after_result")
+    before = None
+    if br:
+        before = (br["price"] if br["price"] is not None
+                  else br["implied_from"]["price"] / (1.0 + br["implied_from"]["change_pct"] / 100.0))
+    after = ar["price"] if ar else None
+    lv = LEVELS[co]
+    PRICE_MOVES[co] = {
+        "price": pr["central"], "price_date": pr["date"], "price_kind": pr["kind"],
+        "previous": prev, "previous_date": pr["previous"]["date"], "move": pr["central"] / prev - 1.0,
+        "before_result": before, "before_result_date": br["date"] if br else None,
+        "before_result_implied": bool(br and br["price"] is None),
+        "run_up": None if before is None else before / prev - 1.0,
+        "after_result": after, "after_result_date": ar["date"] if ar else None,
+        "after_result_kind": ar["kind"] if ar else None,
+        "reaction": None if (before is None or after is None) else after / before - 1.0,
+        "level_k0": lv["k0"], "level_ours_p50": lv["ours_p50"],
+        "price_to_level_k0": lv["k0"] / pr["central"] - 1.0,
+        "price_to_level_ours_p50": lv["ours_p50"] / pr["central"] - 1.0,
+        "side_k0": "at or below the level" if pr["central"] <= lv["k0"] else "above the level",
+        "irr_previous_price": {"k0": irr(co, 0.0, price=prev), "ours_p50": irr(co, K_OURS["p50"], price=prev)},
+        "other_quotes": [{"price": q["price"], "kind": q["kind"], "price_to_level_k0": lv["k0"] / q["price"] - 1.0,
+                          "irr_k0": irr(co, 0.0, price=q["price"]), "irr_ours_p50": irr(co, K_OURS["p50"], price=q["price"])}
+                         for q in pr.get("other_quotes", [])],
+    }
+if PRICE_MOVES:
+    check("WP146: every price that moved has its earlier price, a kind and a date in the input; the price of the check is "
+          "the newest dated figure, and where a figure after the result exists the check uses it",
+          all(v["price_kind"] and v["price_date"] >= v["previous_date"]
+              and (v["after_result"] is None or (v["price"] == v["after_result"] and v["price_date"] == v["after_result_date"]))
+              and (v["before_result_date"] is None or v["before_result_date"] <= v["price_date"])
+              for v in PRICE_MOVES.values()),
+          {co: [v["previous_date"], v["before_result_date"], v["price_date"]] for co, v in PRICE_MOVES.items()})
+    check("WP146: the side of each price against its level at k = 0 agrees with the return at k = 0 against the hurdle",
+          all((v["price"] <= v["level_k0"]) == (RAW[co]["irr"]["k0"] >= HURDLE) for co, v in PRICE_MOVES.items()),
+          {co: [r(v["price_to_level_k0"], 4), r(RAW[co]["irr"]["k0"], 4)] for co, v in PRICE_MOVES.items()})
+
+# WP146: the k that each price pays for at each hurdle of the band (8-12% a year), and its move per point of the cost of
+# equity, against the gap between our P10 and P90. An earlier line said that one point moves k by more than that gap; the
+# stored numbers did not support it, so the move is now computed, stored and printed.
+K_BY_HURDLE = {co: {"%.2f" % h: solve_k(co, rate=h)[0] for h in HBAND} for co in CO}
+K_STEP = {co: {"down": K_BY_HURDLE[co]["0.10"] - K_BY_HURDLE[co]["0.09"], "up": K_BY_HURDLE[co]["0.11"] - K_BY_HURDLE[co]["0.10"]}
+          for co in CO}
+K_GAP_OURS = K_OURS["p90"] - K_OURS["p10"]
+check("WP146: the k at each hurdle from the solver equals the k from the two levels at that hurdle, and at 10% the stored k",
+      all(abs(K_BY_HURDLE[co][h_] - K_OURS["p50"] * (CO[co]["price"] - HB_LEVELS[co][h_]["k0"])
+              / (HB_LEVELS[co][h_]["ours_p50"] - HB_LEVELS[co][h_]["k0"])) < 1e-6 for co in CO for h_ in K_BY_HURDLE[co])
+      and all(abs(K_BY_HURDLE[co]["%.2f" % HURDLE] - RAW[co]["k_at_hurdle"]) < 1e-9 for co in CO),
+      {co: {h_: r(v, 3) for h_, v in K_BY_HURDLE[co].items()} for co in CO})
+check("WP146: k rises with the cost of equity at every step of the band",
+      all(K_BY_HURDLE[co]["%.2f" % a] < K_BY_HURDLE[co]["%.2f" % b] for co in CO for a, b in zip(HBAND, HBAND[1:])),
+      {co: {k_: r(v, 3) for k_, v in K_STEP[co].items()} for co in CO})
+
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
@@ -739,6 +800,29 @@ DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places th
 
 if DETAIL_SHOW:
     DISPLAY["wp144"] = DETAIL_SHOW
+if PRICE_MOVES:
+    DISPLAY["wp146"] = {co: {
+        "price": v["price"], "price_date": v["price_date"], "price_kind": v["price_kind"],
+        "previous": v["previous"], "previous_date": v["previous_date"], "move_pct": r(100 * v["move"], 1),
+        "before_result": None if v["before_result"] is None else r(v["before_result"], 2),
+        "before_result_date": v["before_result_date"], "before_result_implied": v["before_result_implied"],
+        "run_up_pct": None if v["run_up"] is None else r(100 * v["run_up"], 1),
+        "after_result": v["after_result"], "after_result_date": v["after_result_date"],
+        "after_result_kind": v["after_result_kind"],
+        "reaction_pct": None if v["reaction"] is None else r(100 * v["reaction"], 1),
+        "level_k0": r(v["level_k0"], 0), "level_ours_p50": r(v["level_ours_p50"], 0),
+        "price_to_level_k0_pct": r(100 * v["price_to_level_k0"], 1),
+        "price_to_level_ours_p50_pct": r(100 * v["price_to_level_ours_p50"], 1), "side_k0": v["side_k0"],
+        "irr_previous_price_pct": {k_: r(100 * x, 1) for k_, x in v["irr_previous_price"].items()},
+        "other_quotes": [{"price": q["price"], "kind": q["kind"], "price_to_level_k0_pct": r(100 * q["price_to_level_k0"], 1),
+                          "irr_k0_pct": r(100 * q["irr_k0"], 1), "irr_ours_p50_pct": r(100 * q["irr_ours_p50"], 1)}
+                         for q in v["other_quotes"]],
+    } for co, v in PRICE_MOVES.items()}
+DISPLAY["k_by_hurdle"] = {"_about": "WP146: the k that the price pays for at each hurdle, 2 places; step_per_point: the move in k "
+                                    "for one point of the cost of equity around 10% (from 9% to 10%, from 10% to 11%).",
+                          "by_company": {co: {h_: r(v, 2) for h_, v in K_BY_HURDLE[co].items()} for co in CO},
+                          "step_per_point": {co: [r(K_STEP[co]["down"], 2), r(K_STEP[co]["up"], 2)] for co in CO},
+                          "gap_ours_p10_p90": r(K_GAP_OURS, 1)}
 
 # WP135: contracts approved after the guides, sized per $10/MWh of premium over the wholesale price (not in the valuation)
 NEW_CONTRACTS = {}
@@ -781,6 +865,18 @@ OUT = {
                                        for co in CO}},
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
     "new_contracts": NEW_CONTRACTS,
+    "price_moves": {"_about": "WP146: the share prices around the 2029/30 result. Facts: ipp_street.json (F2). Moves, levels and "
+                              "returns: computed here (E), as fractions.",
+                    "by_company": {co: {k_: (r(x, 6) if isinstance(x, float) else
+                                             ({a_: r(b_, 6) for a_, b_ in x.items()} if isinstance(x, dict) else
+                                              ([{a_: (r(b_, 6) if isinstance(b_, float) else b_) for a_, b_ in q.items()} for q in x]
+                                               if isinstance(x, list) else x)))
+                                        for k_, x in v.items()} for co, v in PRICE_MOVES.items()}},
+    "k_by_hurdle": {"_about": "WP146: the k that each price pays for at each hurdle of the band, and its move per point of the "
+                              "cost of equity around 10%, against the gap between our P10 and P90 (E).",
+                    "by_company": {co: {h_: r(v, 4) for h_, v in K_BY_HURDLE[co].items()} for co in CO},
+                    "step_per_point": {co: {k_: r(v, 4) for k_, v in K_STEP[co].items()} for co in CO},
+                    "gap_ours_p10_p90": r(K_GAP_OURS, 4)},
     "result_2029_30": RESULT,
     "detail_2029_30": DETAIL,
     "checks": checks, "checks_failed": failed,
@@ -1074,15 +1170,43 @@ L += ["", "## Limits", "",
       "- The cash-flow guides include energy margins that rose with AI load (higher forward power prices) and nuclear "
       "contract premiums; the check treats all cash flow other than the capacity rent as lasting. If part of it is also "
       "temporary, the price pays for even less rent after the collar than k shows.",
-      "- k depends on the cost of equity: one point on the cost of equity moves k more than the whole gap between our P10 "
-      "and P90 for Vistra and Talen (see the grid). The return on each path needs no cost of equity; read it first.",
-      "- Prices are closes of 7-9 December 2026 from quote pages (F2); share counts are from the latest filings found "
-      "(Constellation's is from 30 April 2026).",
+      "- k depends on the cost of equity: around 10%%, one point on the cost of equity moves k by %s-%s for Vistra and %s-%s "
+      "for Talen, against a gap of %s between our P10 and P90 (see the grid). The return on each path needs no cost of "
+      "equity; read it first. (Corrected on 2026-12-29, WP146: this line said before that one point moves k by more than "
+      "that gap.)" % (hu(min(K_STEP["vst"].values()), 2), hu(max(K_STEP["vst"].values()), 2),
+                      hu(min(K_STEP["tln"].values()), 2), hu(max(K_STEP["tln"].values()), 2), hu(K_GAP_OURS, 1)),
+      "- Prices are the newest dated figures found in search text (F2): %s. Share counts are from the latest filings found "
+      "(Constellation's is from 30 April 2026)." % "; ".join(
+          "%s %s (%s)" % (CO[co]["name"], CO[co]["price_date"], S["companies"][co]["price"].get("kind", "close")) for co in CO),
       "- Constellation's and Talen's later-year cash flows are their own outlooks (F2) with our splits (E); Vistra's and "
       "NRG's later years grow at g from the 2027 guide (E).",
       "- Cleared MW for 2028/29 stands in for every year; Vistra's figure adds an estimate for the Cogentrix plants (E). "
       "The 2029/30 figures, and the returns on that basis, are in the WP144 section.",
       "", "Checks failed: %d" % len(failed)]
+if PRICE_MOVES:
+    def _pc(x):
+        return "n/a" if x is None else ("%s%s%%" % ("+" if x > 0 else "", hu(100 * x, 1)))
+    M = ["", "## The share prices after the 2029/30 result (WP146)", "",
+         "Facts (F2, search text) are in the input; every move is computed here (E). The run-up is the move from the earlier "
+         "price of the check to the last price before the result of 22 December; the reaction is the move from that price to "
+         "the newest figure after the result.", "",
+         "| Company | Earlier price | Price of the check | Move | Before the result | Run-up | Reaction | Level at k = 0 | "
+         "Price to the level |", "|---|---|---|---|---|---|---|---|---|"]
+    for co, v in PRICE_MOVES.items():
+        M.append("| %s | $%s (%s) | $%s (%s; %s) | %s | %s | %s | %s | $%s | %s |" % (
+            CO[co]["name"], hu(v["previous"], 2), v["previous_date"], hu(v["price"], 2), v["price_date"], v["price_kind"],
+            _pc(v["move"]),
+            "n/a" if v["before_result"] is None else "$%s (%s%s)" % (hu(v["before_result"], 2), v["before_result_date"],
+                                                                     ", implied" if v["before_result_implied"] else ""),
+            _pc(v["run_up"]), _pc(v["reaction"]), hu(v["level_k0"], 0), _pc(v["price_to_level_k0"])))
+    for co, v in PRICE_MOVES.items():
+        for q in v["other_quotes"]:
+            M.append("")
+            M.append("%s, another figure of the search text: $%s (%s). At that price the level at k = 0 is %s away, and the return "
+                     "is %s%% a year at k = 0 and %s%% on our P50." % (CO[co]["name"], hu(q["price"], 2), q["kind"],
+                                                                     _pc(q["price_to_level_k0"]), hu(100 * q["irr_k0"], 1),
+                                                                     hu(100 * q["irr_ours_p50"], 1)))
+    L[-2:-2] = M
 with open(os.path.join(ROOT, "supply/power_street/out/ipp_check.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(L) + "\n")
 

@@ -1270,7 +1270,7 @@ def sec_decision():
          f"{hu(NV['display']['irr_pct']['money']['k0'], 1)}{NDASH}{hu(NV['display']['irr_pct']['money']['k1'], 1)}% for Nvidia (section 4). "
          "The turbine rent is steady to 2032, but GE Vernova’s price already pays for our "
          "2030 turbine rent kept for good; Siemens Energy’s pays for none of it after its order book (section 4). The PJM plant owners’ "
-         f"capacity rent is locked to May 2030; after it, the prices of Vistra and Talen pay for about none of it, against {hu(IP['display']['k_ours']['p50'], 1)} "
+         f"capacity rent is locked to May 2030; after it, {_ipp_pays()[0]}, against {hu(IP['display']['k_ours']['p50'], 1)} "
          "of it at our P50 (section 4). PJM’s 2029/30 auction cleared at the cap again (22 December); FERC’s order on the backstop is the next test"],
         [("Transformers, electrical contractors", "kw"), "They gain when power is slow",
          f"2030 rent when power is slow: transformers ${hu(lk['caps_slow']['transformers']['2030'], 1)}B (against "
@@ -1796,15 +1796,39 @@ def _ip_m(c, prices=("300", "250", "175")):
     return f"{v[0]}, {v[1]} or {v[2]}"
 
 
+def _ipp_pays():
+    """WP146: what the prices of Vistra and Talen pay for after the collar, read from the k readings of ipp_check.json
+    (the phrase for the rent table, and the phrase for the dated-tests table)."""
+    c = IP["display"]["companies"]
+    v, t = c["vst"], c["tln"]
+    if v["k_reading"].startswith("about none") and t["k_reading"].startswith("about none"):
+        return ("the prices of Vistra and Talen pay for about none of it",
+                "The prices of Vistra and Talen already pay for about that")
+    assert t["k_reading"].startswith("about none") and v["k_reading"].startswith("part of the rent")
+    return (f"Talen’s price pays for about none of it and Vistra’s for part of it (k {hu(v['k_at_10pct'], 2)})",
+            f"Talen’s price already pays for about that, and Vistra’s pays for part of the rent (k {hu(v['k_at_10pct'], 2)})")
+
+
 def street_plant_owners():
     """Fifth Street item on the Decision page: PJM plant owners, above the prices of Vistra and Talen on the capacity rent
     after the collar (from the display block of ipp_check.json, rounded once from the raw values)."""
     d = IP["display"]
     v, t, ko = d["companies"]["vst"], d["companies"]["tln"], d["k_ours"]
+    assert ko["p50"] > max(v["k_at_10pct"], t["k_at_10pct"])          # "we are above the prices"
+    if v["k_reading"].startswith("about none") and t["k_reading"].startswith("about none"):
+        pays_ = (f"At a 10% cost of equity the prices of Vistra and Talen pay for about none of it after the collar (k "
+                 f"{hu(v['k_at_10pct'], 2)} and {hu(t['k_at_10pct'], 2)}).")
+    else:       # WP146: after the rise of December, Vistra's price pays for part of the rent
+        w6 = d["wp146"]
+        assert t["k_reading"].startswith("about none") and v["k_reading"].startswith("part of the rent")
+        assert w6["vst"]["side_k0"] == "above the level" and w6["tln"]["side_k0"] == "at or below the level"
+        pays_ = (f"At a 10% cost of equity Talen’s price pays for about none of it after the collar (k {hu(t['k_at_10pct'], 2)}) and "
+                 f"Vistra’s for part of it (k {hu(v['k_at_10pct'], 2)}): Vistra’s price is now above its buy level "
+                 f"(${hu(w6['vst']['level_k0'], 0)}), and Talen’s is on its own (${hu(w6['tln']['level_k0'], 0)}).")
     return f"""<p>{lb('I')} <b>PJM plant owners: on the capacity rent after the collar we are above the prices of Vistra and Talen.</b></p>
 <ul class="pts">
 <li>The collar holds PJM’s capacity price at the ${hu(IPI['pjm']['cap'])} cap to 31 May 2030. Our rent model keeps {hu(ko['p50'], 1)} of the capacity rent at the cap after it (P50; {hu(ko['p10'], 1)}{NDASH}{hu(ko['p90'], 1)} at P10{NDASH}P90).</li>
-<li>At a 10% cost of equity the prices of Vistra and Talen pay for about none of it after the collar (k {hu(v['k_at_10pct'], 2)} and {hu(t['k_at_10pct'], 2)}). If our P50 holds, a buyer at today’s price earns {hu(v['irr_gain_k0_to_ours_p50_points'], 1)} points a year more on Vistra and {hu(t['irr_gain_k0_to_ours_p50_points'], 1)} on Talen than if the price goes back to normal {lb('E')}.</li>
+<li>{pays_} If our P50 holds, a buyer at today’s price earns {hu(v['irr_gain_k0_to_ours_p50_points'], 1)} points a year more on Vistra and {hu(t['irr_gain_k0_to_ours_p50_points'], 1)} on Talen than if the price goes back to normal {lb('E')}.</li>
 <li>PJM’s 2029/30 auction cleared at the cap again on 22 December, {hu(R30['short_gw'], 1)} GW short of the requirement ({hu(IP['display']['wp144']['shortfall']['counting_the_plans_gw']['2029/30'], 1)} GW when the capacity that utilities hold above their obligation is counted). The tests now are FERC’s order on PJM’s backstop rules and any filing to extend the collar. <a href="#ipp-street">Section 4</a> gives the check.</li>
 </ul>"""
 
@@ -1830,7 +1854,7 @@ def ipp_street_block():
                      f"{hu(c['rent_share_of_2027_fcf_pct'])}%",
                      f"{hu(i['k0'], 1)}% / {hu(i['ours_p50'], 1)}% / {hu(i['pjm_uncapped'], 1)}%",
                      _ip_k(c), f"{hu(c['stake_pct'])}%"])
-    t = table([f"Company {lb('E')}", "Price (close); market value", "Capacity rent after tax, share of 2027 cash flow",
+    t = table([f"Company {lb('E')}", "Price (date); market value", "Capacity rent after tax, share of 2027 cash flow",
                f"Return at today’s price: k = 0 / our P50 (k = {hu(ko['p50'], 1)}) / PJM uncapped (k = {hu(d['k_uncapped'], 1)})",
                "k the price pays for at a 10% cost of equity", "Value at stake after the collar (share of market value)"],
               rows, num=(2, 3, 4, 5), colw=["14%", "20%", "14%", "22%", "15%", "15%"])
@@ -1840,22 +1864,106 @@ def ipp_street_block():
     khi = max(pv["rough_k_scaled"].values())
     tq = IPI["companies"]["tln"]["debt_like_b"]["flows"]
     tsold = sum(tq.values())
+    # WP146: the share prices after the 2029/30 result. Every phrase below reads the stored outputs.
+    w6, PM, kb = d["wp146"], IP["price_moves"]["by_company"], d["k_by_hurdle"]
+    assert list(w6) == [k for k, _ in _IP_NAMES]
+    NM6 = dict(_IP_NAMES)
+    kr = {k: cs[k]["k_reading"] for k in ("vst", "tln")}
+    lv6 = lambda k_: "$" + hu(w6[k_]["level_k0"], 0)
+    mv6 = [PM[k]["move"] * 100 for k in w6]
+    if kr["vst"].startswith("about none") and kr["tln"].startswith("about none"):
+        lead_ = ("The share prices of Vistra and Talen pay for PJM’s capacity rent at the cap until the price collar ends in May 2030, "
+                 "and about none of it after.")
+        vt_title = "Vistra and Talen: the price pays for a return to normal."
+    else:
+        assert kr["tln"].startswith("about none") and kr["vst"].startswith("part of the rent") and min(mv6) > 0
+        lead_ = (f"The four share prices rose {hu(min(mv6), 0)}{NDASH}{hu(max(mv6), 0)}% from "
+                 f"{iso_span(min(w6[k]['previous_date'] for k in w6), max(w6[k]['previous_date'] for k in w6))[:-5].replace(' to ', NDASH)} "
+                 f"to {iso_span(min(pds), max(pds))[:-5].replace(' to ', NDASH)}. Talen’s still pays for PJM’s "
+                 f"capacity rent at the cap until the price collar ends in May 2030 and about none of it after (k = "
+                 f"{hu(tln['k_at_10pct'], 2)}). Vistra’s now pays for part of the rent after the collar (k = {hu(vst['k_at_10pct'], 2)}).")
+        vt_title = "Talen: the price still pays for a return to normal. Vistra: the price now pays for part of the rent."
+    assert w6["tln"]["side_k0"] == "at or below the level" and "intraday" in w6["tln"]["price_kind"]
+    if w6["vst"]["side_k0"] == "above the level":
+        assert "one session before the result" in w6["vst"]["price_kind"] and cs["vst"]["irr_pct"]["ours_p50"] >= 10 > cs["vst"]["irr_pct"]["k0"]
+        todo_ = (f"<li><b>What to do.</b> The variant has narrowed. Talen is what is left of it: at ${hu(w6['tln']['price'], 2)} a buyer "
+                 f"earns {hu(tln['irr_pct']['k0'], 1)}% a year with no rent after the collar, and our P50 adds "
+                 f"{hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points. Vistra’s price (${hu(w6['vst']['price'], 2)}) is now "
+                 f"{hu(-PM['vst']['price_to_level_k0'] * 100, 0)}% above its buy level ({lv6('vst')}): our P50 still adds "
+                 f"{hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} points, but a new buyer earns 10% a year only if k is "
+                 f"{hu(vst['k_at_10pct'], 2)} or more, so we add no new long above {lv6('vst')}. k is set by policy, not by the "
+                 f"shortfall, so the signals are FERC’s order on the backstop rules (PJM asked for it by 29 January 2027) and any filing "
+                 f"to extend the collar. No change to the call. Conviction is low: prices, guides and share counts come from search "
+                 f"snippets, Vistra’s price is from the session before the result and Talen’s is an intraday figure. Around 10%, one "
+                 f"point on the cost of equity moves k by {hu(kb['step_per_point']['vst'][0], 2)}{NDASH}{hu(kb['step_per_point']['vst'][1], 2)} "
+                 f"for Vistra and {hu(kb['step_per_point']['tln'][0], 2)}{NDASH}{hu(kb['step_per_point']['tln'][1], 2)} for Talen, "
+                 f"against a gap of {hu(kb['gap_ours_p10_p90'], 1)} between our P10 and P90 {lb('I')}.</li>")
+    else:
+        todo_ = (f"<li><b>What to do.</b> The variant is in Vistra and Talen: our P50 adds {hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} "
+                 f"and {hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points a year to the return at today’s price. But k is set by "
+                 f"policy, not by the shortfall, so the signals are FERC’s order on the backstop rules (PJM asked for it by 29 January "
+                 f"2027) and any filing to extend the collar. No change to the call. Conviction is low: prices, guides and share counts "
+                 f"come from search snippets. Around 10%, one point on the cost of equity moves k by "
+                 f"{hu(kb['step_per_point']['vst'][0], 2)}{NDASH}{hu(kb['step_per_point']['vst'][1], 2)} for Vistra and "
+                 f"{hu(kb['step_per_point']['tln'][0], 2)}{NDASH}{hu(kb['step_per_point']['tln'][1], 2)} for Talen, against a gap of "
+                 f"{hu(kb['gap_ours_p10_p90'], 1)} between our P10 and P90 {lb('I')}.</li>")
+    # the moves around the result
+    ru = [k for k in w6 if w6[k]["after_result"] is not None]          # names with a figure after the result
+    no_after = [k for k in w6 if w6[k]["after_result"] is None]
+    assert ru and all(PM[k]["run_up"] > abs(PM[k]["reaction"]) for k in ru)        # "most of the rise came before the result"
+    pd0 = [w6[k]["previous_date"] for k in w6]
+    andl = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    run_txt = andl([f"{NM6[k]} {sg(PM[k]['run_up'] * 100, 1)}%" + (" (implied from the move of the next session)" if w6[k]["before_result_implied"] else "")
+                    for k in ru])
+    rea_txt = andl([f"{NM6[k]} {sg(PM[k]['reaction'] * 100, 1)}%" for k in ru])
+    lvl_txt = andl([f"{NM6[k]} {sg(PM[k]['price_to_level_k0'] * 100, 1)}%" for k in sorted(w6, key=lambda k: -PM[k]["price_to_level_k0"])])
+    na_txt = "".join(f" For {NM6[k]} we found the close of {_ts_date(w6[k]['price_date'])} only ({sg(PM[k]['move'] * 100, 1)}% from its earlier price) "
+                     f"and no dated price after the result." for k in no_after)
+    oq = w6["tln"]["other_quotes"]
+    assert not oq or oq[0]["price_to_level_k0_pct"] > 0
+    oq_txt = (f" A second page gives a last close of ${hu(oq[0]['price'], 2)} for Talen without a clear date; that price is "
+              f"{hu(oq[0]['price_to_level_k0_pct'], 1)}% below the buy level, and its return at k = 0 is {hu(oq[0]['irr_k0_pct'], 1)}%."
+              if oq else "")
+    kinds_txt = "; ".join(f"{NM6[k]} {_ts_date(w6[k]['price_date'])} ({w6[k]['price_kind'].replace(chr(39), RSQ)})" for k in w6)
+    px_bullet = (f"<li><b>The share prices after the result (read on {iso_long(IP['as_of'])[:-5]}).</b> The four prices rose "
+                 f"{hu(min(mv6), 1)}{NDASH}{hu(max(mv6), 1)}% from the prices of {iso_span(min(pd0), max(pd0))[:-5]} that this check "
+                 f"carried {lb('Fs')}. Most of the rise came before the result of 22 December: {run_txt} to the last price before it. "
+                 f"After it the moves were small: {rea_txt} {lb('E')}.{na_txt} So the result itself, a clear at the cap, moved the "
+                 f"prices little; we have not established what moved them before it {lb('I')}. The move from each price to its buy "
+                 f"level (k = 0) is now: {lvl_txt} {lb('E')}.{oq_txt} The four figures are of mixed kinds: {kinds_txt} {lb('Fs')}.</li>")
+    sens = IP["detail_2029_30"]["sensitivity_2029_30_mw"]
+    cross = [(k, b) for k in sens for b, v in sens[k]["bases"].items() if not v["side_k0_same"]]
+    t4lo_txt = hu(t4lo, 1)
+    if not cross:
+        side_ = ", and no name changes side of the 10% hurdle"
+    else:
+        assert cross == [("tln", "cleared_plus_agreements")], cross
+        # the low end shows as 10.0% at one place but is below the hurdle: show it as stored (two places)
+        cpa = sens["tln"]["bases"]["cleared_plus_agreements"]
+        assert cpa["irr_k0"] < 0.10 and hu(cpa["irr_k0"] * 100, 1) == "10.0" and t4lo == w4["sensitivity"]["tln"]["cleared_plus_agreements"]["irr_k0_pct"]
+        t4lo_txt = hu(Decimal(str(cpa["irr_k0"])) * 100, 2)
+        side_ = (f". On the basis that counts Talen’s agreements the return is just below 10%: Talen needs k = "
+                 f"{hu(w4['sensitivity']['tln']['cleared_plus_agreements']['k_at_10pct'], 2)} to earn 10%. No other name changes side")
+    px_when = ("" if not no_after else
+               " " + andl([NM6[k] + "’s" for k in no_after]) + " price is from before the result; the other "
+               + {1: "one is", 2: "two are", 3: "three are"}[len(ru)] + " from after it.")
     return f"""
 <h3 id="ipp-street">What the market prices for PJM plant owners (prices of {iso_span(min(pds), max(pds))}; PJM’s detailed report read on {iso_long(IPI["pjm"]["auction_2029_30_detail"]["read"])[:-5]})</h3>
 <p class="note pre">Conviction: low. PJM’s 2028/29 and 2029/30 auction reports, the 2029/30 results workbook, planning parameters and lists of resources in utility plans, its pages on the result, the price collar and the 2029/30 auction, and its backstop filing of 9 November 2026 are read in full {lb('F')}; the company guides, share prices and plant sales come from search results {lb('Fs')}; the values and k are ours {lb('E')}. Source: <code>supply/power_street/out/ipp_check.json</code>.</p>
-<p><b>The share prices of Vistra and Talen pay for PJM’s capacity rent at the cap until the price collar ends in May 2030, and about none of it after. Our rent model keeps {hu(ko['p50'], 1)} of it.</b> We valued the four largest PJM plant owners on their own free-cash-flow guides, with the capacity rent above the pre-2025 normal (${hu(rm['normal'][1])} a MW-day) taken out and put back by path. k = 0 means the price goes back to normal after 31 May 2030; k = 1 means it stays at the cap (${hu(pj['cap'])}) for good.</p>
+<p><b>{lead_} Our rent model keeps {hu(ko['p50'], 1)} of it.</b> We valued the four largest PJM plant owners on their own free-cash-flow guides, with the capacity rent above the pre-2025 normal (${hu(rm['normal'][1])} a MW-day) taken out and put back by path. k = 0 means the price goes back to normal after 31 May 2030; k = 1 means it stays at the cap (${hu(pj['cap'])}) for good.</p>
 {keep(t)}
 <ul>
 <li><b>The collar locks the rent to May 2030.</b> PJM cleared 2028/29 at the ${hu(dy['2028/29'], 2)} cap in every zone (2027/28 at ${hu(dy['2027/28'], 2)}), {hu(a8['short_mw'])} MW short of its reliability requirement and at a {pc(a8['irm_cleared'], 1)} reserve margin against {pc(a8['irm_target'])} {lb('F')}. The four hold {hu(tg['share_of_pjm_cleared_pct'])}% of the cleared capacity. Their capacity rent at the cap is about ${hu(tg['rent_full_year_b'], 1)}B a year before tax, {hu(tg['share_of_rent_model_capacity_part_pct'])}% of the rent model’s P50 for PJM capacity (${hu(rm['capacity_part_rent_b'][1], 1)}B) {lb('E')}.</li>
-<li><b>Vistra and Talen: the price pays for a return to normal.</b> At a 10% cost of equity k is {hu(vst['k_at_10pct'], 2)} for Vistra and {hu(tln['k_at_10pct'], 2)} for Talen. If our P50 holds, a buyer at today’s price earns {hu(vst['irr_pct']['ours_p50'], 1)}% a year on Vistra ({hu(vst['irr_pct']['k0'], 1)}% at k = 0) and {hu(tln['irr_pct']['ours_p50'], 1)}% on Talen ({hu(tln['irr_pct']['k0'], 1)}%) {lb('E')}. Talen has the most at stake: the rent is {hu(tln['rent_share_of_2027_fcf_pct'])}% of its 2027 cash flow, and {hu(tln['stake_pct'])}% of its market value rests on the rent after the collar ({hu(tln['stake_ai_pct'])}% from AI load, at the rent model’s AI share of {hu(rm['ai_share'][1], 2)}) {lb('E')}.</li>
+<li><b>{vt_title}</b> At a 10% cost of equity k is {hu(vst['k_at_10pct'], 2)} for Vistra and {hu(tln['k_at_10pct'], 2)} for Talen. If our P50 holds, a buyer at today’s price earns {hu(vst['irr_pct']['ours_p50'], 1)}% a year on Vistra ({hu(vst['irr_pct']['k0'], 1)}% at k = 0) and {hu(tln['irr_pct']['ours_p50'], 1)}% on Talen ({hu(tln['irr_pct']['k0'], 1)}%) {lb('E')}. Talen has the most at stake: the rent is {hu(tln['rent_share_of_2027_fcf_pct'])}% of its 2027 cash flow, and {hu(tln['stake_pct'])}% of its market value rests on the rent after the collar ({hu(tln['stake_ai_pct'])}% from AI load, at the rent model’s AI share of {hu(rm['ai_share'][1], 2)}) {lb('E')}.</li>
 <li><b>Constellation and NRG: k is not the reading.</b> Constellation’s price returns only {hu(ceg['irr_pct']['k0'], 1)}{NDASH}{hu(ceg['irr_pct']['k1'], 1)}% a year on its own outlook: it rests on its nuclear contracts with data-center buyers and its growth, not on the capacity rent. NRG’s price returns {hu(nrg['irr_pct']['k0'], 1)}% a year even with no rent after the collar: most of its cash flow is retail, which the market prices at a higher return {lb('I')}.</li>
 <li><b>Outside readings put k above 0.</b> PJM’s own run of 2029/30 without the collar cleared at ${hu(un['2029/30'], 2)} on the same offers (${hu(un['comed_2029_30'], 2)} in ComEd; ${hu(un['maac_2029_30'], 2)} in MAAC), which is k = {hu(d['k_uncapped'], 1)}; the run of 2028/29 gave ${hu(un['2028/29'], 2)} (k = {hu(w4['without_the_collar']['2028/29']['k'], 1)}). PJM says it does not know how offers would have changed {lb('F')}. Aurora Energy Research says new plants need {LDQ}significantly more{RDQ} than ${hu(pj['cap'])} {lb('F')}. The 2026 plant sales put a premium of about ${hu(plo)}{NDASH}{hu(phi)} per kW on PJM gas plants, which pays for k of about {hu(klo, 1)}{NDASH}{hu(khi, 1)} (rough) {lb('I')}.</li>
 <li><b>The case for k near 0 is policy.</b> FERC accepted the collar as {LDQ}time-limited{RDQ} but has already extended it once (28 April 2026) {lb('F')}. PJM’s backstop procurement for new capacity starts on 1 March 2027, with its charges on the load-serving entities of new large loads; if 2029/30 clears short a third time, PJM asks FERC to waive the tariff’s backstop auction and use that procurement instead {lb('F')}. Jefferies equity analysts expect reforms {LDQ}toward a continuing operating cost model with materially lower prices{RDQ} {lb('F')}. Each takes k toward 0.</li>
-<li><b>What to do.</b> The variant is in Vistra and Talen: our P50 adds {hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} and {hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points a year to the return at today’s price. But k is set by policy, not by the shortfall, so the signals are FERC’s order on the backstop rules (PJM asked for it by 29 January 2027) and any filing to extend the collar. No change to the call. Conviction is low: prices, guides and share counts come from search snippets, and one point on the cost of equity moves k more than our whole P10{NDASH}P90 {lb('I')}.</li>
+{todo_}
 <li><b>The 22 December result.</b> PJM cleared 2029/30 at the cap across its region (${hu(R30['price'], 2)}/MW-day), {hu(IPI['pjm']['auction_2029_30']['short_mw'])} MW short of its reliability requirement ({hu(IPI['pjm']['auction_2029_30']['short_prior_mw'])} MW a year before) and with {hu(IPI['pjm']['auction_2029_30']['new_gen_mw'])} MW of new and uprated plants {lb('F')}. The lock now runs to May 2030. The cap for that year is ${hu(R30['price_minus_cap_scale'], 2)} above the ${hu(IPI['pjm']['cap'])} that this check carried, which adds ${hu(R30['rent_change_2029_30_m']['tln'])}M to Talen’s 2029/30 rent before tax (${hu(R30['rent_change_2029_30_m']['vst'])}M at Vistra) and moves no name into another group {lb('E')}. By the WP46 rule the rent model’s 2029 plant-owner rent stays capped: the price is not below about $300, and new generation is below about 2 GW. PJM said the cap is {LDQ}apparently less than existing generation can get in bilateral contracts{RDQ} {lb('F')}; that supports k above 0, and the next point gives a first price {lb('I')}.</li>
-<li><b>PJM’s detailed report (read on 28 December).</b> The stated shortfall leaves out the capacity that utilities hold in their own plans above their obligation: {hu(w4['utility_plans']['above_gw']['2029/30'], 1)} GW, against {hu(w4['utility_plans']['above_gw']['2028/29'], 1)} GW a year before {lb('E')}. PJM says the plans hold it for load above its forecast {lb('F')}. With that capacity counted, the shortfall is {hu(w4['shortfall']['counting_the_plans_gw']['2029/30'], 1)} GW ({hu(w4['shortfall']['counting_the_plans_gw']['2028/29'], 1)} GW a year before) {lb('E')}. Talen cleared {hu(w4['companies']['tln']['mw_2029_30'])} MW ({hu(w4['companies']['tln']['mw_2028_29'])} MW a year before) and has capacity agreements outside the auction of about {hu(w4['agreement']['total_gw'], 1)} GW for 2029/30 {lb('Fs')}; two of its plants are new in PJM’s list of resources in utility plans {lb('F')}. One agreement states its revenue: {hu(x7['mw'])} MW for {x7['delivery_years']} delivery years for about ${hu(x7['revenue_m_a_year'])}M a year. That is about ${hu(w4['agreement']['price'])} per MW-day, {hu(w4['agreement']['above_the_2029_30_cap_pct'])}% above the 2029/30 cap, or k = {hu(w4['agreement']['k'], 1)}, and {x7['delivery_years_after_the_collar']} of the {x7['delivery_years']} years are after the collar {lb('E')}. It is one agreement, and its buyer is not named in what we read, so our P50 stays {lb('I')}. Vistra cleared {hu(w4['companies']['vst']['mw_2029_30'])} MW, Constellation {hu(w4['companies']['ceg']['mw_2029_30'])} MW and NRG {hu(w4['companies']['nrg']['mw_2029_30'])} MW {lb('Fs')}. On the 2029/30 MW the return at k = 0 is {hu(w4['sensitivity']['vst']['cleared_2029_30']['irr_k0_pct'], 1)}% for Vistra and {hu(t4lo, 1)}{NDASH}{hu(t4hi, 1)}% for Talen (stored case: {hu(vst['irr_pct']['k0'], 1)}% and {hu(tln['irr_pct']['k0'], 1)}%), and no name changes side of the 10% hurdle {lb('E')}.</li>
+<li><b>PJM’s detailed report (read on 28 December).</b> The stated shortfall leaves out the capacity that utilities hold in their own plans above their obligation: {hu(w4['utility_plans']['above_gw']['2029/30'], 1)} GW, against {hu(w4['utility_plans']['above_gw']['2028/29'], 1)} GW a year before {lb('E')}. PJM says the plans hold it for load above its forecast {lb('F')}. With that capacity counted, the shortfall is {hu(w4['shortfall']['counting_the_plans_gw']['2029/30'], 1)} GW ({hu(w4['shortfall']['counting_the_plans_gw']['2028/29'], 1)} GW a year before) {lb('E')}. Talen cleared {hu(w4['companies']['tln']['mw_2029_30'])} MW ({hu(w4['companies']['tln']['mw_2028_29'])} MW a year before) and has capacity agreements outside the auction of about {hu(w4['agreement']['total_gw'], 1)} GW for 2029/30 {lb('Fs')}; two of its plants are new in PJM’s list of resources in utility plans {lb('F')}. One agreement states its revenue: {hu(x7['mw'])} MW for {x7['delivery_years']} delivery years for about ${hu(x7['revenue_m_a_year'])}M a year. That is about ${hu(w4['agreement']['price'])} per MW-day, {hu(w4['agreement']['above_the_2029_30_cap_pct'])}% above the 2029/30 cap, or k = {hu(w4['agreement']['k'], 1)}, and {x7['delivery_years_after_the_collar']} of the {x7['delivery_years']} years are after the collar {lb('E')}. It is one agreement, and its buyer is not named in what we read, so our P50 stays {lb('I')}. Vistra cleared {hu(w4['companies']['vst']['mw_2029_30'])} MW, Constellation {hu(w4['companies']['ceg']['mw_2029_30'])} MW and NRG {hu(w4['companies']['nrg']['mw_2029_30'])} MW {lb('Fs')}. On the 2029/30 MW the return at k = 0 is {hu(w4['sensitivity']['vst']['cleared_2029_30']['irr_k0_pct'], 1)}% for Vistra and {t4lo_txt}{NDASH}{hu(t4hi, 1)}% for Talen (stored case: {hu(vst['irr_pct']['k0'], 1)}% and {hu(tln['irr_pct']['k0'], 1)}%){side_} {lb('E')}.</li>
+{px_bullet}
 </ul>
-<p class="note aft">Method {lb('E')}: value = the companies’ free-cash-flow guides for 2027{NDASH}2030 (after interest, before growth spending), each year with its capacity rent, then a perpetuity on the cash flow without rent plus k {TIMES} the full-year rent at the cap; {pc(va['hurdle'])} cost of equity ({hu(Decimal(str(va['cost_of_equity'][0])) * 100)}{NDASH}{pc(va['cost_of_equity'][-1])} in the grid), {pc(va['growth'][1])} growth, {pc(va['tax_rate'])} tax. Talen’s sold capacity cash (${hu(tsold, 1)}B; a third-party schedule) is a claim ahead of the shares. The guides’ energy margins, which rose with AI load, are treated as lasting; if they are temporary too, the prices pay for even less after the collar. Prices are closes of 7{NDASH}9 December from quote pages {lb('Fs')}. The 2029/30 price is PJM’s result of 22 December (${hu(R30['price'], 2)}/MW-day) {lb('F')}; k keeps its ${hu(IPI['pjm']['cap'])} scale. The share prices are from before the result.</p>"""
+<p class="note aft">Method {lb('E')}: value = the companies’ free-cash-flow guides for 2027{NDASH}2030 (after interest, before growth spending), each year with its capacity rent, then a perpetuity on the cash flow without rent plus k {TIMES} the full-year rent at the cap; {pc(va['hurdle'])} cost of equity ({hu(Decimal(str(va['cost_of_equity'][0])) * 100)}{NDASH}{pc(va['cost_of_equity'][-1])} in the grid), {pc(va['growth'][1])} growth, {pc(va['tax_rate'])} tax. Talen’s sold capacity cash (${hu(tsold, 1)}B; a third-party schedule) is a claim ahead of the shares. The guides’ energy margins, which rose with AI load, are treated as lasting; if they are temporary too, the prices pay for even less after the collar. Prices are the newest dated figures found in search text {lb('Fs')}; see the last point above. The 2029/30 price is PJM’s result of 22 December (${hu(R30['price'], 2)}/MW-day) {lb('F')}; k keeps its ${hu(IPI['pjm']['cap'])} scale.{px_when}</p>"""
 
 
 # ---------------------------------------------------------------- Nvidia (WP71, 19 December 2026) ----
@@ -2124,6 +2232,14 @@ def book_block():
             mu["worlds_pct"][w]["k0"] for w in mu["worlds_pct"] if w != "ample_arrives")
         mu_wm = (f"The weighted mean is {p1(mu['weighted_pct']['k0'])}, below the {pc(BOOK['hurdle'])} hurdle, and only one "
                  f"world clears it (a spread of {hu(mu['world_spread_k0_pct'], 1)} points), so the stance stays no position.")
+    # WP146: the plant owners' variant is read from the groups (Vistra left the first group at $148.84)
+    if R["vst"]["group"] == "clears" and R["tln"]["group"] == "clears":
+        variant_ = f"and the plant owners{RSQ} variant (Vistra, Talen) waits on FERC{RSQ}s order on PJM{RSQ}s backstop rules."
+    else:
+        assert R["tln"]["group"] == "clears" and R["vst"]["group"] == "only_if_rent_lasts"
+        variant_ = (f"and Talen, what is left of the plant owners{RSQ} variant, waits on FERC{RSQ}s order on PJM{RSQ}s backstop rules. "
+                    f"Vistra has left this group: at its new price a buyer earns {pc(BOOK['hurdle'])} a year only if k is "
+                    f"{hu(R['vst']['k_hurdle'], 2)} or more of the capacity rent at the cap after the collar.")
     return f"""
 <h3 id="book">One view across the checked names (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked (PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
@@ -2133,7 +2249,7 @@ def book_block():
 <li><b>The world view sits on the chip side</b> {lb('I')}. At k = 0 the three chip names (Nvidia, Broadcom, Micron) average {p1(side['chips']['ample_arrives'])} a year when money is ample and power arrives, and {p1(side['chips']['caps_slow'])} when money caps chips and power is slow. The seven power-side names average {hu(min(pw), 1)}{NDASH}{p1(max(pw))} in every world: the rent model gives the turbine and capacity rent the same in all four worlds, and Vertiv moves {hu(R['vrt']['world_spread_k0_pct'], 1)} points.</li>
 <li><b>Two pairs hold in every world on our map</b> {lb('I')}. Nvidia over Broadcom: {hu(na['min_gap_pct']['k0'], 1)}{NDASH}{hu(na['max_gap_k0_pct'], 1)} points a year at k = 0 in each world, and {hu(na['company_views_pct']['k0'], 1)} points on each company{RSQ}s own outlook; it fails when Broadcom meets its own outlook with the rent kept ({p1(av['company_pct']['kept'])}, against {p1(nv['kept_pct'])} for Nvidia on our path). Siemens Energy over GE Vernova: {hu(sg_['min_gap_pct']['k0'], 1)} points in every world and {hu(sg_['company_views_pct']['k0'], 1)} on their own margins, and it holds when GE Vernova meets its own margins. Conviction is low on both.</li>
 <li><b>Micron has the most torque to the world</b> {lb('I')}: {p1(mu['k0_pct'])} a year at k = 0 on our P50, {p1(mu['worlds_pct']['ample_arrives']['k0'])} when money is ample and power arrives (the memory shortage lasts to 2030) and {p1(mu['worlds_pct']['caps_slow']['k0'])} when money caps chips and power is slow. {mu_wm}</li>
-<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, and the plant owners{RSQ} variant (Vistra, Talen) waits on FERC{RSQ}s order on PJM{RSQ}s backstop rules. Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold at a {pc(BOOK['hurdle'])} hurdle ({WORD[sum(1 for x in d['rows'] if not x['band_holds'])].lower()} of the ten change group between {pc(BOOK['hurdle_band']['hurdles'][0])} and {pc(BOOK['hurdle_band']['hurdles'][-1])}: see <a href="#band">the hurdle band</a>); low on each pair.</li>
+<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, {variant_} Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold at a {pc(BOOK['hurdle'])} hurdle ({WORD[sum(1 for x in d['rows'] if not x['band_holds'])].lower()} of the ten change group between {pc(BOOK['hurdle_band']['hurdles'][0])} and {pc(BOOK['hurdle_band']['hurdles'][-1])}: see <a href="#band">the hurdle band</a>); low on each pair.</li>
 </ul>"""
 
 
@@ -2187,7 +2303,11 @@ def levels_block():
               rows, num=(2, 3, 4), colw=["25%", "31%", "16%", "13%", "15%"])
     G = {g: [x["id"] for x in d["rows"] if x["group"] == g] for g in GL}
     nv, mu, vs, av = R["nvda"], R["mu"], R["vst"], R["avgo"]
-    assert vs["group"] == "clears" and av["group"] == "does_not_clear" and set(G["only_if_rent_lasts"]) == {"nvda", "mu"}
+    assert av["group"] == "does_not_clear" and {"nvda", "mu"} <= set(G["only_if_rent_lasts"]) <= {"nvda", "mu", "vst"}
+    # WP146: the plant owner near its buy level is read from the data (Vistra at $137.04; Talen at $433.97)
+    near = min((i for i in G["clears"] if i in ("vst", "tln")), key=lambda i: R[i]["move_pct"]["k0"])
+    assert 0 <= R[near]["move_pct"]["k0"] <= 3 and 0 < -av["move_pct"]["kept"] <= 3
+    vs_between = vs["group"] == "only_if_rent_lasts"
     assert nv["levels"]["worst_k0"] < nv["levels"]["k0"] < nv["levels"]["weighted_k0"]
     # WP142: the price may sit above the weighted level too (760.19 against 691); the sentence below says where it is
     assert mu["levels"]["worst_k0"] < mu["levels"]["k0"] < mu["levels"]["weighted_k0"] and mu["levels"]["k0"] < mu["price"]
@@ -2196,7 +2316,7 @@ def levels_block():
     far = [-R[i]["move_pct"]["k0"] for i in G["does_not_clear"]]
     far_kept = [-R[i]["move_pct"]["kept"] for i in G["does_not_clear"] if i != "avgo"]
     assert min(far) > 0 and min(far_kept) > 0
-    age = N["vst"]["price_age_days"]
+    age = N[near]["price_age_days"]
     ipd = IP["display"]["companies"]
     cap_, flo_ = "325", "175"
     dmax = max(ipd[c]["rule_level_k0"][cap_] - ipd[c]["rule_level_k0"][flo_] for c in ("ceg", "vst", "tln", "nrg"))
@@ -2206,12 +2326,36 @@ def levels_block():
     assert all(0 <= R[c]["levels"]["k0"] - ipd[c]["rule_level_k0"][cap_] <= 2 for c in ("ceg", "vst", "tln", "nrg"))
     assert all(0 <= R[c]["levels"]["kept"] - ipd[c]["rule_level_signal"][cap_] <= 2 for c in ("ceg", "vst", "tln", "nrg"))
     assert all(R[c]["levels"]["k0"] == ipd[c]["levels"]["k0"] for c in ("ceg", "vst", "tln", "nrg"))
-    assert ipd["vst"]["rule_level_k0"][flo_] > vs["price"]
-    for c in ("ceg", "vst", "tln", "nrg"):           # "no clearing price in the rule moves a plant owner into another group"
+    # WP146: the rule was read before the result, at the prices of that time (price.previous in the input)
+    ipc = IPI["companies"]
+    prev = {c: ipc[c]["price"]["previous"]["central"] for c in ("ceg", "vst", "tln", "nrg")}
+    prev_d = [ipc[c]["price"]["previous"]["date"] for c in ("ceg", "vst", "tln", "nrg")]
+    grp_at = lambda px, a, b: "clears" if px <= a else ("does_not_clear" if px > b else "only_if_rent_lasts")
+    lvh = IP["levels_at_hurdle"]["per_share"]
+    assert ipd["vst"]["rule_level_k0"][flo_] > prev["vst"]
+    for c in ("ceg", "vst", "tln", "nrg"):           # "no clearing price in the rule moved a plant owner into another group"
+        g0 = grp_at(prev[c], lvh[c]["k0"], lvh[c]["ours_p50"])
         for row in IP["companies"][c]["reading_rule_2029_30"].values():
-            px = IP["companies"][c]["price"]
-            g_ = "clears" if px <= row["level_k0"] else ("does_not_clear" if px > row["level_signal"] else "only_if_rent_lasts")
-            assert g_ == R[c]["group"], (c, row["price"], g_)
+            assert grp_at(prev[c], row["level_k0"], row["level_signal"]) == g0, (c, row["price"], g0)
+    npx = lambda i: cur(i) + hu(Decimal(str(R[i]["price"])), 2)
+    if vs_between:
+        moved_ = (f" The prices have moved since: Vistra{RSQ}s ({npx('vst')}) is now {hu(-vs['move_pct']['k0'], 0)}% above its buy "
+                  f"level, and Talen{RSQ}s ({npx('tln')}) is {hu(R['tln']['move_pct']['k0'], 0)}% below its own.")
+        assert R["tln"]["group"] == "clears" and vs["move_pct"]["k0"] < 0 < vs["move_pct"]["kept"]
+        near_note = (f", and the price is an intraday figure of {_ts_date(R[near]['price_date'])}"
+                     if "intraday" in ipc[near]["price"].get("kind", "") else f", and the price is {age} days old")
+        cross_ = (f" Vistra crossed its buy level in the update of {iso_long(BOOK['as_of'])[:-5]}: its price is "
+                  f"{hu(-vs['move_pct']['k0'], 0)}% above it and {hu(vs['move_pct']['kept'], 0)}% below its walk-away level.")
+        first_ = f" Get a dated close for Talen and Vistra, and refresh Broadcom{RSQ}s price, first."
+        vst_zone = f"Vistra is a buy at {lv('vst', 'k0')} or less, "
+        zone_title = "Nvidia and Micron have a zone, not one price; Vistra has one level"
+        vst_line = (f" Vistra has the same buy level in all four worlds ({lv('vst', 'k0')}); we add no new long above it, and its "
+                    f"walk-away level is {lv('vst', 'kept')}.")
+    else:
+        moved_, cross_, vst_zone, vst_line = "", "", "", ""
+        near_note = f", and the price is {age} days old"
+        first_ = " Refresh these two prices first."
+        zone_title = "The two names between their levels have a zone, not one price"
 
     def rl(c, key, p):
         return "$" + hu(ipd[c][key][p], 0)
@@ -2219,14 +2363,14 @@ def levels_block():
     nm = lambda ids: ", ".join(R[i]["name"] for i in ids[:-1]) + " and " + R[ids[-1]]["name"]
     return f"""
 <h3 id="levels">Entry levels for the checked names (as of {iso_long(BOOK['as_of'])})</h3>
-<p>{lb('I')} <b>{WORD[len(G['clears'])]} of the ten names trade below their buy level, and {WORD[len(G['does_not_clear'])].lower()} trade above their walk-away level. {nm(G['only_if_rent_lasts'])} sit between their two levels: on our map Nvidia is a buy at {lv('nvda', 'worst_k0')}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} and Micron at {lv('mu', 'worst_k0')}{NDASH}{hu(mu['levels']['k0'], 0)}. Two calls sit near a line: Vistra{RSQ}s price is {hu(vs['move_pct']['k0'], 0)}% below its buy level, and Broadcom{RSQ}s is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level.</b> The buy level is the most a buyer can pay and still earn {pc(BOOK['hurdle'])} a year with no scarcity rent after our path (k = 0, our P50). The walk-away level is the price above which a buyer earns less than {pc(BOOK['hurdle'])} a year even if the rent is kept for good. Each level is the value per share at {pc(BOOK['hurdle'])} a year from the name{RSQ}s own market check, so it does not depend on the price: the levels stay valid when prices move, but the moves to them do not. The levels give the same three groups as the returns above.</p>
+<p>{lb('I')} <b>{WORD[len(G['clears'])]} of the ten names trade below their buy level, and {WORD[len(G['does_not_clear'])].lower()} trade above their walk-away level. {nm(G['only_if_rent_lasts'])} sit between their two levels: on our map {vst_zone}Nvidia {'at' if vs_between else 'is a buy at'} {lv('nvda', 'worst_k0')}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} and Micron at {lv('mu', 'worst_k0')}{NDASH}{hu(mu['levels']['k0'], 0)}. Two calls sit near a line: {R[near]['name']}{RSQ}s price is {hu(R[near]['move_pct']['k0'], 0)}% below its buy level, and Broadcom{RSQ}s is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level.</b> The buy level is the most a buyer can pay and still earn {pc(BOOK['hurdle'])} a year with no scarcity rent after our path (k = 0, our P50). The walk-away level is the price above which a buyer earns less than {pc(BOOK['hurdle'])} a year even if the rent is kept for good. Each level is the value per share at {pc(BOOK['hurdle'])} a year from the name{RSQ}s own market check, so it does not depend on the price: the levels stay valid when prices move, but the moves to them do not. The levels give the same three groups as the returns above.</p>
 {keep(t)}
 <p class="note aft">* For the plant owners the walk-away level is our P50 held (0.9 of the capacity rent at the cap kept after the collar), and all their levels rest on the companies{RSQ} own cash-flow guides, which our map does not test. Micron{RSQ}s walk-away level is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level: an upper bound, not a case. Each move is rounded once from the raw level. Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
-<li><b>Two calls sit near a line</b> {lb('I')}. Vistra{RSQ}s price is {hu(vs['move_pct']['k0'], 0)}% below its buy level, and the price is {age} days old: a {hu(vs['move_pct']['k0'], 0)}% rise puts Vistra in {LDQ}clears 10% only if the rent lasts{RDQ}. Broadcom{RSQ}s price is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level: a {hu(-av['move_pct']['kept'], 0)}% fall puts Broadcom in the same group. Refresh these two prices first.</li>
-<li><b>The two names between their levels have a zone, not one price</b> {lb('I')}. Nvidia: no position above {lv('nvda', 'weighted_k0')}; scale in from {lv('nvda', 'weighted_k0')} (weighted over the four worlds) through {lv('nvda', 'k0')} (our P50) to {lv('nvda', 'worst_k0')} (money caps chips and power is slow). Micron: start at {lv('mu', 'k0')}, not at the weighted {lv('mu', 'weighted_k0')}, because one world carries that level ({cur('mu')}{hu(mu['levels']['worlds_k0']['ample_arrives'], 0)} a share when money is ample and power arrives); full size at {lv('mu', 'worst_k0')}.{mu_at}</li>
+<li><b>Two calls sit near a line</b> {lb('I')}. {R[near]['name']}{RSQ}s price is {hu(R[near]['move_pct']['k0'], 0)}% below its buy level{near_note}: a {hu(R[near]['move_pct']['k0'], 0)}% rise puts {R[near]['name']} in {LDQ}clears 10% only if the rent lasts{RDQ}. Broadcom{RSQ}s price is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level: a {hu(-av['move_pct']['kept'], 0)}% fall puts Broadcom in the same group.{cross_}{first_}</li>
+<li><b>{zone_title}</b> {lb('I')}. Nvidia: no position above {lv('nvda', 'weighted_k0')}; scale in from {lv('nvda', 'weighted_k0')} (weighted over the four worlds) through {lv('nvda', 'k0')} (our P50) to {lv('nvda', 'worst_k0')} (money caps chips and power is slow). Micron: start at {lv('mu', 'k0')}, not at the weighted {lv('mu', 'weighted_k0')}, because one world carries that level ({cur('mu')}{hu(mu['levels']['worlds_k0']['ample_arrives'], 0)} a share when money is ample and power arrives); full size at {lv('mu', 'worst_k0')}.{mu_at}{vst_line}</li>
 <li><b>Four names are far from their levels</b> {lb('I')}. {nm(G['does_not_clear'])} need falls of {hu(min(far), 0)}{NDASH}{hu(max(far), 0)}% to reach their buy levels, and {nm([i for i in G['does_not_clear'] if i != 'avgo'])} need falls of {hu(min(far_kept), 0)}{NDASH}{hu(max(far_kept), 0)}% only to reach their walk-away levels. A stock can stay above its walk-away level for years when the market asks less than 10% a year; Constellation{RSQ}s nuclear contracts are the clear case. So these are not short signals on their own: the stances above stand.</li>
-<li><b>PJM{RSQ}s result of 22 December leaves the plant owners{RSQ} buy levels in place</b> {lb('E')}. The auction cleared at the ${hu(R30['price'], 2)} cap, so the lock runs to May 2030. The cap is ${hu(R30['price_minus_cap_scale'], 2)} above the ${cap_} that the check carried, which adds ${hu(max(dres, dres_kept), 0)} a share or less to the levels. The buy levels are: Vistra ${hu(ipd['vst']['levels']['k0'], 0)} (its price: ${hu(vs['price'], 2)}), Talen ${hu(ipd['tln']['levels']['k0'], 0)}, NRG ${hu(ipd['nrg']['levels']['k0'], 0)} and Constellation ${hu(ipd['ceg']['levels']['k0'], 0)}. Before the result we measured that a clear at the ${flo_} floor would cut them by ${hu(dmax, 0)} a share or less, and that no clearing price from ${flo_} to ${cap_} moved a plant owner into another group.</li>
+<li><b>PJM{RSQ}s result of 22 December leaves the plant owners{RSQ} buy levels in place</b> {lb('E')}. The auction cleared at the ${hu(R30['price'], 2)} cap, so the lock runs to May 2030. The cap is ${hu(R30['price_minus_cap_scale'], 2)} above the ${cap_} that the check carried, which adds ${hu(max(dres, dres_kept), 0)} a share or less to the levels. The buy levels are: Vistra ${hu(ipd['vst']['levels']['k0'], 0)}, Talen ${hu(ipd['tln']['levels']['k0'], 0)}, NRG ${hu(ipd['nrg']['levels']['k0'], 0)} and Constellation ${hu(ipd['ceg']['levels']['k0'], 0)}. Before the result, at the prices of {iso_span(min(prev_d), max(prev_d))[:-5]}, we measured that a clear at the ${flo_} floor would cut them by ${hu(dmax, 0)} a share or less, and that no clearing price from ${flo_} to ${cap_} moved a plant owner into another group.{moved_}</li>
 <li><b>What to do</b> {lb('I')}. Use the levels as limit prices on our map, not as price targets; the stances do not change. <b>Conviction:</b> medium on the order of the names; low on each level, because each level rests on its own check{RSQ}s inputs (mostly from search text) and on one {pc(BOOK['hurdle'])} hurdle.</li>
 </ul>"""
 
@@ -2290,10 +2434,11 @@ def band_block():
     hold = [x["id"] for x in d["rows"] if x["band_holds"]]
     move = [x["id"] for x in d["rows"] if not x["band_holds"]]
     hold_in = [x["id"] for x in d["rows"] if x["band_holds_inner"]]
-    assert hold == ["nrg", "mu", "ceg", "vrt"] and len(move) == 6 and set(hold_in) == set(hold) | {"tln"}
+    assert hold == ["nrg", "mu", "ceg", "vrt"] and len(move) == 6 and set(hold) <= set(hold_in) <= set(hold) | {"tln"}
     C = HB["counts"]
     cl = lambda h: [x["id"] for x in d["rows"] if x["band_groups"][h] == "clears"]
-    assert cl(hi) == ["nrg"] and set(cl(lo)) == set(cl(mid)) | {"nvda"} and "nvda" not in cl(mid)
+    join = [i for i in cl(lo) if i not in cl(mid)]          # WP146: read from the data (Nvidia; Vistra too at $148.84)
+    assert cl(hi) == ["nrg"] and set(cl(mid)) < set(cl(lo)) and "nvda" in join and set(join) <= {"nvda", "vst"}
     assert all(C[h]["clears"] == len(cl(h)) for h in HK) and not HB["on_a_line"]
     rows = []
     for title, ids in ((f"Holds its group across {band}", hold), (f"Changes group inside {band}", move)):
@@ -2313,7 +2458,8 @@ def band_block():
     dn = [R[i]["band_level_change_pct"]["k0"][1] for i in nine]
     small = [x["id"] for x in d["rows"] if abs(x["move_pct"]["k0"]) < min(x["band_level_change_pct"]["k0"][0],
                                                                           -x["band_level_change_pct"]["k0"][1])]
-    assert small == ["tln", "sie", "vst", "nvda"], small
+    assert set(small) == {"tln", "sie", "vst", "nvda"}, small
+    small = sorted(small, key=lambda i: abs(R[i]["move_pct"]["k0"]))
     for x in d["rows"]:                     # the shown move at 10% is the WP78 move
         assert x["band_move_pct"][mid]["k0"] == x["move_pct"]["k0"] and x["band_move_pct"][mid]["kept"] == x["move_pct"]["kept"]
     mu = R["mu"]
@@ -2328,27 +2474,35 @@ def band_block():
     nv, vs, ts, se, gv, av, ce = R["nvda"], R["vst"], R["tln"], R["sie"], R["gev"], R["avgo"], R["ceg"]
     assert [nv["band_groups"][h] for h in HK] == ["clears", "only_if_rent_lasts", "only_if_rent_lasts", "does_not_clear", "does_not_clear"]
     assert nv["band_move_pct"]["0.09"]["k0"] == -1.0 and nv["price"] > nv["band_levels"]["0.11"]["kept"]
-    assert vs["band_groups"]["0.11"] == "only_if_rent_lasts" and vs["band_groups"][hi] == "does_not_clear"
+    assert vs["band_groups"][hi] == "does_not_clear" and vs["kept_pct"] < HS[-1] * 100
     for i in ("gev", "avgo"):
         assert R[i]["band_groups"]["0.09"] == "only_if_rent_lasts" and R[i]["band_groups"][mid] == "does_not_clear"
         assert R[i]["band_move_pct"]["0.09"]["kept"] > 0
-    assert ce["kept_pct"] < 8.0 and -3 < ce["band_move_pct"][lo]["kept"] < 0
+    assert ce["kept_pct"] < 8.0 and ce["band_move_pct"][lo]["kept"] < 0
+    ce_just = -3 < ce["band_move_pct"][lo]["kept"]          # WP146: only just (2% at $243.23) or with room (at $275.06)
     edge = {i: min(abs(R[i][k] - h * 100) for k in ("k0_pct", "kept_pct") for h in HS) for i in ("nrg", "mu", "vrt")}
     assert min(edge.values()) >= 1.0, edge
     nm = lambda ids: ", ".join(R[i]["name"] for i in ids[:-1]) + " and " + R[ids[-1]]["name"]
     cnt = "; ".join(f"{pc(h)} {C[k]['clears']}/{C[k]['only_if_rent_lasts']}/{C[k]['does_not_clear']}" for h, k in zip(HS, HK))
+    join_txt = (nm(join) + " join") if len(join) > 1 else (R[join[0]]["name"] + " joins")
+    small_txt = ", ".join(f"{R[i]['name']} ({sg(R[i]['move_pct']['k0'], 0)}%)" for i in small[:-1]) + \
+        f" and {R[small[-1]]['name']} ({sg(R[small[-1]]['move_pct']['k0'], 0)}%)"
+    pw3 = sorted((vs, ts, se), key=lambda x: x["k0_pct"])
+    assert pw3[0] is vs
+    pw3_txt = (f"{pw3[0]['name']} clears only up to {p1(pw3[0]['k0_pct'])}, {pw3[1]['name']} up to {p1(pw3[1]['k0_pct'])} and "
+               f"{pw3[2]['name']} up to {p1(pw3[2]['k0_pct'])}")
     hlist = ", ".join(hu(Decimal(str(h)) * 100, 0) for h in HS[:-1]) + " and " + pc(HS[-1])
     return f"""
 <h3 id="band">The hurdle band: groups and levels at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} (as of {iso_long(BOOK['as_of'])})</h3>
-<p>{lb('I')} <b>{WORD[len(move)]} of the ten groups change between hurdles of {pc(HS[0])} and {pc(HS[-1])} a year. {WORD[len(hold)]} hold: NRG clears, Micron clears only if the rent lasts, and Constellation and Vertiv miss even with the rent kept. {WORD[len(cl(lo))]} names clear at {pc(HS[0])} (Nvidia joins); only NRG clears at {pc(HS[-1])}.</b> The groups and levels above use one {pc(BOOK['hurdle'])} hurdle. Here the same ten names are read at {hlist} a year: the range of rates that the six checks use themselves (9{NDASH}11% for Nvidia, Broadcom, Vertiv and the plant owners; 8{NDASH}10% for the turbine makers; 9{NDASH}12% for Micron). A name clears a hurdle when its return with no rent after our path is at or above it, so each return is also the highest hurdle that the name clears.</p>
+<p>{lb('I')} <b>{WORD[len(move)]} of the ten groups change between hurdles of {pc(HS[0])} and {pc(HS[-1])} a year. {WORD[len(hold)]} hold: NRG clears, Micron clears only if the rent lasts, and Constellation and Vertiv miss even with the rent kept. {WORD[len(cl(lo))]} names clear at {pc(HS[0])} ({join_txt}); only NRG clears at {pc(HS[-1])}.</b> The groups and levels above use one {pc(BOOK['hurdle'])} hurdle. Here the same ten names are read at {hlist} a year: the range of rates that the six checks use themselves (9{NDASH}11% for Nvidia, Broadcom, Vertiv and the plant owners; 8{NDASH}10% for the turbine makers; 9{NDASH}12% for Micron). A name clears a hurdle when its return with no rent after our path is at or above it, so each return is also the highest hurdle that the name clears.</p>
 {t}
 <p class="note aft">{LDQ}Needs rent{RDQ}: clears the hurdle only if the rent lasts. Each level is the value per share at that hurdle from the name{RSQ}s own market check, rounded once from the raw value. * For the plant owners the walk-away level is our P50 held; Micron{RSQ}s is an upper bound. Count (clears / needs rent / misses): {cnt}. No return is within 0.05 points of a band hurdle. Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
-<li><b>For {WORD[len(small)].lower()} names the hurdle decides the call more than the price does</b> {lb('I')}. Two points on the hurdle (from {pc(BOOK['hurdle'])} to {pc(HS[0])} or {pc(HS[-1])}) move the buy level of nine names by {sg(min(up), 0)}% to {sg(max(up), 0)}% and {sg(max(dn), 0)}% to {sg(min(dn), 0)}%. For Vistra ({sg(vs['move_pct']['k0'], 0)}%), Siemens Energy ({sg(se['move_pct']['k0'], 0)}%), Talen ({sg(ts['move_pct']['k0'], 0)}%) and Nvidia ({sg(nv['move_pct']['k0'], 0)}%), the move from the price to the buy level at {pc(BOOK['hurdle'])} is smaller than either change. Micron is the exception: its buy level moves only {hu(mch['k0'][0], 0)}% each way, because its check ends in a fixed {hu(MSV['terminal_pe'][1], 0)}{TIMES} multiple on the earnings after fiscal 2030, and about four-fifths of its buy level is cash to fiscal 2030.</li>
+<li><b>For {WORD[len(small)].lower()} names the hurdle decides the call more than the price does</b> {lb('I')}. Two points on the hurdle (from {pc(BOOK['hurdle'])} to {pc(HS[0])} or {pc(HS[-1])}) move the buy level of nine names by {sg(min(up), 0)}% to {sg(max(up), 0)}% and {sg(max(dn), 0)}% to {sg(min(dn), 0)}%. For {small_txt}, the move from the price to the buy level at {pc(BOOK['hurdle'])} is smaller than either change. Micron is the exception: its buy level moves only {hu(mch['k0'][0], 0)}% each way, because its check ends in a fixed {hu(MSV['terminal_pe'][1], 0)}{TIMES} multiple on the earnings after fiscal 2030, and about four-fifths of its buy level is cash to fiscal 2030.</li>
 <li><b>Nvidia is the hurdle call</b> {lb('I')}. Its buy level on our P50 is {lv('nvda', '0.08', 'k0')} at 8%, {lv('nvda', '0.09', 'k0')} at 9%, {lv('nvda', '0.10', 'k0')} at 10%, {lv('nvda', '0.11', 'k0')} at 11% and {lv('nvda', '0.12', 'k0')} at 12%. At 9% the price (${hu(nv['price'], 2)}) is {hu(-nv['band_move_pct']['0.09']['k0'], 0)}% above the buy level; at 11% and above it is above even the walk-away level ({lv('nvda', '0.11', 'kept')} at 11%). The zone of ${hu(nv['levels']['worst_k0'], 0)}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} above is a zone at {pc(BOOK['hurdle'])}.</li>
-<li><b>The long side of the power layer is the most exposed</b> {lb('I')}. With no rent after our path, Vistra clears only up to {p1(vs['k0_pct'])}, Siemens Energy up to {p1(se['k0_pct'])} and Talen up to {p1(ts['k0_pct'])}. With the rent kept, Vistra misses above {p1(vs['kept_pct'])}. NRG clears at every hurdle in the band, but on retail power, which our map does not test.</li>
-<li><b>At 9%, Broadcom and GE Vernova clear only if the rent lasts</b> {lb('I')}: their returns with the rent kept are {p1(av['kept_pct'])} and {p1(gv['kept_pct'])}. GE Vernova{RSQ}s walk-away level at 9% is {lv('gev', '0.09', 'kept')}, {hu(gv['band_move_pct']['0.09']['kept'], 0)}% above its price; Broadcom{RSQ}s is {lv('avgo', '0.09', 'kept')}, {hu(av['band_move_pct']['0.09']['kept'], 0)}% above. Constellation holds only just: with the rent kept its return is {p1(ce['kept_pct'])}, so at {pc(HS[0])} its walk-away level ({lv('ceg', lo, 'kept')}) is {hu(-ce['band_move_pct'][lo]['kept'], 0)}% below its price.</li>
-<li><b>What to do</b> {lb('I')}. State the hurdle first. Read the groups at {pc(BOOK['hurdle'])} as before, but treat only the {WORD[len(hold)].lower()} names that hold across {band} as firm readings. For the other {WORD[len(move)].lower()}, a group says as much about the hurdle as about the stock. The stances and the levels above do not change. <b>Conviction:</b> medium that the {WORD[len(hold)].lower()} hold (Constellation only just); low on the other {WORD[len(move)].lower()} groups across hurdles.</li>
+<li><b>The long side of the power layer is the most exposed</b> {lb('I')}. With no rent after our path, {pw3_txt}. With the rent kept, Vistra misses above {p1(vs['kept_pct'])}. NRG clears at every hurdle in the band, but on retail power, which our map does not test.</li>
+<li><b>At 9%, Broadcom and GE Vernova clear only if the rent lasts</b> {lb('I')}: their returns with the rent kept are {p1(av['kept_pct'])} and {p1(gv['kept_pct'])}. GE Vernova{RSQ}s walk-away level at 9% is {lv('gev', '0.09', 'kept')}, {hu(gv['band_move_pct']['0.09']['kept'], 0)}% above its price; Broadcom{RSQ}s is {lv('avgo', '0.09', 'kept')}, {hu(av['band_move_pct']['0.09']['kept'], 0)}% above. {'Constellation holds only just' if ce_just else 'Constellation holds with room'}: with the rent kept its return is {p1(ce['kept_pct'])}, so at {pc(HS[0])} its walk-away level ({lv('ceg', lo, 'kept')}) is {hu(-ce['band_move_pct'][lo]['kept'], 0)}% below its price.</li>
+<li><b>What to do</b> {lb('I')}. State the hurdle first. Read the groups at {pc(BOOK['hurdle'])} as before, but treat only the {WORD[len(hold)].lower()} names that hold across {band} as firm readings. For the other {WORD[len(move)].lower()}, a group says as much about the hurdle as about the stock. The stances and the levels above do not change. <b>Conviction:</b> medium that the {WORD[len(hold)].lower()} hold{' (Constellation only just)' if ce_just else ''}; low on the other {WORD[len(move)].lower()} groups across hurdles.</li>
 </ul>"""
 
 
@@ -4095,7 +4249,7 @@ CATALYSTS = [
      "Falling reservations say that power-side orders slow before 2028. Our 2029–2030 turbine path needs a backlog-margin rise of about " + hu(TS["display"]["backlog_reading"]["x_bar_whole"][0]) + "–" + hu(TS["display"]["backlog_reading"]["x_bar_whole"][1]) + " points, the 2025 pace; a small rise says the 2026 price gains went to cost. The share price already pays for our 2030 turbine rent kept for good (section 4)"),
     ("By 29 Jan 2027 (asked)", "FERC’s order on PJM’s Reliability Backstop Procurement rules (filing ER27-454; the procurement starts on 1 March 2027)",
      "Whether FERC accepts the rules, with their charges on the load-serving entities of new large loads, and PJM’s waiver of the tariff’s backstop auction if 2029/30 clears short",
-     "New supply bought outside the auction takes the plant owners’ rent after the collar toward none (k toward 0). The prices of Vistra and Talen already pay for about that; our P50 keeps " + hu(IP["display"]["k_ours"]["p50"], 1) + " of it (section 4)"),
+     "New supply bought outside the auction takes the plant owners’ rent after the collar toward none (k toward 0). " + _ipp_pays()[1] + "; our P50 keeps " + hu(IP["display"]["k_ours"]["p50"], 1) + " of it (section 4)"),
     ("29 Jan to 31 Mar 2027", "ERCOT: the final Batch Zero classes (withdrawals and cuts until 29 January; the commission decides contested cases by 31 March), then the Batch Zero study (report on 8 October 2027)",
      "The verified data-center base load in ERCOT’s 2028 study year (Advancing, Committed and net-metering loads): " + hu(_ER8["dated_by_end_2028_gw"][0], 1) + "–" + hu(_ER8["dated_by_end_2028_gw"][1], 1) + " GW after the December audit, against " + hu(_ER8_THR, 1) + " GW of ERCOT grid hookups in our model for 2027 and 2028",
      "Below " + hu(_ER8_THR, 1) + " GW: ERCOT leaves grade 2 for 2028, and the dated share of 2028 power falls from " + pc(EV28["grades"]["1"]["share"] + EV28["grades"]["2"]["share"]) + " to about " + pc(_ER8_LOW) + ". A new stop into the second half of 2027 moves Texas load from 2027 into 2028"),
