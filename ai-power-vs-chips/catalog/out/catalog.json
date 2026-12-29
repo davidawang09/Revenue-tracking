@@ -2355,7 +2355,7 @@
    "title": "Who carries idle chips and idle power",
    "side": "credit",
    "link": "credit",
-   "record": "obligor group x year (5 groups); 12 exposures; market prices; tariff terms; expected cost by world (4 worlds) and by set of weights (inside, reconciled, outside, equal); idle-chip carry by holder at on-time base rates (8 cases, with the back-test)",
+   "record": "obligor group x year (5 groups); 13 exposures (Broadcom's guarantees and loan commitments added on 2026-12-28, WP145); market prices; tariff terms; expected cost by world (4 worlds) and by set of weights (inside, reconciled, outside, equal); idle-chip carry by holder at on-time base rates (8 cases, with the back-test)",
    "count": [
     "supply/credit/inputs/credit_inputs.json::exposures",
     "supply/credit/inputs/credit_inputs.json::groups",
@@ -2366,11 +2366,11 @@
     "supply/credit/inputs/credit_inputs.json",
     "supply/credit/out/credit_balance.json"
    ],
-   "source": "Lease and tariff terms (Virginia GS-5, Texas SB 6 rules), debt documents and prices through press",
+   "source": "Lease and tariff terms (Virginia GS-5, Texas SB 6 rules), debt documents and prices through press; Broadcom's FY2026 10-K and reports of it through search text",
    "source_type": "regulator filings, press",
    "host": "www.scc.virginia.gov, interchange.puc.texas.gov; search snippets",
    "access": "session",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-28",
    "label": "F / F2 / E",
    "feeds": "reads the gap model and its grid of the four worlds, and the base-rate cases of sites/arrival_rates.py; does not feed the gap model",
    "files": [
@@ -2388,11 +2388,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 437136,
+   "bytes": 438684,
    "record_counts": {
-    "supply/credit/inputs/credit_inputs.json::exposures": 12,
+    "supply/credit/inputs/credit_inputs.json::exposures": 13,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
-    "supply/credit/inputs/credit_inputs.json::sources": 27
+    "supply/credit/inputs/credit_inputs.json::sources": 29
    },
    "last_commit": "2026-12-25",
    "access_check": null
@@ -2420,7 +2420,7 @@
    "access": "session",
    "as_of": "2026-12-26",
    "label": "F / F2 / E / I",
-   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. The Dalton site's grade 1 rests on press reports that place the loan's GPUs at Core Scientific's campus and on the owner's date, both in search text: no CoreWeave or Core Scientific statement names the loan's site, so the earlier grade 3 is kept as a sensitivity. The pending list holds two issues that are priced but have no closing on record at 2026-12-26 (Applied Digital's Delta Forge 1 notes: no closing statement found; TeraWulf's Raylan Finance notes: closing expected on 2026-12-28); the Delta Forge 1 site is not in the site ledger, and its grade 1 follows the ledger's rule for a named grid site with an owner's date. The El Paso filing is of April 2026, before the approval of the 366 MW plant, and its text layer is OCR; the order in Docket No. 59076 was not read. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
+   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. The Dalton site's grade 1 rests on press reports that place the loan's GPUs at Core Scientific's campus and on the owner's date, both in search text: no CoreWeave or Core Scientific statement names the loan's site, so the earlier grade 3 is kept as a sensitivity. The pending list holds two issues that are priced but have no closing on record at 2026-12-28 (checked on 2026-12-26 and late on 2026-12-28: no closing statement found for either; TeraWulf's Raylan Finance notes were expected to close on 2026-12-28); the Delta Forge 1 site is not in the site ledger, and its grade 1 follows the ledger's rule for a named grid site with an owner's date. The El Paso filing is of April 2026, before the approval of the 366 MW plant, and its text layer is OCR; the order in Docket No. 59076 was not read. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
    "feeds": "reads the site ledger, the on-time base rates and the credit model's idle-chip cost; does not feed the gap model; the twenty-sixth update and the decision page of the main tab; the supply tab's credit section; the summary report",
    "files": [
     {
@@ -2437,7 +2437,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 154510,
+   "bytes": 154908,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
@@ -2476,7 +2476,7 @@
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are priced but have no closing on record at 2026-12-26: they are in the pending list of debt_by_site and in none of its totals, and their settlement dates are the expected closings. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate. WP90: nobody has reported how long the customer checks hold back neocloud deliveries; the quarter-late cases are our assumption.",
+   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are priced but have no closing on record at 2026-12-28: they are in the pending list of debt_by_site and in none of its totals, and their settlement dates are the expected closings. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate. WP90: nobody has reported how long the customer checks hold back neocloud deliveries; the quarter-late cases are our assumption.",
    "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1); WP58 (reads the money and credit inputs, the chip inputs and the gap model, and writes nothing back): a bullet on the decision page's token item, a signposts row and the Nvidia stance; WP90 (two delivery-delay cases on the same run): a bullet in the GPU-rent section and a signposts row",
    "files": [
     {
@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 128713,
+   "bytes": 128758,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 8,

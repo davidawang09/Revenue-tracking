@@ -779,7 +779,7 @@
    {
     "id": "apld_computeco4",
     "size_b": 1.49,
-    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-26",
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-28",
     "due_2027_b": 1.49,
     "due_2028_b": 0.0,
     "grade_1_share_of_2027_2028_due": 1.0,
@@ -790,7 +790,7 @@
    {
     "id": "wulf_raylan",
     "size_b": 5.25,
-    "status": "priced; closing expected on 2026-12-28",
+    "status": "priced; closing expected on 2026-12-28; no closing statement found late on that day",
     "due_2027_b": 2.63,
     "due_2028_b": 2.63,
     "grade_1_share_of_2027_2028_due": 1.0,

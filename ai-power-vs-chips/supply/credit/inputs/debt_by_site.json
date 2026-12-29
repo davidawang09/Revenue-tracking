@@ -875,7 +875,7 @@
  ],
  "pending": {
   "about": "Issues that are priced but have no closing on record at the as_of date. They are mapped with the same rules as the instruments above and reported in the output block `pending`. They are in no total. When a closing is found, move the instrument to `instruments` and its site to `sites` (WORKPLAN row 45 (e)).",
-  "rule": "An instrument enters the totals when a closing is on record. Checked on 2026-12-26 (two search batches): no closing statement for the Delta Forge 1 notes (the release expected the closing on or around 2026-12-11); the Raylan Finance notes are expected to close on 2026-12-28.",
+  "rule": "An instrument enters the totals when a closing is on record. Checked on 2026-12-26 (two search batches): no closing statement for the Delta Forge 1 notes (the release expected the closing on or around 2026-12-11); the Raylan Finance notes are expected to close on 2026-12-28. Checked again late on 2026-12-28 (one search): no closing statement for either issue; that day was the expected closing date of the Raylan Finance notes.",
   "sites": {
    "delta_forge_1": {
     "text": "Applied Digital Delta Forge 1, Boyce LA (a high investment-grade US hyperscaler)",
@@ -972,7 +972,7 @@
      "2027": 1.0
     },
     "years_basis": "The notes fund one 150 MW building, and first operations are expected around mid-2027 [F2].",
-    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-26",
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-28",
     "closing_expected": "2026-12-11",
     "label": "F2",
     "sources": [
@@ -999,7 +999,7 @@
     "sites": {
      "hawesville": 1.0
     },
-    "status": "priced; closing expected on 2026-12-28",
+    "status": "priced; closing expected on 2026-12-28; no closing statement found late on that day",
     "closing_expected": "2026-12-28",
     "label": "F2",
     "sources": [

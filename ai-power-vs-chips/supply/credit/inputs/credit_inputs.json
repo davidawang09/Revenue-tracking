@@ -152,6 +152,7 @@
     {"item": "Debt need", "value": "JLL: more than $700B of permanent debt over 30 months in North America; about $870B of new debt for 100 GW worldwide in 2026-2030; CMBS + ABS $17B in H1 2026 (+29%); AI-related bonds $250B in H1 2026 (IG $218B, HY $32B)", "label": "F", "source": "jll_na"},
     {"item": "CoreWeave", "value": "Q3 2026 revenue $3.66B; backlog $132.5B; debt about $46.9B; 4.6 GW contracted, >1.7 GW active; 2026 capex $37-39B; two customers 30% and 24% of Q3 revenue", "label": "Fs", "source": "coreweave_q3"},
     {"item": "Nvidia credit support", "value": "Up to $9.5B of guarantees for neocloud leases, power and systems (10-Q); backstopped commitments $32-36B; MoUs for platforms to raise >$500B with residual-value support up to 25% of a project", "label": "F/Fs", "source": "bis_b140; sa_backstop"},
+    {"item": "Broadcom credit support", "value": "Residual-value guarantees for leased AI racks: capped at $43B for the vehicle that leases to Anthropic (October 2026; estimated peak $40B in Q2 FY2028) and about $29B for an arrangement of June 2026, a combined ceiling of $72B; $1.5B of exposure at 1 Nov 2026; up to $15.7B of secured loan commitments for rack purchases, none drawn (FY2026 10-K and reports of it, search text)", "label": "Fs", "source": "avgo_fy26_10k; avgo_10k_reports"},
     {"item": "Project Jupiter (Oracle / STACK, Dona Ana County NM)", "value": "About $18B non-recourse bank loan; quoted 89-91 cents (Sep 2026); first power moved to 2029 by SemiAnalysis (pipeline right of way, FERC Section 7 review)", "label": "Fs", "source": "jupiter_loan; sa_half"},
     {"item": "OpenAI", "value": "2026 cash burn about $45B; about $856B of compute commitments 2026-2030 (FT)", "label": "Fs", "source": "openai_burn"},
     {"item": "Anthropic", "value": "Series H $65B at $965B post-money (May 2026); run-rate revenue >$47B", "label": "F", "source": "anthropic_h"}
@@ -198,6 +199,8 @@
     "openai_burn": "https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information ; https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-out",
     "anthropic_h": "https://www.anthropic.com/news/series-h",
     "hyperion": "https://fourweekmba.com/ai-hyperions-27-3b-bond-pays-6-581-above-every-meta-note/ (and BIS Bulletin 140)",
-    "ferc": "FERC large-load actions https://ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration"
+    "ferc": "FERC large-load actions https://ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration",
+    "avgo_fy26_10k": "Broadcom, Form 10-K for the fiscal year ended 1 November 2026 (read from search text only; not fetched) https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000094/avgo-20261101.htm",
+    "avgo_10k_reports": "Reports of Broadcom's FY2026 10-K (search text): FourWeekMBA https://fourweekmba.com/ai-broadcoms-ai-rack-backstop-can-reach-43b-1-8x-its-cash/ ; https://fourweekmba.com/ai-broadcoms-ai-rack-guarantee-could-hit-28b-up-from-1-5b/ ; Proactive Investors https://www.proactiveinvestors.com/companies/news/1103783"
   }
 }

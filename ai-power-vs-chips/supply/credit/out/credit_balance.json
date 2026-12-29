@@ -5189,6 +5189,12 @@
    "source": "bis_b140; sa_backstop"
   },
   {
+   "item": "Broadcom credit support",
+   "value": "Residual-value guarantees for leased AI racks: capped at $43B for the vehicle that leases to Anthropic (October 2026; estimated peak $40B in Q2 FY2028) and about $29B for an arrangement of June 2026, a combined ceiling of $72B; $1.5B of exposure at 1 Nov 2026; up to $15.7B of secured loan commitments for rack purchases, none drawn (FY2026 10-K and reports of it, search text)",
+   "label": "Fs",
+   "source": "avgo_fy26_10k; avgo_10k_reports"
+  },
+  {
    "item": "Project Jupiter (Oracle / STACK, Dona Ana County NM)",
    "value": "About $18B non-recourse bank loan; quoted 89-91 cents (Sep 2026); first power moved to 2029 by SemiAnalysis (pipeline right of way, FERC Section 7 review)",
    "label": "Fs",

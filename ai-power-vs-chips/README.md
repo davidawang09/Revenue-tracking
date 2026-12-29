@@ -4754,6 +4754,123 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The two site-note issues still have no closing on record; Broadcom's guarantees join the credit map's exposure list (WP145; 2026-12-28)
+
+A run of the scheduled task took WORKPLAN row 159 (k) with row 161 (f). Row 159
+(k) asks for one search at each run for the closings of the two site-note
+issues that the named-debt map holds in its pending list. Row 161 (f) asks for
+a row for Broadcom's guarantees in the exposure list of the credit map, with
+the next credit package. No stored number moved in this package.
+
+**1. The closings [F2, search text]**
+
+One search late on 2026-12-28 found no closing statement for either issue. The
+search text showed TeraWulf's pricing release and older closings of the same
+company, and nothing on Applied Digital's offering. The rule of the map is that
+an instrument enters the totals when a closing is on record, so both issues
+stay in the pending list.
+
+| Issue | Size | Closing expected | Found on 2026-12-28 |
+|---|---|---|---|
+| Applied Digital, Delta Forge 1 notes | $1.49B | on or around 2026-12-11 | no closing statement |
+| TeraWulf, Raylan Finance notes | $5.25B | 2026-12-28 | no closing statement |
+
+| The map [E] | Instruments | Total | Due 2027 | Due 2028 | In MISO |
+|---|---|---|---|---|---|
+| Now (unchanged) | 22 | $164.96B | $50.19B | $79.66B | 39.6% |
+| With the two issues | 24 | $171.70B | $54.31B | $82.28B | 42.0% |
+
+Caution: no statement found is not a statement that a closing failed. A release
+of the closing day may not be in the search results yet, and Applied Digital's
+closing may show only in a filing. The map's date stays 2026-12-26, because no
+instrument and no total changed; the texts of the check carry their own dates
+(the `pending.rule` text and the two `status` texts of
+`supply/credit/inputs/debt_by_site.json`).
+
+**2. Broadcom's row in the exposure list [F2]**
+
+The exposure list of `supply/credit/inputs/credit_inputs.json` now has 13 rows
+(12 before). The new row, after the row for Nvidia's credit support, holds the
+facts that WP143 stored from search text of Broadcom's FY2026 10-K and of
+reports of it:
+
+| Vendor | Stated credit support | Label |
+|---|---|---|
+| Nvidia (the row as before) | Up to $9.5B of guarantees; backstopped commitments $32-36B; MoUs with residual-value support up to 25% of a project | F / Fs |
+| Broadcom (new) | Residual-value guarantees capped at $43B (the vehicle that leases to Anthropic; estimated peak $40B in Q2 FY2028) and about $29B (an arrangement of June 2026), a combined ceiling of $72B; $1.5B of exposure at 2026-11-01; up to $15.7B of secured loan commitments, none drawn | Fs |
+
+The list is passed through to the output and is not simulated. So the row
+changes no model number. The check: the credit model ran again (the command of
+the run block), and its output was compared leaf by leaf with the stored output
+(11,491 leaves before). No leaf is gone, and every changed or new leaf is in
+the `exposures` list (list positions after the new row). Compared by item, no
+old row changed and one row was added. The registry entry `ws17_credit` now
+says 13 exposures and 29 sources (27 before: one entry for the 10-K and one for
+the reports of it), and its date is 2026-12-28.
+
+**3. What it means [I]**
+
+(1) The fold-in waits, and nothing in the call depends on it. (2) The exposure
+list now shows vendor credit as a programme of two chip vendors, not of one.
+Broadcom's two caps add to $72B and its loan commitments to $15.7B; the
+Broadcom check sizes them at 3.7% and, with the loans, 4.5% of its market value
+at the close of 2026-12-18. A guarantee pays only on a lease default, and the
+payment falls with what the racks then fetch, so this is an earnings-quality
+question first, as for Nvidia. (3) For the lenders to the vehicle that leases
+to Anthropic, the vendor's guarantee is part of the credit: on a lease default
+Broadcom owes 72.5% of what is still owed, less what the racks fetch.
+
+**4. Limits**
+
+The Broadcom facts are search text, not the filing (sec.gov refuses plain
+requests). The lessee of the June arrangement is not named in what we read. The
+closing check is one search; it does not prove that no closing took place.
+
+**5. Checks**
+
+The credit model, `debt_by_site.py` and `market_check.py` ran again. Leaf
+compare with the stored outputs: `credit_balance.json` as above;
+`debt_by_site.json` (2,099 leaves) changed in 3 text leaves (the rule and the
+two statuses); `market_check.json` (563 leaves) changed in 2 text leaves (the
+two statuses). Call table: 0 bad lines. Database tab against the generator: the
+19 known rows. Rent tab compare: the same record as in WP144. Totals scan: ok
+39, rounding 24, explained 38, notsum 27, hand 0. Chart scan: 69 charts, 40
+with changed sources, 0 hits, 0 label hits, 0 values outside their sources;
+book charts: 4 charts, 0 differences. Edge scan: 1,275 edge shares and 236
+candidate lines, as before. Share-move scan against c8cf54f: 0 moves, 0 hits.
+Past-date scan for 2026-12-28: 113 candidates (112 before); the 4 new ones are
+sentences of this package, in the past tense. A keyword search for the old
+closing phrases and the old exposure count (the five tabs, the report, the
+registry, the hand-kept inputs) found only dated history. Catalog: 73 assets in
+431 files, 0 problems. Report: 88 pages, 7 changed spots (the point on the two
+issues and the new exposure row), phone overflow 0, console errors 0. No full
+rebuild check in this package: no script changed apart from one phrase and two
+asserts of the report generator, and no model number changed. The weekly
+rebuild check is due from 2026-12-29 12:00 UTC.
+
+**6. Files**
+
+`supply/credit/inputs/debt_by_site.json` (texts of the check),
+`supply/credit/inputs/credit_inputs.json` (the row and two source entries),
+`supply/credit/out/credit_balance.json`, `supply/credit/out/debt_by_site.json`,
+`supply/credit/out/market_check.json`, `docgen/gen_summary_report.py` (the
+point on the two issues; two asserts on the stored statuses),
+`catalog/registry.json` (three entries), `catalog/out/`,
+`rebuild/out/edge_scan.*` (line numbers),
+`report/ai_power_vs_chips_summary.html` and `.pdf`. Doc: main (two rows of the
+market-check table, a dated paragraph, the 144th change log), supply (the
+exposure table, the chip-vendor point, a dated check), database (one row, two
+gap notes, the WP145 update).
+
+Sources (search text; the pages were not fetched):
+
+- TeraWulf's pricing release, through Finviz: https://finviz.com/news/434473/terawulf-inc-announces-pricing-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus
+- An older TeraWulf closing shown by the search: https://ng.investing.com/news/sec-filings/terawulf-completes-32-billion-senior-secured-notes-offering-for-data-center-expansion-93CH-2161983
+- Broadcom, Form 10-K for FY2026 (not fetched): https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000094/avgo-20261101.htm
+- Reports of the 10-K: https://fourweekmba.com/ai-broadcoms-ai-rack-backstop-can-reach-43b-1-8x-its-cash/
+- https://fourweekmba.com/ai-broadcoms-ai-rack-guarantee-could-hit-28b-up-from-1-5b/
+- https://www.proactiveinvestors.com/companies/news/1103783
+
 ### PJM's detailed auction report: a first price after the collar, above the cap; the 16.3 GW shortfall leaves out 4.3 GW that utilities hold back (WP144; 2026-12-28)
 
 Result [F]/[F2]/[E]/[I]: the call does not change and no input of the gap model
