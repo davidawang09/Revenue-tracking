@@ -82,11 +82,44 @@ def returns_chart(code, rows):
     pat = r"\{id:'(\w+)', name:'[^']+', group:'(\w+)', group_label:'[^']+', k0:([\-\d.]+), kept:([\-\d.]+)\}"
     for m in re.finditer(pat, code):
         r = rows[m.group(1)]
-        head = m.group(0).split(", k0:")[0]
+        head = m.group(0).split(", group:")[0]
         found.append(m.group(0))
-        built.append(re.sub(r"group:'\w+'", "group:'%s'" % r["group"], head)
+        built.append(head + ", group:'%s', group_label:'%s'" % (r["group"], RETURNS_LABEL[r["group"]])
                      + ", k0:%s, kept:%s}" % (one(r["k0_pct"]), one(r["kept_pct"])))
     return found, built
+
+
+RETURNS_LABEL = {"clears": "Clears 10% with no rent after the path",
+                 "only_if_rent_lasts": "Clears 10% only if the rent lasts",
+                 "does_not_clear": "Misses 10% even with the rent kept for good"}
+WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+GROUP_ORDER = ("clears", "only_if_rent_lasts", "does_not_clear")
+
+
+def order_and_title(name, code, B):
+    """WP146: the rows stand in group order and then in rank order (a group's heading is drawn where the group
+    changes, so a row out of order draws a heading twice), and the count in the title and in its aria-label copy
+    fits the stored groups. Returns a list of messages; empty when all is as stored."""
+    rows = B["display"]["rows"]
+    n = {g: sum(1 for r in rows if r["group"] == g) for g in GROUP_ORDER}
+    if name == "hurdle band":
+        want = [r["id"] for r in sorted(rows, key=lambda r: (0 if r["band_holds"] else 1, r["rank"]))]
+        moves = sum(1 for r in rows if not r["band_holds"])
+        title = "%s of ten names change group between an 8%% and a 12%% hurdle" % WORDS[moves].capitalize()
+    else:
+        want = [r["id"] for r in sorted(rows, key=lambda r: (GROUP_ORDER.index(r["group"]), r["rank"]))]
+        if name == "returns":
+            title = "At today\u2019s prices, %d of 10 names clear 10%% a year without rent after our path" % n["clears"]
+        else:
+            title = "%s names trade below their buy level, %s above their walk-away level" % (
+                WORDS[n["clears"]].capitalize(), WORDS[n["does_not_clear"]])
+    msgs = []
+    got = re.findall(r"\{id:'(\w+)', name:", code)
+    if got != want:
+        msgs.append("row order %s, stored order %s" % (" ".join(got), " ".join(want)))
+    if code.count(title) != 2:
+        msgs.append("the title and its aria-label copy do not both read: %s" % title)
+    return msgs
 
 
 def levels_chart(code, rows):
@@ -215,9 +248,14 @@ def main():
             ok = price_dates(B) in code
             dates = "; price dates in the subtitle %s" % ("ok" if ok else "DIFFER (%s)" % price_dates(B))
             n_bad += 0 if ok else 1
-        print("%s %s: rows %d, differ %d%s" % (wid, name, len(found), len(diff), dates))
+        msgs = order_and_title(name, code, B)
+        n_bad += len(msgs)
+        print("%s %s: rows %d, differ %d%s; order and title %s" % (wid, name, len(found), len(diff), dates,
+                                                                   "ok" if not msgs else "DIFFER"))
         for a, b in diff:
             print("   chart  %s\n   stored %s" % (a, b))
+        for msg in msgs:
+            print("   " + msg)
         bad += n_bad
     code = read("843cfdb3-4243")
     parts = []
