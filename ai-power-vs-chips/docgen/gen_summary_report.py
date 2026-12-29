@@ -454,6 +454,19 @@ def sg(x, nd=1):
     return (MINUS if d < 0 else "+" if d > 0 else "") + f"{abs(d):,.{nd}f}"
 
 
+def _lvl_base_ok(i, key):
+    """WP146: the book stores the move from the price to a level, so its base is the price. A sentence of the form
+    'the price is N% above (or below) its level' has the level as its base. It may quote the stored move only when both
+    bases give the same whole percent; this assert fails where they differ, and the sentence must then give the level's
+    move from the price instead ('the level is N% below the price')."""
+    n = BOOK["names"][i]
+    P, L = Decimal(str(n["price"])), Decimal(str(n["lv"][key]))
+    a_, b_ = hu(abs((L / P - 1) * 100), 0), hu(abs((P / L - 1) * 100), 0)
+    r_ = [x for x in BOOK["display"]["rows"] if x["id"] == i][0]
+    assert a_ == b_ == hu(abs(Decimal(str(r_["move_pct"][key]))), 0), (i, key, a_, b_, r_["move_pct"][key])
+    return True
+
+
 def pc(x, nd=0):
     """Percent, half-up once. A whole-percent share on a rounding edge (x.5%)
     shows one decimal, so it does not read one point high (WP105)."""
@@ -1822,9 +1835,14 @@ def street_plant_owners():
         w6 = d["wp146"]
         assert t["k_reading"].startswith("about none") and v["k_reading"].startswith("part of the rent")
         assert w6["vst"]["side_k0"] == "above the level" and w6["tln"]["side_k0"] == "at or below the level"
+        _tl_row = [x for x in BOOK["display"]["rows"] if x["id"] == "tln"][0]
+        _tl_mv = _tl_row["move_pct"]["k0"]                        # stored at 0 dp, rounded once from the raw level
+        assert float(_tl_mv) == int(_tl_mv) and _tl_mv > 0 and _tl_row["levels"]["k0"] == w6["tln"]["level_k0"]
+        _tl_below = "%d" % int(_tl_mv)
+        assert _lvl_base_ok("tln", "k0")
         pays_ = (f"At a 10% cost of equity Talen’s price pays for about none of it after the collar (k {hu(t['k_at_10pct'], 2)}) and "
                  f"Vistra’s for part of it (k {hu(v['k_at_10pct'], 2)}): Vistra’s price is now above its buy level "
-                 f"(${hu(w6['vst']['level_k0'], 0)}), and Talen’s is on its own (${hu(w6['tln']['level_k0'], 0)}).")
+                 f"(${hu(w6['vst']['level_k0'], 0)}), and Talen’s is {_tl_below}% below its own (${hu(w6['tln']['level_k0'], 0)}).")
     return f"""<p>{lb('I')} <b>PJM plant owners: on the capacity rent after the collar we are above the prices of Vistra and Talen.</b></p>
 <ul class="pts">
 <li>The collar holds PJM’s capacity price at the ${hu(IPI['pjm']['cap'])} cap to 31 May 2030. Our rent model keeps {hu(ko['p50'], 1)} of the capacity rent at the cap after it (P50; {hu(ko['p10'], 1)}{NDASH}{hu(ko['p90'], 1)} at P10{NDASH}P90).</li>
@@ -1888,8 +1906,8 @@ def ipp_street_block():
         assert "one session before the result" in w6["vst"]["price_kind"] and cs["vst"]["irr_pct"]["ours_p50"] >= 10 > cs["vst"]["irr_pct"]["k0"]
         todo_ = (f"<li><b>What to do.</b> The variant has narrowed. Talen is what is left of it: at ${hu(w6['tln']['price'], 2)} a buyer "
                  f"earns {hu(tln['irr_pct']['k0'], 1)}% a year with no rent after the collar, and our P50 adds "
-                 f"{hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points. Vistra’s price (${hu(w6['vst']['price'], 2)}) is now "
-                 f"{hu(-PM['vst']['price_to_level_k0'] * 100, 0)}% above its buy level ({lv6('vst')}): our P50 still adds "
+                 f"{hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points. Vistra’s buy level ({lv6('vst')}) is now "
+                 f"{hu(-PM['vst']['price_to_level_k0'] * 100, 0)}% below its price (${hu(w6['vst']['price'], 2)}): our P50 still adds "
                  f"{hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} points, but a new buyer earns 10% a year only if k is "
                  f"{hu(vst['k_at_10pct'], 2)} or more, so we add no new long above {lv6('vst')}. k is set by policy, not by the "
                  f"shortfall, so the signals are FERC’s order on the backstop rules (PJM asked for it by 29 January 2027) and any filing "
@@ -2307,6 +2325,7 @@ def levels_block():
     # WP146: the plant owner near its buy level is read from the data (Vistra at $137.04; Talen at $433.97)
     near = min((i for i in G["clears"] if i in ("vst", "tln")), key=lambda i: R[i]["move_pct"]["k0"])
     assert 0 <= R[near]["move_pct"]["k0"] <= 3 and 0 < -av["move_pct"]["kept"] <= 3
+    assert _lvl_base_ok(near, "k0") and _lvl_base_ok("avgo", "kept")      # WP146: 'N% below its buy level', 'N% above its walk-away level'
     vs_between = vs["group"] == "only_if_rent_lasts"
     assert nv["levels"]["worst_k0"] < nv["levels"]["k0"] < nv["levels"]["weighted_k0"]
     # WP142: the price may sit above the weighted level too (760.19 against 691); the sentence below says where it is
@@ -2339,13 +2358,15 @@ def levels_block():
             assert grp_at(prev[c], row["level_k0"], row["level_signal"]) == g0, (c, row["price"], g0)
     npx = lambda i: cur(i) + hu(Decimal(str(R[i]["price"])), 2)
     if vs_between:
-        moved_ = (f" The prices have moved since: Vistra{RSQ}s ({npx('vst')}) is now {hu(-vs['move_pct']['k0'], 0)}% above its buy "
-                  f"level, and Talen{RSQ}s ({npx('tln')}) is {hu(R['tln']['move_pct']['k0'], 0)}% below its own.")
+        # WP146: Vistra's sentence gives the level's move from the price (the stored base); Talen's may give either base
+        assert _lvl_base_ok("tln", "k0")
+        moved_ = (f" The prices have moved since: Vistra{RSQ}s buy level is now {hu(-vs['move_pct']['k0'], 0)}% below its price "
+                  f"({npx('vst')}), and Talen{RSQ}s price ({npx('tln')}) is {hu(R['tln']['move_pct']['k0'], 0)}% below its buy level.")
         assert R["tln"]["group"] == "clears" and vs["move_pct"]["k0"] < 0 < vs["move_pct"]["kept"]
         near_note = (f", and the price is an intraday figure of {_ts_date(R[near]['price_date'])}"
                      if "intraday" in ipc[near]["price"].get("kind", "") else f", and the price is {age} days old")
-        cross_ = (f" Vistra crossed its buy level in the update of {iso_long(BOOK['as_of'])[:-5]}: its price is "
-                  f"{hu(-vs['move_pct']['k0'], 0)}% above it and {hu(vs['move_pct']['kept'], 0)}% below its walk-away level.")
+        cross_ = (f" Vistra crossed its buy level in the update of {iso_long(BOOK['as_of'])[:-5]}: the buy level is "
+                  f"{hu(-vs['move_pct']['k0'], 0)}% below its price, and the walk-away level is {hu(vs['move_pct']['kept'], 0)}% above it.")
         first_ = f" Get a dated close for Talen and Vistra, and refresh Broadcom{RSQ}s price, first."
         vst_zone = f"Vistra is a buy at {lv('vst', 'k0')} or less, "
         zone_title = "Nvidia and Micron have a zone, not one price; Vistra has one level"

@@ -4754,6 +4754,210 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The plant owners' shares rose 9-15% around the auction, most of it before the result; Vistra's price is now above its buy level and Talen's is 1% below its own (WP146; 2026-12-29)
+
+A run of the scheduled task took WORKPLAN row 159 (k) and row 160 (j) with row
+150 (d). Row 159 (k) asks for one search at each run for the closings of the
+two site-note issues in the pending list of the named-debt map. Rows 160 (j)
+and 150 (d) ask for newer share prices in the book and for the plant owners'
+prices after the 2029/30 capacity auction, whose result came on 2026-12-22. The
+call (which side limits the build) does not read these files and does not move.
+The valuation date of the check stays 2026-12-18; the buy and walk-away levels
+do not depend on the price and are the same as before, leaf by leaf.
+
+**1. The closings [F2, search text]**
+
+One search at about 11:40 UTC on 2026-12-29 found no closing statement for
+Applied Digital's Delta Forge 1 notes or for TeraWulf's Kentucky notes. It
+returned the pricing releases and law firms' notes on them, and nothing newer.
+Both issues stay in the pending list and in no total: the map keeps 22
+instruments and $164.96B (24 and $171.70B with the two issues). No credit file
+changed. No statement found is not a statement that a closing failed.
+
+**2. The prices [F2, search text; no page was opened]**
+
+Seven searches gave a newer dated price for each of the four names. The figures
+are of mixed kinds, so the table names the kind of each one.
+
+| Name | Earlier price | New price | Kind of the new figure | Move | To the last price before the result | After the result |
+|---|---|---|---|---|---|---|
+| Constellation | $243.23 (2026-12-07) | $275.06 (2026-12-28) | a quote; the page's date stamp is not certain | +13.1% | +15.4% (to $280.73 on 2026-12-22) | -2.0% |
+| Vistra | $137.04 (2026-12-09) | $148.84 (2026-12-21) | a close, one session before the result | +8.6% | +8.6% (to $148.84 on 2026-12-21) | no dated price found |
+| Talen | $378.56 (2026-12-09) | $433.97 (2026-12-23) | an intraday figure, the first session after the result | +14.6% | +11.3% (to $421.49 on 2026-12-22; implied) | +3.0% |
+| NRG | $97.08 (2026-12-09) | $109.45 (2026-12-24) | a price of the day; the search text does not name the page | +12.7% | +11.1% (to $107.82 on 2026-12-22) | +1.5% |
+
+The four prices rose 8.6-14.6% from the prices of 7 to 9 December that the
+check carried. Most of the rise came before the result. After it, the three
+names with a dated price moved -2.0% to +3.0%. So the clear at the cap itself
+moved the prices little, and we have not established what moved them before it
+[I]. For Vistra we found the close of 21 December only, one session before the
+result; the search text ties that day's move to an agreement on a nuclear
+project, which we have not checked. Talen's last price before the result is
+implied from the move of the next session.
+
+**3. What each price pays for [E]**
+
+k is the share of the capacity rent at the cap that is kept after the collar
+ends on 31 May 2030. Our rent model has k at 0.9 (P50; 0.5 to 1.5 at P10 to
+P90). The hurdle is 10% a year. The script is
+`supply/power_street/ipp_check.py`; it now has 41 checks (37 before), none
+failed, and its input has 54 sources (45 before).
+
+| Name | Return a year at k = 0 | Return a year on our P50 | k that the price pays for at 10% | Buy level (k = 0) | Move from the price to the buy level | Group in the book |
+|---|---|---|---|---|---|---|
+| Constellation | 6.1% (6.8% before) | 7.0% (7.8% before) | 4.13 (2.98 before) | $161 | -41.6% | does not clear |
+| Vistra | 9.4% (10.2% before) | 10.6% (11.4% before) | 0.47 (-0.11 before) | $139 | -6.4% | only if the rent lasts (clears before) |
+| Talen | 10.1% (11.5% before) | 12.3% (13.9% before) | -0.04 (-0.48 before) | $438 | +1.0% | clears |
+| NRG | 14.2% (16.1% before) | 15.4% (17.4% before) | -2.68 (-3.40 before) | $156 | +42.4% | clears |
+
+Vistra's price now pays for part of the rent after the collar (k 0.47): a new
+buyer earns 10% a year only if that much of the rent is kept, so Vistra leaves
+the first group of the book. Its buy level of $139 is 6.4% below the price, and
+its walk-away level of $158 is 5.9% above it. Talen's price pays for about none
+of the rent (k -0.04); its buy level of $438 is 1.0% above the price. A second
+page gives a last close of $437.54 for Talen without a clear date: at that
+price the return at k = 0 is 10.0% and the buy level is 0.2% above the price.
+For Constellation and NRG, k is not a useful reading: Constellation's price
+needs more than the cap held for good, and NRG's price clears the hurdle with
+no capacity rent after the collar.
+
+New in the output: the k that each price pays for at hurdles of 8% to 12% a
+year (block `k_by_hurdle`), with the move in k for one point of the cost of
+equity. The gap between our P10 and P90 is 1.0.
+
+| Name | 8% | 9% | 10% | 11% | 12% | Move in k for one point, around 10% |
+|---|---|---|---|---|---|---|
+| Constellation | 1.90 | 2.98 | 4.13 | 5.33 | 6.59 | 1.14 to 1.20 |
+| Vistra | -0.97 | -0.27 | 0.47 | 1.25 | 2.07 | 0.74 to 0.78 |
+| Talen | -0.76 | -0.41 | -0.04 | 0.35 | 0.77 | 0.37 to 0.39 |
+| NRG | -3.74 | -3.23 | -2.68 | -2.10 | -1.49 | 0.54 to 0.58 |
+
+**4. The book [E]**
+
+The book (`supply/power_street/book_check.py`) reads the new returns. At a 10%
+hurdle 3 names clear with no rent after our path (NRG, Siemens Energy, Talen),
+3 clear only if the rent lasts (Vistra, Nvidia, Micron) and 4 do not clear (GE
+Vernova, Broadcom, Constellation, Vertiv); the counts were 4, 2 and 4 before.
+26 pairs hold in every world (30 before). The prices of the book are from 11 to
+28 December 2026, and 6 of the ten are more than seven days old (Siemens
+Energy, Vistra, Nvidia, GE Vernova, Broadcom, Vertiv).
+
+| Hurdle a year | Clears with no rent after our path | Clears only if the rent lasts | Does not clear |
+|---|---|---|---|
+| 8% | 5 | 3 | 2 |
+| 9% | 4 | 4 | 2 |
+| 10% | 3 | 3 | 4 |
+| 11% | 1 | 3 | 6 |
+| 12% | 1 | 3 | 6 |
+
+**5. The reading [I]**
+
+The variant on the plant owners has narrowed. Before, the prices of Vistra and
+Talen both paid for about none of the rent after the collar, against 0.9 of it
+at our P50. Now only Talen's does. Its buy level is only 1.0% above the price,
+and the price is an intraday figure, so the call sits on a line. For Vistra our
+P50 still adds 1.2 points a year, but we add no new long above $139. Conviction
+stays low. What would change the reading: a dated close for Vistra at or below
+$139 or for Talen above $438; FERC's order on PJM's backstop rules (PJM asked
+for it by 29 January 2027); a filing to extend the collar; a second long
+agreement above the cap from another seller.
+
+**6. Corrections made in this package**
+
+(a) The plant-owner section, the report and the check's notes said that one
+point on the cost of equity moves k "more than our whole P10-P90". The stored
+numbers do not support that for the two names that carry the variant: the move
+is 0.74 to 0.78 for Vistra and 0.37 to 0.39 for Talen, against a gap of 1.0;
+only for Constellation is it larger (1.14 to 1.20). The sentence came from the
+notes of 2026-12-19 (WP70) and had not been tested. The check now computes and
+stores the values, and the texts give them.
+
+(b) The check of the four book charts (`docgen/book_charts_check.py`) kept a
+chart's group label when the group changed, so it would have passed a chart
+with Vistra's row under the old label. It now derives each label from the
+stored group and tests the row order and the count in each title. It reports 0
+differences on the four charts.
+
+(c) The rent tab still said that the share prices of Vistra and Talen both pay
+for about none of the rent after the collar, and that the plants are cleared
+through 2028/29. The sentence was a fixed phrase in `docgen/gen_rent_tab.py`.
+The generator now reads the stored reading of the plant-owner check, and the
+tab gives Vistra's k and the 2029/30 year.
+
+(d) Several sentences of `docgen/gen_summary_report.py` were fixed phrases that
+became false at the new prices (the groups, the name near its buy level, the
+backstop sentence written before the result). They now follow the stored
+outputs, with asserts. (e) A stored source address had been typed in a form
+that differs from the search result; it now has the search result's form.
+
+(f) A wording error of this package, found before it closed: three sentences
+first said that Vistra's price is 6% above its buy level. The stored figure is
+the move from the price to the level, so its base is the price: the buy level
+is 6.4% below the price. Measured from the level, the price is 6.9% above it.
+The sentences now say that the buy level is 6% below the price. The report
+generator now refuses a sentence of the form "the price is N% below its level"
+unless both bases give the same whole percent (helper `_lvl_base_ok`); they do
+for Talen and for Broadcom.
+
+**7. Limits**
+
+The prices are search text of mixed kinds: a quote whose date stamp is not
+certain (Constellation), a close from before the result (Vistra), an intraday
+figure (Talen) and a price of the day from a page that the search text does not
+name (NRG). The reading of the moves after the result rests on three names.
+Vistra's new group rests on a price from before the result. Talen's group rests
+on a margin of 1.0%. The other five prices of the book were not refreshed in
+this run.
+
+**8. Checks**
+
+The three scripts ran with no failed check (41, 25 and 27 checks). Levels: the
+same as in faea74b, leaf by leaf. Call table: 0 bad lines. The four tables of
+the book and the plant owners in the doc equal the report's tables cell by
+cell. Database tab against the generator: the 19 known rows. Rent tab compare:
+the same record as in WP145, and the corrected sentence equals the generator's.
+Totals scan: ok 39, rounding 24, explained 38, notsum 27, hand 0. Chart scan:
+69 charts, 40 with changed sources, 0 hits, 0 label hits, 0 values outside
+their sources; book charts: 4 charts, 0 differences; chart edge scan: 0
+findings. Edge scan: 1,279 edge shares and 242 candidate lines (1,275 and 236
+before); the 11 new lines were read and none shows a stored edge share.
+Share-move scan against faea74b: 207 moves; the 71 hits with a score of 1.5 or
+more outside the change log were read, and none is a stale share. Stale-value
+scan on the registry and the two hand-kept inputs: no stale text. Past-date
+scan for 2026-12-29: 128 candidates (113 before); the 18 new ones are dated
+statements about 22 and 28 December. Catalog: 73 assets in 431 files, 0
+problems. Report: 89 pages (88 before), phone overflow 0, console errors 0. No
+full rebuild check in this package; the weekly one is due at the next run.
+
+**9. Files**
+
+`supply/power_street/inputs/ipp_street.json` (four price blocks, nine source
+entries), `supply/power_street/inputs/book_inputs.json` (two stance texts),
+`supply/power_street/ipp_check.py` (the price moves, k by hurdle, four checks),
+`supply/power_street/out/` (the outputs of the three scripts),
+`docgen/gen_summary_report.py`, `docgen/gen_rent_tab.py`,
+`docgen/book_charts_check.py`, `docgen/charts_manifest.json`,
+`catalog/registry.json` (two entries), `catalog/out/`,
+`rebuild/out/edge_scan.*`, `rebuild/out/chart_edge.json` (date),
+`report/ai_power_vs_chips_summary.html` and `.pdf`. Doc: main (the plant-owner
+section, the three book sections with their charts and captions, the equity
+line at the top, one row of the decision table, the plant-owner item of the
+market summary, a dated paragraph, a sources entry, the 145th change log), rent
+(one sentence), supply (a dated check line), database (two rows, two gap notes,
+one count, the WP146 update).
+
+Sources (search text; the pages were not fetched):
+
+- Constellation, quote page: https://www.morningstar.com/stocks/xnas/ceg/quote
+- Constellation and the auction: https://www.tipranks.com/news/company-announcements/constellation-energy-plants-clear-2029-2030-pjm-capacity-auction
+- Constellation after the result: https://theinference.org/article/pjm-s-biggest-ever-capacity-shortfall-pays-constellation-nothing-extra-at-the-cap
+- Vistra, quote page: https://www.google.com/finance/quote/VST:NYSE?hl=fi
+- Talen after the result: https://kalkine.com/news/energy/talen-energy-nasdaqtln-stock-edges-higher-today-after-pjm-auction-clears-7827-mw-for-20292030
+- Talen's release on the auction: https://au.marketscreener.com/news/talen-energy-reports-pjm-auction-results-for-the-2029-2030-planning-year-ce7959dadb88f620
+- Talen after the result, second item: https://theinference.org/article/talen-energy-locks-965-million-at-pjm-s-price-ceiling
+- NRG, quote page (attribution inferred): https://tradingeconomics.com/nrg:us:stock
+- Vistra's close of 21 December: a price panel in search text; its address is kept in the input's source list only
+
 ### The two site-note issues still have no closing on record; Broadcom's guarantees join the credit map's exposure list (WP145; 2026-12-28)
 
 A run of the scheduled task took WORKPLAN row 159 (k) with row 161 (f). Row 159

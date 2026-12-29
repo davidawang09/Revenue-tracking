@@ -361,7 +361,20 @@ md.append("[I] Memory is the swing. Between the makers' view and an early turn o
 md.append("## What it means for a lender and for an equity book")
 md.append("[I] Rent is the cushion that pays debt and supports margins. Rank each link by how much rent it earns, how long its prices are locked, and who pays it. This ranks how long the rent lasts. It is not a valuation, and there are no price targets here. The market checks on the main tab compare this rent with what reported prices pay for: credit and the memory makers (18 December), and the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv (19 December). The other links have no such check yet.")
 sh = L['shells']['rent_path_b']['2030']
-md.append("- **Locked and still rising in the income statement:** turbine and transformer makers (order books of 4–6 years, priced in 2025–2026) and owners of existing plants in PJM (capped but cleared through 2028/29, with the collar to mid-2030). The risk is new orders after 2028, not the book in hand. GE Vernova's share price already pays for its 2030 turbine rent kept for good after 2032 (main tab, turbine makers) [E]. The share prices of Vistra and Talen pay for the PJM capacity rent to mid-2030 and about none of it after, against 0.9 of it at our P50 (main tab, plant owners) [E].")
+# WP146: the plant owners' sentence follows the stored reading of the plant-owner check, not a fixed phrase
+_IPP = json.load(open(ROOT + 'supply/power_street/out/ipp_check.json'))
+_iv, _it = _IPP['display']['companies']['vst'], _IPP['display']['companies']['tln']
+assert _IPP['result_2029_30']['date'] == '2026-12-22'      # the 2029/30 auction has cleared, so the lock runs through that year
+assert _IPP['display']['k_ours']['p50'] == 0.9              # the '0.9 of it at our P50' of the sentence
+_IPP_LAST = '2029/30'
+if _iv['k_reading'].startswith('about none') and _it['k_reading'].startswith('about none'):
+    _IPP_PAYS = "The share prices of Vistra and Talen pay for the PJM capacity rent to mid-2030 and about none of it after, against 0.9 of it at our P50"
+else:
+    assert _it['k_reading'].startswith('about none') and _iv['k_reading'].startswith('part of the rent')
+    _kv = '{:.2f}'.format(Decimal(str(_iv['k_at_10pct'])))
+    assert Decimal(_kv) == Decimal(str(_iv['k_at_10pct'])) and 0.25 <= _iv['k_at_10pct'] < 0.75
+    _IPP_PAYS = ("Talen's share price pays for the PJM capacity rent to mid-2030 and about none of it after; Vistra's pays for part of it after (k " + _kv + "), against 0.9 of it at our P50")
+md.append("- **Locked and still rising in the income statement:** turbine and transformer makers (order books of 4–6 years, priced in 2025–2026) and owners of existing plants in PJM (capped but cleared through " + _IPP_LAST + ", with the collar to mid-2030). The risk is new orders after 2028, not the book in hand. GE Vernova's share price already pays for its 2030 turbine rent kept for good after 2032 (main tab, turbine makers) [E]. " + _IPP_PAYS + " (main tab, plant owners) [E].")
 md.append("- **Rising with volume:** custom-chip partners, and TSMC, which has pricing power that it has not used. Broadcom's share price ($391.05 on 18 December) already pays for our custom-chip path with about all of its 2030 AI rent kept for good: a buyer earns 6.6–9.8% a year on our P50 (main tab, Broadcom) [E].")
 md.append("- **Contracted for one more year:** HBM. The 2027 volume and price are final. 2028 is open, and the makers plan more bits than our chip count needs. By the WS25 count the plan stays %s and %s above the need in 2029 and 2030, and rent per bit falls by %s from 2028 to 2030." % (
     pq(H25['planned_over_needed']['2029'][1]), pq(H25['planned_over_needed']['2030'][1]), pq(1 - L['memory_hbm']['spot_index_p50']['2030'] / L['memory_hbm']['spot_index_p50']['2028'])))
