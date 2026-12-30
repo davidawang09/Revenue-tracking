@@ -27,6 +27,11 @@ raw store: a guide-chart point that would read 10.0 (on the hurdle) is shown
 with two decimals from the four-decimal store, and the "about $x" sums of the
 guide chart's title are rounded to $10B from the raw crossing.
 
+The guide chart's crossing list, title and aria label follow the stored state
+(WP148, 2026-12-30): a name is on the list only when its weighted return with
+no rent after the path crosses the hurdle inside the grid. A name with no such
+crossing must be under the hurdle at every sum of the grid (an assert).
+
 Exit code 1 when a chart does not have the expected number of rows or when any
 row, point or text differs. No output file: the result is the printed lines.
 """
@@ -195,11 +200,20 @@ def guide_chart(code, G):
         built.append("{guide:%s, s:'%s', n:'%s', r:%s, t:'%s'}" % (m.group(1), m.group(2), nm[m.group(2)], r, t))
     out.append(("points", found, built, 78))
     dc = G["display"]["crossings"]
+    # WP148: a name is on the chart's crossing list only if its weighted k = 0 return crosses the hurdle inside
+    # the grid. After the price rise of late December 2026 Nvidia has no such crossing, so the list, the title
+    # and the aria label follow the stored state.
+    k0x = {s: [x for x in dc.get(s, []) if x["measure"] == "weighted k0"] for s in ("mu", "nvda", "avgo")}
+    clear = [s for s in ("mu", "nvda", "avgo") if k0x[s]]
+    miss = [s for s in ("mu", "nvda", "avgo") if not k0x[s]]
+    assert all(len(k0x[s]) == 1 and k0x[s][0]["direction"] == "rises above" for s in clear), k0x
+    hurdle = Decimal(str(G["hurdle"]))
+    for s in miss:      # no crossing means: under the hurdle at every sum of the grid
+        assert all(Decimal(str(x["names"][s]["weighted"]["k0"])) < hurdle for x in G["grid"]), s
     found = re.findall(r"\{s:'\w+', n:'\w+', guide:\d+, p:[\d.]+\}", code)
-    built = ["{s:'%s', n:'%s', guide:%d, p:%g}" % (s, nm[s], whole(dc[s][0]["guide_sum_b"]), dc[s][0]["p_pct"])
-             for s in ("mu", "nvda")]
-    assert all(dc[s][0]["measure"] == "weighted k0" for s in ("mu", "nvda"))
-    out.append(("crossings", found, built, 2))
+    built = ["{s:'%s', n:'%s', guide:%d, p:%g}" % (s, nm[s], whole(k0x[s][0]["guide_sum_b"]), k0x[s][0]["p_pct"])
+             for s in clear]
+    out.append(("crossings", found, built, len(built)))
     pts = G["display"]["points"]
     found = re.findall(r"\{year:'\d+', guide:\d+, txt:'[^']+', side:'\w+'\}", code)
     t27, t28 = whole(pts["turn_2027"]["guide_sum_b"]), whole(pts["turn_2028"]["guide_sum_b"])
@@ -213,12 +227,22 @@ def guide_chart(code, G):
              for s in ("mu", "nvda", "avgo")]
     out.append(("book labels", found, built, 3))
     raw = G["crossings"]
-    about = {s: f"{hround(Decimal(str(raw[s][0]['guide_sum_b'])) / 10) * 10:,}" for s in ("mu", "nvda")}
-    title = "Micron clears 10%% only at a guide sum of about $%sB or more; Nvidia needs about $%sB" % (
-        about["mu"], about["nvda"])
-    out.append(("title", [title if title in code else "(title not found)"], [title], 1))
+    rawk0 = lambda s: [x for x in raw[s] if x["measure"] == "weighted k0"][0]
+    about = {s: f"{hround(Decimal(str(rawk0(s)['guide_sum_b'])) / 10) * 10:,}" for s in clear}
     aria = "Micron reaches 10%% at a sum of %s billion dollars, a %g%% chance on our weights" % (
-        f"{whole(dc['mu'][0]['guide_sum_b']):,}", dc["mu"][0]["p_pct"])
+        f"{whole(k0x['mu'][0]['guide_sum_b']):,}", k0x["mu"][0]["p_pct"]) if "mu" in clear else ""
+    if clear == ["mu", "nvda"]:
+        title = "Micron clears 10%% only at a guide sum of about $%sB or more; Nvidia needs about $%sB" % (
+            about["mu"], about["nvda"])
+        aria += "; Nvidia at %s billion, a %g%% chance; Broadcom stays below 10%%." % (
+            f"{whole(k0x['nvda'][0]['guide_sum_b']):,}", k0x["nvda"][0]["p_pct"])
+    elif clear == ["mu"]:
+        title = "Micron clears 10%% only at a guide sum of about $%sB or more; Nvidia and Broadcom do not" % (
+            about["mu"])
+        aria += "; Nvidia and Broadcom stay below 10% at every sum shown."
+    else:
+        raise AssertionError("write the title and the aria label of the guide chart for this state: %s" % clear)
+    out.append(("title", [title if title in code else "(title not found)"], [title], 1))
     out.append(("aria label", [aria if aria in code else "(text not found)"], [aria], 1))
     return out
 

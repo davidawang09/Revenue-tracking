@@ -4754,6 +4754,222 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Four prices of the book are refreshed: Nvidia rose 19% and now misses 10% a year even with its rent kept; the pair Nvidia over Broadcom no longer holds in every world (WP148; 2026-12-30)
+
+A run of the scheduled task took WORKPLAN row 159 (k) and row 160 (j). Row 159
+(k) asks for one search a day for the closings of the two site-note issues in
+the pending list of the named-debt map. Row 160 (j) asks for newer share prices
+in the book: after WP146 five prices were stale (Siemens Energy, Nvidia, GE
+Vernova, Broadcom and Vertiv), and Vistra and Talen had no dated close after
+the auction result. The call (which side limits the build) does not read share
+prices and does not move. The buy and walk-away levels do not depend on the
+price and are the same as before, leaf by leaf.
+
+**1. The searches and the prices [F2, search text; no page was opened]**
+
+The run used twelve searches at about 11:40 UTC on 2026-12-30, one for the
+closings and eleven for the prices of seven names. The searches gave a newer
+dated price for four names (Nvidia, Broadcom, GE Vernova and Siemens Energy)
+and none for three (Vertiv, Vistra and Talen). Our arithmetic on the prices is
+[E].
+
+| Name | Price: before -> now | Move | Return a year at k = 0 / with the rent kept: before -> now | k that a 10% return needs: before -> now | Buy level (k = 0); move to it from the price | Walk-away level (rent kept); move to it from the price | Group in the book |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Nvidia | $119.22 (15 Dec) -> $141.83 (24 Dec; a close) | +19.0% | 8.9% / 10.8% -> 7.7% / 9.3% | 0.57 -> 1.50 | $105; -26% | $130; -9% | clears only if the rent lasts -> misses even with the rent kept |
+| Broadcom | $391.05 (18 Dec) -> $398.38 (24 Dec; a close) | +1.9% | 6.6% / 9.8% -> 6.5% / 9.7% | 1.08 -> 1.12 | $231; -42% | $380; -5% | misses even with the rent kept (no change) |
+| GE Vernova | about $744 (16 Dec; an estimate) -> $796.57 (28 Dec; a market price on one market-data page) | +7.1% (from an estimate) | 7.0% / 9.1% -> 6.7% / 8.7% | 1.50 -> 1.77 | $459; -42% | $650; -18% | misses even with the rent kept (no change) |
+| Siemens Energy | EUR 123.02 (11 Dec) -> EUR 136.84 (23 Dec; the Xetra close, one source) | +11.2% | 10.9% / 12.3% -> 10.1% / 11.3% | -0.64 -> -0.08 | EUR 139; +1% | EUR 163; +19% | clears with no rent (no change) |
+
+The levels do not move, because they do not depend on the price. The k in the
+table is the book's, at a 10% hurdle; the turbine check itself uses a 9% rate.
+The book now: NRG, Siemens Energy and Talen clear 10% a year with no rent after
+our path; Vistra and Micron clear only if the rent lasts; Nvidia, GE Vernova,
+Broadcom, Constellation and Vertiv miss even with the rent kept. Before this
+update three names cleared, three needed the rent (Nvidia with them) and four
+missed. Across hurdles of 8-12% the counts are now (clears / needs rent /
+misses): 8% 4/4/2; 9% 4/3/3; 10% 3/2/5; 11% 1/3/6; 12% 1/2/7. Pairs that hold
+in every world: 25 (26 before): Nvidia over Broadcom and Nvidia over GE Vernova
+left the list, and Talen over Nvidia joined it. Two of the ten prices are more
+than seven days old (Vistra and Vertiv; six before).
+
+**2. Nvidia: the price is above the value of our path [E]**
+
+At $141.83 the market value is $3,432B. A 10% return needs k = 1.50 (0.57
+before): a rent after 2030 of one and a half times the 2030 rent, kept for
+good. On our P50 the buyer earns 7.7% a year at k = 0 and 9.3% with the rent
+kept; weighted over the four worlds, 7.9% and 9.9%. Only one world gives more
+than 10% with the rent kept (money is ample and power arrives: 11.8%), and no
+world gives 10% with no rent after 2030 (the best is 9.0%). The buy level is
+$105 on our P50 ($110 weighted over the worlds, $95 in the worst world), and
+the walk-away level is $130: the price is 9% above it. Before this update the
+price ($119.22) sat between the two levels. What we do [I]: no position on our
+money view. No long above the zone of $95-110. No short on valuation alone: the
+edge is small, and at a 9% hurdle the walk-away level is $147, above the price,
+so the group turns on one point of the cost of equity.
+
+**3. The pair Nvidia over Broadcom is no longer a position [E]**
+
+With no rent after 2030 Nvidia still earns 1.1-1.8 points a year more than
+Broadcom in each of the four worlds. With the rent kept the gap is -0.6 to +0.8
+points: Broadcom earns more in two worlds (money caps chips and power arrives;
+money is ample and power arrives). The book check now stores, for each key pair
+that does not hold in every world, the worlds and the case in which it fails.
+
+**4. Broadcom, GE Vernova and Siemens Energy: no group moves [E]**
+
+Broadcom ($398.38): 6.5% a year at k = 0 and 9.7% with the rent kept; a 10%
+return needs k = 1.12 (1.08 before), and the price is 5% above the walk-away
+level of $380. Weighted over the four worlds, the return with the rent kept is
+9.98%; we show two decimals here, because a shown 10.0% would read as a return
+that meets the hurdle. GE Vernova ($796.57): 6.7% and 8.7%; the walk-away level
+of $650 is 18% below the price. On the turbine check's own terms (a 9% rate)
+the price is 1.52 times the value with no rent after 2030 ($525 a share) and
+pays for more than the full rent (k = 1.16 on our P50). Siemens Energy (EUR
+136.84): 10.1% and 11.3%; the price is 1% below the buy level of EUR 139, so
+this call now sits on a line, like Talen's (also 1% below its buy level). The
+pair Siemens Energy over GE Vernova still holds in every world: by 3.4 points a
+year at k = 0 and by at least 2.6 points with the rent kept.
+
+**5. Cautions and limits**
+
+All four prices are search text; no page was opened. Nvidia: the close of 24
+December, a half-day session, from one site that names a quote page as its
+source, and from a price-history page with the same close. Broadcom: the close
+of 24 December from one site (two reports). GE Vernova: a market price of 28
+December on one market-data page; we found no second source, and the figure
+before it (about $744 for 16 December) was our estimate, so the move of 7.1% is
+not a measured one. Siemens Energy: one source for the Xetra close of 23
+December; the Frankfurt exchange was closed on 24 and 25 December, and we found
+no later close. We did not research why Nvidia rose 19% between 15 and 24
+December [I]. The Street's FY2028 EPS figures in the Nvidia check are from
+before the fall of the share price, and this run did not refresh them. We found
+no newer dated close for Vertiv (16 December, an estimate), Vistra (21
+December) or Talen (23 December, intraday), so those three prices stay.
+
+One more limit, on the side means of the book [E]: the mean return of the seven
+power-side names in a world is the mean of the seven shown returns, each
+rounded to one decimal, so that a reader can check it from the table. In the
+two slow-power worlds it is 8.6% this way and 8.66% from the returns stored
+with four decimals. The doc and the report show the first form (8.6-8.8% over
+the four worlds).
+
+**6. Sentences that assumed one price state**
+
+The report's generator held fixed sentences for Nvidia, Broadcom, the turbine
+makers, the levels, the hurdle band and the guide book that were written for
+the prices of mid-December; some had a test that stops the run, and some had
+none. Each such sentence now reads the state from the stored outputs and has
+one wording for each state, with tests on the stored numbers. Four slips were
+in the report as first regenerated (the first interim commit of this update)
+and are corrected: (1) the sentence that puts Nvidia's price above its buy zone
+stood after the sentence on Vistra, where it read as Vistra's; (2) the turbine
+block said that GE Vernova's price is "full" against our path, and at k = 1.16
+it is "more than full"; (3) the conviction line said "low on each pair" with
+one chip pair left; (4) Broadcom's weighted return with the rent kept showed as
+10.0%, and the stored value is 9.98%. In the main tab of the doc a search for
+the old readings found two leftovers, both corrected: the line for equity at
+the top still gave the old price dates and "six" prices older than seven days,
+and one Nvidia point still called the price "fair against our path".
+
+**7. The charts and their check**
+
+The four charts of the book show the new prices, rows, groups and titles:
+Nvidia's row moved below Micron's, into the group that misses. In the guide
+chart, Nvidia's weighted return with no rent after 2030 no longer reaches 10%
+at any sum of the grid ($800B to $1,500B; 8.6% at the top); before, it crossed
+at about $1,405B (a 10% chance on our weights). The chart's title now says that
+Micron clears 10% only at a guide sum of about $1,240B or more and that Nvidia
+and Broadcom do not. With the rent kept, the weighted return reaches 10% at a
+sum of about $1,150B for Nvidia (a 39% chance of that sum or more) and $1,148B
+for Broadcom (40%). The check of the charts held the same one-state assumption
+(it required a crossing for Nvidia), and the chart's code assumed two
+crossings. Both now follow the stored list.
+
+Also corrected in this package: the limits line of
+`supply/power_street/nvda_check.py` held a fixed price date and now reads it
+from the input; the captions of the four book charts; and one line of the
+signposts in the main tab, which gave 29 December as the day of DOE's Federal
+Register notice on its proposed rule: DOE's page, read on 2026-12-30, still
+gives that day as the intended one, and we have not confirmed the notice [F].
+
+**8. The closings**
+
+One search on 30 December again found no closing statement for Applied
+Digital's Delta Forge 1 notes or for TeraWulf's Kentucky notes [F2]; it is the
+fifth check with no result. Both stay in the pending list and in no total: the
+map keeps 22 instruments and $164.96B (24 and $171.70B with the two issues). No
+credit file changed. No statement found is not a statement that a closing
+failed.
+
+**9. Checks**
+
+The five scripts ran with no failed check: 22 checks in the Nvidia check, 35 in
+the Broadcom check, 19 in the turbine check, 25 in the book check and 27 in the
+guide book. A second run gave the same output files byte for byte. No full
+rebuild check ran, because only leaf scripts and their inputs changed; the
+weekly checks are due again from 6 January 2027. The levels are the same leaf
+by leaf as before. The call table has 0 bad lines. The tables of the book, the
+levels, the band, the guide book, the turbine makers, Nvidia and Broadcom hold
+the same numbers as the report's tables, cell by cell. The database tab differs
+from its generator only in the 19 known rows. The rent tab's numbers give the
+same compare record as before, and its two changed sentences equal the
+generator's sentences. The totals scan finds 0 hand-typed totals. The chart
+scan read 69 charts, 40 of them with changed sources: 0 hits and 0 values
+outside their sources. The check of the four book charts reports 0 differences,
+and the chart edge scan has 0 findings. The edge scan counts 1,276 edge shares
+and 234 candidate lines (1,279 and 242 before); we read the 21 lines that match
+a share they did not match before, and none shows a stored edge share. The
+share-move scan found 580 moved values; we read the 299 hits with a score of
+1.5 or more outside the change log, and none is a stale share. The stale-value
+scan on the registry and on the hand-kept inputs found no stale text. The
+past-date scan for 30 December has 133 candidates (128 at the last run); the 8
+new ones are dated statements of 24 and 29 December and the signpost line on
+DOE's notice. The catalog holds 73 assets in 431 files with 0 problems. The
+report renders at 89 pages, with no overflow at phone width and no console
+errors.
+
+**10. Open**
+
+Dated closes for Vertiv, Vistra and Talen, and a second source for GE Vernova's
+price: row 160 (j), one search per run. The closings (row 159 (k)), once a day.
+The check of the book's links (`rebuild/book_links_check.py`) on the refreshed
+book: at the next run, alone. The Federal Register date of DOE's proposed rule:
+DOE's page, read on 30 December, still gives 29 December as the intended day of
+the notice [F]; we have not confirmed that it was published, and the signpost
+line of the main tab now says so.
+
+**11. Files**
+
+`supply/power_street/inputs/nvda_street.json`, `avgo_street.json` and
+`turbine_street.json` (four price blocks, nine source entries),
+`supply/power_street/inputs/book_inputs.json` (Nvidia's stance),
+`supply/power_street/nvda_check.py` (the limits line),
+`supply/power_street/book_check.py` (where a key pair fails),
+`supply/power_street/out/` (the outputs of the five scripts),
+`docgen/gen_summary_report.py` (state branches), `docgen/gen_rent_tab.py`,
+`docgen/book_charts_check.py`, `docgen/charts_manifest.json`,
+`catalog/registry.json` (four entries), `catalog/out/`,
+`rebuild/out/edge_scan.*`, `rebuild/out/chart_edge.json` (date),
+`report/ai_power_vs_chips_summary.html` and `.pdf`. Doc: main (the line for
+equity at the top, two rows of the position table, the three book sections and
+the guide-book section with their charts and captions, the Street section, the
+sections on the turbine makers, Nvidia and Broadcom, one signpost line, a dated
+paragraph, a sources entry, the 147th change log), rent (two sentences),
+database (four rows, their gap notes, one count, the WP148 update).
+
+Sources (search text; the pages were not fetched):
+
+- Nvidia, the close of 24 December (a scorecard page): https://fourweekmba.com/ai-nvidia-stock-nvda-2026-scorecard-down-24-percent-4-trading-days-left/
+- Nvidia, price history: https://www.macrotrends.net/stocks/charts/NVDA/nvidia/stock-price-history
+- Nvidia, a week-ahead note: https://financefeeds.com/nvidia-nvda-stock-141-saturday-week-ahead-chip-bill-deadline-january-1-bull-146-bear-134/
+- Broadcom, the close of 24 December: https://fourweekmba.com/ai-broadcom-stock-avgo-up-15-1-percent-in-2026/
+- Broadcom, the close of 22 December: https://fourweekmba.com/ai-broadcom-stock-avgo-falls-december-22/
+- GE Vernova, 21 December: https://stockstory.org/us/stocks/nyse/gev/news/why-up-down/why-ge-vernova-stock-is-down-today
+- Siemens Energy, the Xetra close of 23 December: https://www.finanznachrichten.de/nachrichten-2026-12/70463555-siemens-energy-aktie-ueber-136-euro-nachkaufen-oder-gewinne-sichern-486.htm
+- Siemens Energy, 17 December (intraday): https://goldesel.de/aktie/siemens-energy-ag/events
+- GE Vernova, the market price of 28 December: a market-data page in search text; its address is kept in the input's source list only (`px_gev_data_page`)
+- The closings: the search returned the pricing releases and earlier closings only; no new source
+
 ### Weekly checks: a yield change built from rounded yields is fixed; the on-time record holds the current values (WP147; 2026-12-29)
 
 A run of the scheduled task took the weekly checks that the status note of row

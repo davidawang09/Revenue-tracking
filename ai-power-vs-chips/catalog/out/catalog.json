@@ -3107,12 +3107,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 449049,
+   "bytes": 441907,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 83,
     "rebuild/out/raw_check.json::doc_candidates": 93,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 242
+    "rebuild/out/edge_scan.json::candidates": 234
    },
    "last_commit": "2026-12-30",
    "access_check": null
@@ -4113,7 +4113,7 @@
     "supply/power_street/inputs/turbine_street.json::signals": 8,
     "supply/power_street/inputs/turbine_street.json::gev.street": 3
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-30",
    "access_check": null
   },
   {
@@ -4223,7 +4223,7 @@
     "supply/power_street/inputs/nvda_street.json::signals": 7,
     "supply/power_street/inputs/nvda_street.json::street.fy2028_eps": 3
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-30",
    "access_check": null
   },
   {
@@ -4277,7 +4277,7 @@
     "supply/power_street/inputs/avgo_street.json::signals": 9,
     "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
    },
-   "last_commit": "2026-12-28",
+   "last_commit": "2026-12-30",
    "access_check": null
   },
   {
@@ -4398,7 +4398,7 @@
     "supply/power_street/out/book_check.json::pairs_every_world": 25,
     "supply/power_street/out/book_check.json::checks": 25
    },
-   "last_commit": "2026-12-29",
+   "last_commit": "2026-12-30",
    "access_check": null
   }
  ],
