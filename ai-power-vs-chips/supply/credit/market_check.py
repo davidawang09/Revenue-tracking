@@ -112,11 +112,12 @@ for q in M["cds"]:
     pd_ = cds_pd(q["spread_bp"], REC, T)
     cds_rows.append({**q, "pd_5y_risk_neutral": r3(pd_)})
 
-bond_rows = []
+bond_rows, YRAW = [], {}
 for b in M["bonds"]:
     s = day(b["settle"])
     ys = [ytm(b["price"], b["coupon_pct"], s, day(m)) for m in b["maturity"]]
     lo, hi = min(ys), max(ys)
+    YRAW[b["id"]] = (lo, hi)  # the unrounded yields: a change between two issues is rounded once, from these
     row = {**b, "ytm_pct": [r2(lo), r2(hi)]}
     if b.get("reported_yield_pct") is not None:
         gap = abs((lo + hi) / 2.0 - b["reported_yield_pct"])
@@ -191,8 +192,9 @@ drift = {
     "sasb_data_center_bp": SP["sasb_dc_oct"]["spread_bp"] - SP["sasb_dc_jun"]["spread_bp"],
     "sasb_premium_over_other_bp": {"2026-06": SP["sasb_dc_jun"]["spread_bp"] - 122, "2026-10-16": SP["sasb_dc_oct"]["spread_bp"] - 133},
     "apld_new_issue_ytm_pct": {k: BY[k]["ytm_pct"] for k in ("apld_cc1", "apld_cc2", "apld_cc3", "apld_df1")},
-    "apld_change_jun_to_dec_pt": [r2(BY["apld_df1"]["ytm_pct"][0] - BY["apld_cc3"]["ytm_pct"][1]),
-                                  r2(BY["apld_df1"]["ytm_pct"][1] - BY["apld_cc3"]["ytm_pct"][0])],
+    # from the unrounded yields, rounded once: the difference of two rounded yields can be 0.01 away from it
+    "apld_change_jun_to_dec_pt": [r2(YRAW["apld_df1"][0] - YRAW["apld_cc3"][1]),
+                                  r2(YRAW["apld_df1"][1] - YRAW["apld_cc3"][0])],
     "coreweave_cds_bp": {q["date"]: q["spread_bp"] for q in M["cds"] if q["obligor"] == "CoreWeave"},
     "gpu_payer_gap_bp": [SP["gpu_no_ig"]["spread_bp"][0] - SP["gpu_ig_offtaker"]["spread_bp"],
                          SP["gpu_no_ig"]["spread_bp"][1] - SP["gpu_ig_offtaker"]["spread_bp"]],
@@ -301,7 +303,7 @@ for k in ("inside_view_base", "reconciled", "caps_arrives_world", "base_rates_mi
     L.append(f"| {k} | {pct(v['2028'], 1)} | {pct(v['2029'], 1)} | {pct(v['2030'], 1)} |")
 L += ["", "## Drift over 2026 [E]", "",
       f"- Data-center SASB spread: +{drift['sasb_data_center_bp']} bp from late June to 16 October; premium over other SASB {drift['sasb_premium_over_other_bp']['2026-06']} bp, then {drift['sasb_premium_over_other_bp']['2026-10-16']} bp.",
-      f"- Applied Digital new-issue yields: " + "; ".join(f"{k} {rng(v, 2, '%')}" for k, v in drift["apld_new_issue_ytm_pct"].items()) + f"; June to December change {rng(drift['apld_change_jun_to_dec_pt'], 2, ' points')}.",
+      f"- Applied Digital new-issue yields: " + "; ".join(f"{k} {rng(v, 2, '%')}" for k, v in drift["apld_new_issue_ytm_pct"].items()) + f"; June to December change {rng(drift['apld_change_jun_to_dec_pt'], 2, ' points')} (from the unrounded yields).",
       f"- CoreWeave 5-year CDS: " + ", ".join(f"{k} {v:,} bp" for k, v in drift["coreweave_cds_bp"].items()) + ".",
       f"- GPU-backed loans, payer gap: {drift['gpu_payer_gap_bp'][0]}-{drift['gpu_payer_gap_bp'][1]} bp between no investment-grade customer and an investment-grade offtaker.",
       "", f"## The two site-note issues of December 2026 [E] (checked on {M.get('new_issues_as_of')})", "",

@@ -51,7 +51,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 ## Drift over 2026 [E]
 
 - Data-center SASB spread: +33 bp from late June to 16 October; premium over other SASB 6 bp, then 28 bp.
-- Applied Digital new-issue yields: apld_cc1 10.01-10.02%; apld_cc2 7.18-7.25%; apld_cc3 7.00%; apld_df1 9.63-9.82%; June to December change 2.63-2.82 points.
+- Applied Digital new-issue yields: apld_cc1 10.01-10.02%; apld_cc2 7.18-7.25%; apld_cc3 7.00%; apld_df1 9.63-9.82%; June to December change 2.63-2.83 points (from the unrounded yields).
 - CoreWeave 5-year CDS: 2026-06 (early) 452 bp, 2026-07 (late) 855 bp, 2026-11 (late) 1,314 bp.
 - GPU-backed loans, payer gap: 575-675 bp between no investment-grade customer and an investment-grade offtaker.
 

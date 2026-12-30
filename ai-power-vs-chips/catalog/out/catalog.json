@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 128758,
+   "bytes": 129007,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 8,
@@ -3226,7 +3226,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-29",
    "label": "F",
    "feeds": "the reading rule for the rows at on-time base rates and the break-evens (main tab, Method, Model items 9 and 10; the summary report's note on numbers)",
    "gap": "Only the scripts behind the on-time rows and the break-evens run again: the Texas-freeze cases, the NERC check, the side runs, credit and rent keep the model's own seed and links. The odds and the on-time power are read as stored (three and two decimals); only the simple break-even has a raw value. The seeds and the link settings are those of the two checks: one link at a time, and no other seed at another link.",
@@ -3245,11 +3245,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 101517,
+   "bytes": 101472,
    "record_counts": {
     "rebuild/out/ontime_check.json::rows": 16
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-30",
    "access_check": null
   },
   {
