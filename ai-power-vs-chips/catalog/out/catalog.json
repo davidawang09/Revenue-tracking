@@ -2900,7 +2900,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-30",
    "label": "F",
    "feeds": "the README run order; the stale-output fixes of WP102; the check after each workstream",
    "gap": "A child process's own reads are not traced (only the repo files named in its arguments count), and the catalog's size reads come from the registry, so a script that reads a file it opens by another route could be missed. It checks that the outputs follow the inputs, not that the inputs are right.",
@@ -2927,7 +2927,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 229199,
+   "bytes": 229234,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 131,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -3012,7 +3012,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-30",
    "label": "F",
    "feeds": "the half-up rule of every script (lib/hround.py: hround, hq, hdec, hfmt and hset); the check after a workstream that changes how a script rounds",
    "gap": "The watch sees the code of the script it runs, not code that a script reads from another file and runs (the head of the gap model in the scripts that weight its run shares); numpy's rounding is not watched (no run-order script uses it). It finds ties only: a number built from rounded parts is the raw-store check's job (raw_check).",
@@ -3039,7 +3039,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 25851,
+   "bytes": 25853,
    "record_counts": {
     "rebuild/out/tie_check.json::hits": 5
    },
@@ -3072,7 +3072,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-30",
    "label": "F",
    "feeds": "the round-once rule of WP108 and WP109 (each shown number rounded once, half-up, from its raw value); the check after a workstream that changes how a script rounds or what the doc shows",
    "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's run shares now weight its six-decimal copies (raw6) and round once (WP111). The edge-share scan reads its unit filter part by part (WP113): a key word such as gw, b, m or price drops a path, and a p_ key is a share, so p_chips_bind, a _base or _money key and p_idle_chips_gt_20_gw are read. Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read here (the chart audit's edge check reads chart data, WP113).",
@@ -3107,10 +3107,10 @@
     }
    ],
    "n_files": 7,
-   "bytes": 450919,
+   "bytes": 449049,
    "record_counts": {
-    "rebuild/out/raw_check.json::flags_by_file": 82,
-    "rebuild/out/raw_check.json::doc_candidates": 98,
+    "rebuild/out/raw_check.json::flags_by_file": 83,
+    "rebuild/out/raw_check.json::doc_candidates": 93,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 242
    },

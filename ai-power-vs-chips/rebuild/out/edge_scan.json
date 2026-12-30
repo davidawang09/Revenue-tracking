@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "about": "Stored shares on a whole-percent rounding edge (three decimals, last digit 5) and the doc lines that may show them as a whole percent (half up, or rounded down as Python's round() does on an even tie); the rule shows one more decimal (WP105, WP110). Three rules find a line: siblings (two other shares of the same object or list within 160 characters), series (three or more members of the share's series in a row, in key order) and range (a P10-P90 range of a stored list of three rising shares, with the edge member shown as a whole percent). A matcher, not a proof: read each line by hand. No doc text is copied here.",
  "docs": [
   {
    "doc": "main",
-   "lines_read": 1898,
-   "max_line": 1898
+   "lines_read": 1899,
+   "max_line": 1899
   },
   {
    "doc": "supply",
-   "lines_read": 3571,
+   "lines_read": 3573,
    "max_line": null
   },
   {
@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 503,
+   "lines_read": 505,
    "max_line": null
   },
   {
@@ -142,7 +142,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 117,
+   "line": 119,
    "matches": [
     {
      "rule": "series",
@@ -181,7 +181,7 @@
   },
   {
    "doc": "db",
-   "line": 125,
+   "line": 127,
    "matches": [
     {
      "rule": "range",
@@ -202,7 +202,7 @@
   },
   {
    "doc": "db",
-   "line": 215,
+   "line": 217,
    "matches": [
     {
      "rule": "series",
@@ -219,7 +219,7 @@
   },
   {
    "doc": "db",
-   "line": 245,
+   "line": 247,
    "matches": [
     {
      "rule": "series",
@@ -236,7 +236,7 @@
   },
   {
    "doc": "db",
-   "line": 300,
+   "line": 302,
    "matches": [
     {
      "rule": "series",
@@ -286,7 +286,7 @@
   },
   {
    "doc": "db",
-   "line": 383,
+   "line": 385,
    "matches": [
     {
      "rule": "series",
@@ -303,7 +303,7 @@
   },
   {
    "doc": "db",
-   "line": 409,
+   "line": 411,
    "matches": [
     {
      "rule": "series",
@@ -390,40 +390,6 @@
   },
   {
    "doc": "db",
-   "line": 410,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 411,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 412,
    "matches": [
     {
@@ -459,6 +425,40 @@
   {
    "doc": "db",
    "line": 414,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 415,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 416,
    "matches": [
     {
      "rule": "series",
@@ -508,40 +508,6 @@
   },
   {
    "doc": "db",
-   "line": 459,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 460,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 461,
    "matches": [
     {
@@ -560,6 +526,40 @@
   {
    "doc": "db",
    "line": 462,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 463,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 464,
    "matches": [
     {
      "rule": "series",
@@ -9015,7 +9015,7 @@
   },
   {
    "doc": "supply",
-   "line": 2614,
+   "line": 2616,
    "matches": [
     {
      "rule": "siblings",
@@ -9058,7 +9058,7 @@
   },
   {
    "doc": "supply",
-   "line": 2631,
+   "line": 2633,
    "matches": [
     {
      "rule": "series",
@@ -9086,7 +9086,7 @@
   },
   {
    "doc": "supply",
-   "line": 2633,
+   "line": 2635,
    "matches": [
     {
      "rule": "series",
@@ -9114,7 +9114,7 @@
   },
   {
    "doc": "supply",
-   "line": 2644,
+   "line": 2646,
    "matches": [
     {
      "rule": "siblings",
@@ -9133,7 +9133,7 @@
   },
   {
    "doc": "supply",
-   "line": 2646,
+   "line": 2648,
    "matches": [
     {
      "rule": "series",
@@ -9161,7 +9161,7 @@
   },
   {
    "doc": "supply",
-   "line": 2684,
+   "line": 2686,
    "matches": [
     {
      "rule": "siblings",
@@ -9219,7 +9219,7 @@
   },
   {
    "doc": "supply",
-   "line": 2689,
+   "line": 2691,
    "matches": [
     {
      "rule": "siblings",
@@ -9365,7 +9365,7 @@
   },
   {
    "doc": "supply",
-   "line": 2699,
+   "line": 2701,
    "matches": [
     {
      "rule": "series",
@@ -9382,7 +9382,7 @@
   },
   {
    "doc": "supply",
-   "line": 2776,
+   "line": 2778,
    "matches": [
     {
      "rule": "siblings",
@@ -9427,7 +9427,7 @@
   },
   {
    "doc": "supply",
-   "line": 2778,
+   "line": 2780,
    "matches": [
     {
      "rule": "siblings",
@@ -9472,109 +9472,7 @@
   },
   {
    "doc": "supply",
-   "line": 2806,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/dram/out/tool_price_check.json",
-     "path": "/memory_tax_channel/blends/held_e0/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "varies": "/2029",
-     "run": 3
-    },
-    {
-     "rule": "siblings",
-     "file": "supply/dram/out/tool_price_check.json",
-     "path": "/memory_tax_channel/blends/held_e0/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "siblings_on_line": [
-      "55",
-      "57"
-     ]
-    },
-    {
-     "rule": "series",
-     "file": "supply/dram/out/tool_price_check.json",
-     "path": "/memory_tax_channel/blends/held_e_high/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "varies": "/2029",
-     "run": 3
-    },
-    {
-     "rule": "siblings",
-     "file": "supply/dram/out/tool_price_check.json",
-     "path": "/memory_tax_channel/blends/held_e_high/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "siblings_on_line": [
-      "55",
-      "57"
-     ]
-    },
-    {
-     "rule": "series",
-     "file": "supply/hbm/out/hbm_gap_run.json",
-     "path": "/cases/plan/rules/12hi/blends/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "varies": "/2029",
-     "run": 3
-    },
-    {
-     "rule": "siblings",
-     "file": "supply/hbm/out/hbm_gap_run.json",
-     "path": "/cases/plan/rules/12hi/blends/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "siblings_on_line": [
-      "55",
-      "57"
-     ]
-    },
-    {
-     "rule": "series",
-     "file": "supply/hbm/out/hbm_gap_run.json",
-     "path": "/cases/no_wafers/rules/lever/blends/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "varies": "/2029",
-     "run": 3
-    },
-    {
-     "rule": "siblings",
-     "file": "supply/hbm/out/hbm_gap_run.json",
-     "path": "/cases/no_wafers/rules/lever/blends/reconciled/2029",
-     "stored": "0.585",
-     "whole_percent": "58%",
-     "how": "rounded down",
-     "rule_shows": "58.5%",
-     "siblings_on_line": [
-      "55",
-      "57"
-     ]
-    }
-   ]
-  },
-  {
-   "doc": "supply",
-   "line": 2807,
+   "line": 2808,
    "matches": [
     {
      "rule": "series",
@@ -9778,7 +9676,109 @@
   },
   {
    "doc": "supply",
-   "line": 2813,
+   "line": 2811,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/memory_tax_channel/blends/held_e0/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "varies": "/2029",
+     "run": 3
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/memory_tax_channel/blends/held_e0/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "siblings_on_line": [
+      "55",
+      "57"
+     ]
+    },
+    {
+     "rule": "series",
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/memory_tax_channel/blends/held_e_high/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "varies": "/2029",
+     "run": 3
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/memory_tax_channel/blends/held_e_high/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "siblings_on_line": [
+      "55",
+      "57"
+     ]
+    },
+    {
+     "rule": "series",
+     "file": "supply/hbm/out/hbm_gap_run.json",
+     "path": "/cases/plan/rules/12hi/blends/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "varies": "/2029",
+     "run": 3
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/hbm/out/hbm_gap_run.json",
+     "path": "/cases/plan/rules/12hi/blends/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "siblings_on_line": [
+      "55",
+      "57"
+     ]
+    },
+    {
+     "rule": "series",
+     "file": "supply/hbm/out/hbm_gap_run.json",
+     "path": "/cases/no_wafers/rules/lever/blends/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "varies": "/2029",
+     "run": 3
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/hbm/out/hbm_gap_run.json",
+     "path": "/cases/no_wafers/rules/lever/blends/reconciled/2029",
+     "stored": "0.585",
+     "whole_percent": "58%",
+     "how": "rounded down",
+     "rule_shows": "58.5%",
+     "siblings_on_line": [
+      "55",
+      "57"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2815,
    "matches": [
     {
      "rule": "series",
@@ -9965,7 +9965,7 @@
   },
   {
    "doc": "supply",
-   "line": 2814,
+   "line": 2816,
    "matches": [
     {
      "rule": "siblings",
@@ -10073,7 +10073,7 @@
   },
   {
    "doc": "supply",
-   "line": 2815,
+   "line": 2817,
    "matches": [
     {
      "rule": "series",
@@ -10205,7 +10205,7 @@
   },
   {
    "doc": "supply",
-   "line": 2924,
+   "line": 2926,
    "matches": [
     {
      "rule": "range",
@@ -10241,7 +10241,7 @@
   },
   {
    "doc": "supply",
-   "line": 3081,
+   "line": 3083,
    "matches": [
     {
      "rule": "series",
@@ -10258,7 +10258,7 @@
   },
   {
    "doc": "supply",
-   "line": 3100,
+   "line": 3102,
    "matches": [
     {
      "rule": "series",
@@ -10275,7 +10275,7 @@
   },
   {
    "doc": "supply",
-   "line": 3119,
+   "line": 3121,
    "matches": [
     {
      "rule": "range",
@@ -10296,7 +10296,7 @@
   },
   {
    "doc": "supply",
-   "line": 3201,
+   "line": 3203,
    "matches": [
     {
      "rule": "siblings",
@@ -10341,7 +10341,7 @@
   },
   {
    "doc": "supply",
-   "line": 3270,
+   "line": 3272,
    "matches": [
     {
      "rule": "series",
@@ -10457,7 +10457,7 @@
   },
   {
    "doc": "supply",
-   "line": 3285,
+   "line": 3287,
    "matches": [
     {
      "rule": "siblings",
@@ -10528,7 +10528,7 @@
   },
   {
    "doc": "supply",
-   "line": 3389,
+   "line": 3391,
    "matches": [
     {
      "rule": "siblings",
@@ -10547,7 +10547,7 @@
   },
   {
    "doc": "supply",
-   "line": 3449,
+   "line": 3451,
    "matches": [
     {
      "rule": "series",
@@ -10575,7 +10575,7 @@
   },
   {
    "doc": "supply",
-   "line": 3481,
+   "line": 3483,
    "matches": [
     {
      "rule": "series",
@@ -10614,7 +10614,7 @@
   },
   {
    "doc": "supply",
-   "line": 3515,
+   "line": 3517,
    "matches": [
     {
      "rule": "series",

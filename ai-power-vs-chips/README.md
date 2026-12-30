@@ -4754,6 +4754,174 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Weekly checks: a yield change built from rounded yields is fixed; the on-time record holds the current values (WP147; 2026-12-29)
+
+A run of the scheduled task took the weekly checks that the status note of row
+164 names: the rebuild check and the on-time check (due from 2026-12-29 12:00
+UTC). The work plan's rule runs the tie check and the raw-store check with
+them. Row 159 (k) was taken again. The run started at 23:39 UTC on 2026-12-29,
+and its checks ended on 2026-12-30 (UTC). No number of the call moved. One
+stored number of the credit market check moved by 0.01: the raw-store check
+found that it was built from rounded parts.
+
+**1. The four checks [E]**
+
+| Check | Commit | Run | Failed | Result |
+|---|---|---|---|---|
+| On-time check (`rebuild/ontime_check.py`) | de42a33 | 23 of 23 runs | 0 | The run on the model's own seed and links gives the five stored outputs byte for byte; each chance stays on its side of one half |
+| Rebuild check (`rebuild/rebuild_check.py`) | 726efc3 | 113 of 131 lines (18 skipped) | 0 | Fixed point after 2 passes; 0 files changed |
+| Raw-store check (`rebuild/raw_check.py`) | 726efc3 | 109 lines | 0 | 109,770 stored numbers compared; 3,717 flags in 83 files; 0 not rounded once; 2 chart numbers and 93 doc lines to read by hand |
+| Tie check (`rebuild/tie_check.py`) | 726efc3 | 109 lines | 0 | 5 tie points: 4 inside console prints, 1 kept with a written reason, 0 others |
+
+The three checks on 726efc3 ran one at a time, each on a clean worktree. The
+on-time check ran on de42a33, before the fix of point 3; the fix does not touch
+a script that it runs. A flag of the raw-store check is a stored number that
+would round another way if a text showed it with fewer decimals; it is a place
+to take care, not an error. The tie points are those of the record of
+2026-12-20: four print to the console only, and one keeps Python's rounding on
+purpose (`supply/binding_map/build_binding_map.py`, with its reason in the
+record).
+
+**2. The on-time record [E]**
+
+The record of 2026-12-20 held the on-time values of before the step of WP139.
+The new record's own column is the call table's: power switched on at on-time
+base rates is 21.1 (17.6-23.7; 19.6) GW in 2027 and 34.0 (28.5-36.7; 33.2) GW
+in 2028 (mid case, then the low and high case and the back-test). Over the 23
+runs (the model's own seed and links, ten other seeds and twelve link
+settings):
+
+| At on-time base rates, over the 23 runs | 2027 | 2028 |
+|---|---|---|
+| Power switched on, mid case, GW | 21.0-21.1 (21.1-21.2 in the record of 2026-12-20) | 33.8-34.1 (the same) |
+| Chips are the limit, mid case | 9-19% (the same) | 67-73.5% (66.5-73%) |
+| Simple break-even, GW | 25.0-25.1 (the same) | 26.8-26.9 (the same) |
+
+The largest moves from our own run: on-time power 0.09 GW on the seeds and 0.24
+GW on the links; the chances 0.2 points on the seeds and 5.7 points on the
+links (5.8 in the record of 2026-12-20); the simple break-even 0.11 GW and 0.12
+GW. Each chance stays on its side of one half, so the reading does not change:
+at on-time base rates power is the limit in 2027 and chips in 2028. The
+report's note on numbers quotes the record, so two of its ranges move (the two
+earlier values in the table). In the main tab, Method item 10 now gives
+67-73.5% for 2028. Item 9 holds as written: on the ten other seeds the power
+moves by 0.1 GW or less as shown, and with the links by 0.3 GW or less.
+
+**3. What the raw-store check found, and the fix [E]**
+
+The first raw-store check, on de42a33, listed one stored number as not rounded
+once: the high end of the June-to-December change of Applied Digital's
+new-issue yields (`supply/credit/out/market_check.json`, `drift_2026`). The
+script took the difference of two yields that were already rounded to two
+decimals: 9.82 less 7.00 is 2.82. The unrounded yields are 9.823980 and
+6.998133; their difference is 2.825847, which rounds to 2.83. The slip dates
+from WP141 (2026-12-26): the corrected closing date of the Delta Forge 1 notes
+moved the high yield from 9.83 to 9.82, and before that step both ways gave
+2.83. The WP141 section below gives 2.63-2.82 points for the change; that text
+is the record of its day and stays.
+
+`supply/credit/market_check.py` now keeps the unrounded yields and rounds the
+change once. One stored value moves (the high end, 2.82 to 2.83 points), and
+the text output says that the change comes from the unrounded yields. No other
+script reads this value, and the report does not change. The docs show the
+range to one decimal (2.6-2.8 points), which does not move. The raw-store check
+on 726efc3 lists no number as not rounded once.
+
+The check also lists 2 chart numbers and 93 doc lines to read by hand (98 lines
+in the record of 2026-12-20). Both chart numbers are other quantities than the
+flagged stores [I]. In the guide chart of the book, 3.4 is Micron's return of
+-3.4% at a guide sum of $875B (raw -3.39%), not the 3.35% that another grid of
+the same file stores at $1,150B. In the node chart of the supply tab, 66.0 is
+100 less the AI share of 34.0% at 5/4 nm in 2026, not the ratio of 0.66 that
+the 3 nm rows store. Of the doc lines, 87 are those of the record of 2026-12-20
+by content, and 6 are new: each holds the same digits for another quantity (a
+grade number, an axis tick, a maker's capacity, a source label, Virginia's GW,
+a P50 total).
+
+**4. The first run of the rebuild check [E]**
+
+The four checks first ran at the same time, on four worktrees of de42a33. The
+rebuild check then reported 1 failed line of 113: line 108
+(`supply/dram/tool_price_check.py`) ended with a kill signal after 270 seconds.
+The system log shows one process stopped at the container's memory limit, with
+about 6 GB in use. The rebuild, tie and raw-store checks ran this line at the
+same time; three copies passed the limit [I]. The line ran to its end in the
+other two checks, and the other 112 lines of the rebuild check ran with no
+error and changed no file. That record is not stored. A second run on de42a33
+was stopped at line 67, with no error to that point, because the fix of point 3
+changes a script of the run block. The run that is stored went alone, on the
+commit with the fix (726efc3). The work plan's rule now says to run these
+checks one at a time.
+
+**5. The closings, two prices and DOE's rule [F2; F for DOE's page]**
+
+One search at about 23:42 UTC on 2026-12-29 found no closing statement for
+either site-note issue. It is the fourth check with no result (2026-12-26,
+2026-12-28 and two on 2026-12-29). Both issues stay in the pending list: the
+map keeps 22 instruments and $164.96B (24 and $171.70B with the two issues)
+[E]. A search with no result is weak evidence: a company can close an issue
+with no release, and then only a filing shows it [I]. From now on the closings
+are checked once a day, and a check with no result gets a line in the work plan
+only. One search for a dated close after the auction result for Vistra and
+Talen returned only November figures that conflict; nothing was used, the book
+does not change, and row 160 (j) stays open. DOE's page on its proposed rule,
+read at about 23:50 UTC on 2026-12-29, still says that the Federal Register
+notice is intended for publication on 29 December; the date of publication is
+not confirmed, and the comment close stays at about 27 February 2027 [E].
+
+**6. Checks**
+
+The four weekly checks are in point 1. The call table has 0 bad lines, and the
+doc's tables equal the report's tables cell by cell. The database tab differs
+from its generator only in the 19 known rows. The rent tab's numbers give the
+same compare record as before. The totals scan finds 0 hand-typed totals. The
+chart scan read 69 charts, 40 of them with changed sources: 0 hits and 0 values
+outside their sources. The check of the four book charts reports 0 differences,
+the chart edge scan has 0 findings, and no chart changed. The edge scan counts
+1,279 edge shares and 242 candidate lines (the same counts as before). The
+share-move scan found 0 moved shares in the 1 changed file that it reads (the
+market check). The stale-value scan for the on-time record and the market check
+found no stale text: we read every hit on an old on-time value and on 2.82 in
+the five tabs, the registry and the outside-reports input, and each is another
+quantity or a dated text. A search for the old ranges found them only in dated
+logs. The past-date scan for 29 December has 128 candidates (128 at the last
+run). The catalog holds 73 assets in 431 files with 0 problems. The report did
+not change after the commit of the on-time record; it renders at 89 pages, with
+0 console errors and no phone overflow.
+
+**7. Files**
+
+`supply/credit/market_check.py`, `supply/credit/out/market_check.json`,
+`supply/credit/out/market_check.md`, `rebuild/out/ontime_check.json` and `.md`,
+`rebuild/out/rebuild_check.json` and `.md`, `rebuild/out/raw_check.json` and
+`.md`, `rebuild/out/tie_check.json` and `.md`, `rebuild/out/edge_scan.*`,
+`catalog/registry.json` (four dates), `catalog/out/`,
+`report/ai_power_vs_chips_summary.html` and `.pdf`, `WORKPLAN.md` (row 165, one
+sentence of the rule on the weekly checks, a status note). Doc: main (Method
+item 10, the 146th change log), supply (a dated check paragraph), database
+(four rows, the WP147 update).
+
+How to run, from `ai-power-vs-chips/`, each on a clean worktree with its own
+work folder, one at a time (the data maps are those of the README's WP102
+section):
+
+`python3 -I rebuild/ontime_check.py <work_dir> data/epoch_20261215 --jobs 2`;
+`python3 -I rebuild/rebuild_check.py rebuild/inputs/rebuild_inputs.json <work_dir> <main export.md> <data maps>`;
+`python3 -I rebuild/raw_check.py <work_dir> <data maps> --export <main export.md> --doc main=<main.md>:<line> ... --charts <dir>`;
+`python3 -I rebuild/tie_check.py <work_dir> <data maps> --export <main export.md>`.
+
+Sources (search text; the pages were not fetched, but for DOE's own page):
+
+- TeraWulf's pricing release, through Finviz: https://finviz.com/news/434473/terawulf-inc-announces-pricing-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus
+- Applied Digital's pricing, through Dealroom: https://dealroom.co/news/180114-applied-digital-prices-1-49b-of-secured-notes-for-louisiana-ai-data-cent/
+- The two issues: https://fourweekmba.com/ai-applied-digital-terawulf-line-up-6-7b-of-ai-junk-bonds/
+- https://stocktwits.com/news-articles/markets/equity/ai-data-center-builders-tap-junk-bond-market-for-nearly-7-b/cN5WMIQR9MC
+- https://futurumgroup.com/insights/terawulfs-525b-debt-raise-sets-a-new-bar-for-ai-infrastructure-finance/
+- Quote pages returned by the price search (nothing used): https://www.foxbusiness.com/quote?stockTicker=VST
+- https://www.benzinga.com/quote/TLN/charts
+- DOE's page on the proposed rule (read): https://www.energy.gov/ceser/articles/proposed-rule-securing-united-states-bulk-power-system
+- DOE's notice: https://www.energy.gov/documents/securingtheusbulk-powersystempdf
+
 ### The plant owners' shares rose 9-15% around the auction, most of it before the result; Vistra's price is now above its buy level and Talen's is 1% below its own (WP146; 2026-12-29)
 
 A run of the scheduled task took WORKPLAN row 159 (k) and row 160 (j) with row
