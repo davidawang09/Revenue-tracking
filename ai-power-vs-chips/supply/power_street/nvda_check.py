@@ -614,7 +614,8 @@ L += ["", "## Limits", "",
       "- The rent model's margin path is P50 only; the spread comes from the funded revenue (P10-P90) and the four worlds.",
       "- Cash conversion carries stock pay, capital spending and working capital; the supply commitments ($390B) would "
       "cut it further if demand falls below our path.",
-      "- The price is the close of 15 December 2026 (F2); the Street's FY2028 EPS figures are from before the fall.",
+      "- The price is the close of %s (F2); the Street's FY2028 EPS figures are from before the fall."
+      % (lambda d_: "%d %s %d" % (d_.day, d_.strftime("%B"), d_.year))(date.fromisoformat(CO["price"]["date"])),
       "- China is outside the basis of the money path and the rent model.", "",
       "Checks failed: %d" % len(failed)]
 with open(os.path.join(ROOT, "supply/power_street/out/nvda_check.md"), "w", encoding="utf-8") as f:

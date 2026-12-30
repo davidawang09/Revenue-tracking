@@ -1,6 +1,6 @@
 {
  "_about": "Hand-kept inputs for the Nvidia market check (WP71): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent (the nvidia link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-30",
  "valuation_date": "2026-12-18",
  "valuation": {
   "cost_of_equity": [
@@ -26,10 +26,12 @@
  "company": {
   "name": "Nvidia",
   "price": {
-   "central": 119.22,
-   "date": "2026-12-15",
+   "central": 141.83,
+   "date": "2026-12-24",
    "label": "F2",
-   "basis": "Close of 15 December 2026: $119.22, down 3.56% on the day and the lowest close since May 2025 (Gotrade; Wealth Professional); another report gives $119.18. Record close $239.24 on 6 October 2026, so the close is 50% below it, after 49 trading days (Stock Analysis). Closes before: $123.62 on 14 December, $127.53 on 11 December. No later close was found on 19 December."
+   "basis": "Close of 24 December 2026: $141.83, up $1.02 (0.72%) in a half-day session (FourWeekMBA, which names Yahoo Finance as its source; Macrotrends lists the same close; search text, no page opened). The shares ended 2025 at $186.50. One report gives about $140.81 for 23 December. No close after 24 December was found on 30 December. Before WP148: the close of 15 December, $119.22, which one report calls the lowest close of 2026 (Gotrade; Wealth Professional; another report gives $119.18); record close $239.24 on 6 October 2026 (Stock Analysis).",
+   "previous": {"central": 119.22, "date": "2026-12-15"},
+   "sources": ["px_nvda_fwmba_scorecard", "px_nvda_macrotrends", "px_nvda_financefeeds"]
   },
   "shares_m": {
    "value": 24200.0,
@@ -140,7 +142,7 @@
  "signals": [
   {
    "id": "price_halved",
-   "what": "Nvidia closed at $119.22 on 15 December 2026, 50% below its record close of $239.24 (6 October 2026) after 49 trading days, and the lowest close since May 2025 (Gotrade; Stock Analysis; Wealth Professional)",
+   "what": "Nvidia closed at $119.22 on 15 December 2026, 50% below its record close of $239.24 (6 October 2026) after 49 trading days, and the lowest close since May 2025 (Gotrade; Stock Analysis; Wealth Professional); by the close of 24 December 2026 it was back at $141.83 (FourWeekMBA; Macrotrends)",
    "label": "F2",
    "reading": "The price fell without a new outlook from Nvidia (its last report was on 17 November); compare the return on each path in the check."
   },
@@ -148,7 +150,7 @@
    "id": "street_eps",
    "what": "Street FY2028 EPS: $15.33 (Zacks, late August 2026); $16.65 average, range $12.27-18.78 (Yahoo Finance, date not shown); $15.68 (Motley Fool, 30 August 2026)",
    "label": "F2",
-   "reading": "At $119.22 the price is about 7-8x the Street's FY2028 EPS. The estimates are from before the fall and may be stale."
+   "reading": "The check stores the price over each estimate (pe, street_fy2028). The estimates are from before the fall of December and may be stale."
   },
   {
    "id": "q4_guide",
@@ -313,6 +315,27 @@
    "who": "247 Wall St",
    "what": "Nvidia stock is at its cheapest valuation since 2015 (29 September 2026)",
    "url": "https://247wallst.com/investing/2026/09/29/nvidia-stock-is-at-its-cheapest-valuation-since-2015/",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_fwmba_scorecard",
+   "who": "FourWeekMBA",
+   "what": "Nvidia's 2026 scorecard with four trading days left: the close of 24 December 2026 ($141.83, up $1.02) and the 2025 close ($186.50); search text",
+   "url": "https://fourweekmba.com/ai-nvidia-stock-nvda-2026-scorecard-down-24-percent-4-trading-days-left/",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_macrotrends",
+   "who": "Macrotrends",
+   "what": "Nvidia stock price history: the latest close, as of 24 December 2026, is $141.83; search text",
+   "url": "https://www.macrotrends.net/stocks/charts/NVDA/nvidia/stock-price-history",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_financefeeds",
+   "who": "FinanceFeeds",
+   "what": "Week-ahead note on Nvidia's shares at $141.83; search text",
+   "url": "https://financefeeds.com/nvidia-nvda-stock-141-saturday-week-ahead-chip-bill-deadline-january-1-bull-146-bear-134/",
    "access": "F2"
   }
  ]

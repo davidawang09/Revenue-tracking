@@ -1,6 +1,6 @@
 {
  "_about": "WP71: what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Every number here is E (computed); inputs carry their own labels in nvda_street.json.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-30",
  "valuation_date": "2026-12-18",
  "valuation": {
   "cost_of_equity": [
@@ -24,10 +24,10 @@
   "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then a perpetuity from 2031 that grows at g, plus net cash and the cash earned from 26 October to 31 December 2026 less the December dividend. Owner cash flow = (data-center revenue x operating margin + edge revenue x the normal margin) x (1 - tax) x cash conversion. Operating margin = the normal margin + the excess margin of the rent model (rent / revenue) for each year; after 2030 = the normal margin + k x the 2030 excess margin, on revenue that grows at g. k = 0: the margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. Cash conversion covers stock pay, capital spending above depreciation and working capital: Q3 FY2027 free cash flow $43.8B against non-GAAP net income of about $65B is 0.67 (a quarter of stock build and supplier prepayments); 0.75-0.95 for 2027 on (E). Tax 17%, the middle of Nvidia's FY2027 range of 16-18% (F2). Growth after 2030: 1-3%, central 2%, between our money path's own growth of Nvidia's revenue in 2029-2030 (about 1% a year: custom chips take share) and nominal GDP (E). Cost of equity 9-11% (E); the readings that need no cost of equity are the return (IRR) on each path and the parts of the price. Price band: +/-10% around the close for the grid (E)."
  },
  "company": {
-  "price": 119.22,
-  "price_date": "2026-12-15",
+  "price": 141.83,
+  "price_date": "2026-12-24",
   "shares_m": 24200.0,
-  "market_value_b": 2885.1,
+  "market_value_b": 3432.3,
   "net_cash_b": 45.03,
   "stub_cash_b": 33.67,
   "q4_margin": 0.6327
@@ -123,14 +123,14 @@
     "2029": 355.4,
     "2030": 344.7
    },
-   "irr_k0": 0.0892,
-   "irr_k1": 0.1077,
-   "k_at_hurdle": 0.568,
-   "k_reading": "part of the 2030 rent after 2030",
+   "irr_k0": 0.0767,
+   "irr_k1": 0.0927,
+   "k_at_hurdle": 1.496,
+   "k_reading": "more than the 2030 rent kept for good",
    "value_k0_b": 2549.9,
    "value_k1_b": 3139.6,
    "value_normal_b": 2279.2,
-   "steady_margin": 0.4752
+   "steady_margin": 0.6141
   },
   "money_p10": {
    "label": "our money path, funded revenue at P10",
@@ -164,14 +164,14 @@
     "2029": 281.5,
     "2030": 257.3
    },
-   "irr_k0": 0.0713,
-   "irr_k1": 0.0857,
-   "k_at_hurdle": 2.084,
+   "irr_k0": 0.0621,
+   "irr_k1": 0.0744,
+   "k_at_hurdle": 3.346,
    "k_reading": "more than the 2030 rent kept for good",
    "value_k0_b": 1980.7,
    "value_k1_b": 2414.6,
    "value_normal_b": 1763.1,
-   "steady_margin": 0.7022
+   "steady_margin": 0.8911
   },
   "money_p90": {
    "label": "our money path, funded revenue at P90",
@@ -205,14 +205,14 @@
     "2029": 446.2,
     "2030": 463.5
    },
-   "irr_k0": 0.1134,
-   "irr_k1": 0.1364,
-   "k_at_hurdle": -0.518,
+   "irr_k0": 0.0965,
+   "irr_k1": 0.1166,
+   "k_at_hurdle": 0.165,
    "k_reading": "about none of the 2030 rent after 2030",
    "value_k0_b": 3300.0,
    "value_k1_b": 4101.4,
    "value_normal_b": 2965.3,
-   "steady_margin": 0.3124
+   "steady_margin": 0.4147
   },
   "w_caps_arrives": {
    "label": "world: Money caps chips, power arrives",
@@ -246,14 +246,14 @@
     "2029": 353.2,
     "2030": 338.8
    },
-   "irr_k0": 0.088,
-   "irr_k1": 0.1063,
-   "k_at_hurdle": 0.644,
-   "k_reading": "part of the 2030 rent after 2030",
+   "irr_k0": 0.0757,
+   "irr_k1": 0.0915,
+   "k_at_hurdle": 1.586,
+   "k_reading": "more than the 2030 rent kept for good",
    "value_k0_b": 2511.0,
    "value_k1_b": 3091.7,
    "value_normal_b": 2243.2,
-   "steady_margin": 0.4869
+   "steady_margin": 0.6285
   },
   "w_ample_arrives": {
    "label": "world: Money is ample, power arrives",
@@ -287,14 +287,14 @@
     "2029": 475.5,
     "2030": 468.9
    },
-   "irr_k0": 0.1057,
-   "irr_k1": 0.1375,
-   "k_at_hurdle": -0.157,
-   "k_reading": "about none of the 2030 rent after 2030",
+   "irr_k0": 0.0897,
+   "irr_k1": 0.1176,
+   "k_at_hurdle": 0.346,
+   "k_reading": "part of the 2030 rent after 2030",
    "value_k0_b": 3055.4,
    "value_k1_b": 4143.3,
    "value_normal_b": 2671.7,
-   "steady_margin": 0.3538
+   "steady_margin": 0.4701
   },
   "w_ample_slow": {
    "label": "world: Money is ample, power is slow",
@@ -328,14 +328,14 @@
     "2029": 386.2,
     "2030": 355.5
    },
-   "irr_k0": 0.0929,
-   "irr_k1": 0.1121,
-   "k_at_hurdle": 0.356,
-   "k_reading": "part of the 2030 rent after 2030",
+   "irr_k0": 0.0795,
+   "irr_k1": 0.0961,
+   "k_at_hurdle": 1.252,
+   "k_reading": "more than the 2030 rent kept for good",
    "value_k0_b": 2667.6,
    "value_k1_b": 3278.5,
    "value_normal_b": 2373.2,
-   "steady_margin": 0.4436
+   "steady_margin": 0.5783
   },
   "w_caps_slow": {
    "label": "world: Money caps chips, power is slow",
@@ -369,14 +369,14 @@
     "2029": 326.9,
     "2030": 303.6
    },
-   "irr_k0": 0.0813,
-   "irr_k1": 0.0981,
-   "k_at_hurdle": 1.117,
-   "k_reading": "about the 2030 rent kept for good",
+   "irr_k0": 0.0702,
+   "irr_k1": 0.0846,
+   "k_at_hurdle": 2.172,
+   "k_reading": "more than the 2030 rent kept for good",
    "value_k0_b": 2305.9,
    "value_k1_b": 2824.6,
    "value_normal_b": 2050.6,
-   "steady_margin": 0.5583
+   "steady_margin": 0.7173
   },
   "outlook": {
    "label": "Nvidia's 2027 outlook held flat at the 2027 margin",
@@ -410,41 +410,41 @@
     "2029": 434.8,
     "2030": 435.1
    },
-   "irr_k0": 0.0993,
-   "irr_k1": 0.1303,
-   "k_at_hurdle": 0.02,
-   "k_reading": "about none of the 2030 rent after 2030",
+   "irr_k0": 0.0845,
+   "irr_k1": 0.1114,
+   "k_at_hurdle": 0.554,
+   "k_reading": "part of the 2030 rent after 2030",
    "value_k0_b": 2864.4,
    "value_k1_b": 3889.1,
    "value_normal_b": 2491.4,
-   "steady_margin": 0.3948
+   "steady_margin": 0.5218
   }
  },
  "worlds_irr": {
   "caps_arrives": {
    "p_world": 0.3575,
-   "irr_k0": 0.088,
-   "irr_k1": 0.1063
+   "irr_k0": 0.0757,
+   "irr_k1": 0.0915
   },
   "ample_arrives": {
    "p_world": 0.2925,
-   "irr_k0": 0.1057,
-   "irr_k1": 0.1375
+   "irr_k0": 0.0897,
+   "irr_k1": 0.1176
   },
   "ample_slow": {
    "p_world": 0.1575,
-   "irr_k0": 0.0929,
-   "irr_k1": 0.1121
+   "irr_k0": 0.0795,
+   "irr_k1": 0.0961
   },
   "caps_slow": {
    "p_world": 0.1925,
-   "irr_k0": 0.0813,
-   "irr_k1": 0.0981
+   "irr_k0": 0.0702,
+   "irr_k1": 0.0846
   }
  },
  "worlds_weighted_irr": {
-  "irr_k0": 0.0926,
-  "irr_k1": 0.1148
+  "irr_k0": 0.0793,
+  "irr_k1": 0.0985
  },
  "levels_at_hurdle": {
   "_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
@@ -517,7 +517,7 @@
  "parts_of_price_b": {
   "normal_business_b": 2279.2,
   "rent_2027_2030_b": 270.6,
-  "rent_after_2030_priced_b": 335.2
+  "rent_after_2030_priced_b": 882.4
  },
  "eps_2027": {
   "money": 12.911,
@@ -558,63 +558,63 @@
   -0.1299
  ],
  "pe": {
-  "money_2027": 9.23,
-  "outlook_2027": 7.97,
+  "money_2027": 10.99,
+  "outlook_2027": 9.48,
   "street_fy2028": [
-   7.16,
-   7.78
+   8.52,
+   9.25
   ]
  },
  "grid_money": {
   "points": 243,
-  "k_min": -1.783,
-  "k_p10": -0.7472,
-  "k_median": 0.476,
-  "k_p90": 1.7857,
-  "k_max": 3.6896,
-  "share_k_at_or_above_0": 0.6914,
-  "share_k_at_or_above_1": 0.3169,
+  "k_min": -1.2457,
+  "k_p10": 0.0213,
+  "k_median": 1.3927,
+  "k_p90": 3.0428,
+  "k_max": 5.1973,
+  "share_k_at_or_above_0": 0.9095,
+  "share_k_at_or_above_1": 0.6132,
   "irr_points": 81,
   "irr_k0": [
-   0.0579,
-   0.1357
+   0.0495,
+   0.1161
   ],
   "irr_k1": [
-   0.0739,
-   0.1563
+   0.0631,
+   0.1341
   ]
  },
  "shares_sensitivity": {
   "24000": {
-   "k": 0.528,
-   "irr_k0": 0.0899
+   "k": 1.4482,
+   "irr_k0": 0.0772
   },
   "24391": {
-   "k": 0.6071,
-   "irr_k0": 0.0886
+   "k": 1.5422,
+   "irr_k0": 0.0762
   }
  },
  "normal_sensitivity": {
   "0.34": {
    "normal": 0.34,
-   "k": 1.0469,
-   "steady_margin": 0.4968,
-   "irr_k0": 0.0802,
-   "irr_k1": 0.0992
+   "k": 1.9747,
+   "steady_margin": 0.6358,
+   "irr_k0": 0.0693,
+   "irr_k1": 0.0856
   },
   "0.39": {
    "normal": 0.39,
-   "k": 0.5685,
-   "steady_margin": 0.4752,
-   "irr_k0": 0.0892,
-   "irr_k1": 0.1077
+   "k": 1.4963,
+   "steady_margin": 0.6141,
+   "irr_k0": 0.0767,
+   "irr_k1": 0.0927
   },
   "0.47": {
    "normal": 0.47,
-   "k": -0.197,
-   "steady_margin": 0.4405,
-   "irr_k0": 0.1037,
-   "irr_k1": 0.1215
+   "k": 0.7309,
+   "steady_margin": 0.5795,
+   "irr_k0": 0.0886,
+   "irr_k1": 0.104
   }
  },
  "reading_rule_q1_fy28": {
@@ -668,7 +668,7 @@
  "signals": [
   {
    "id": "price_halved",
-   "what": "Nvidia closed at $119.22 on 15 December 2026, 50% below its record close of $239.24 (6 October 2026) after 49 trading days, and the lowest close since May 2025 (Gotrade; Stock Analysis; Wealth Professional)",
+   "what": "Nvidia closed at $119.22 on 15 December 2026, 50% below its record close of $239.24 (6 October 2026) after 49 trading days, and the lowest close since May 2025 (Gotrade; Stock Analysis; Wealth Professional); by the close of 24 December 2026 it was back at $141.83 (FourWeekMBA; Macrotrends)",
    "label": "F2",
    "reading": "The price fell without a new outlook from Nvidia (its last report was on 17 November); compare the return on each path in the check."
   },
@@ -676,7 +676,7 @@
    "id": "street_eps",
    "what": "Street FY2028 EPS: $15.33 (Zacks, late August 2026); $16.65 average, range $12.27-18.78 (Yahoo Finance, date not shown); $15.68 (Motley Fool, 30 August 2026)",
    "label": "F2",
-   "reading": "At $119.22 the price is about 7-8x the Street's FY2028 EPS. The estimates are from before the fall and may be stale."
+   "reading": "The check stores the price over each estimate (pe, street_fy2028). The estimates are from before the fall of December and may be stale."
   },
   {
    "id": "q4_guide",
@@ -710,57 +710,57 @@
   }
  ],
  "display": {
-  "price": 119.22,
-  "market_value_b": 2885.0,
+  "price": 141.83,
+  "market_value_b": 3432.0,
   "net_cash_b": 45.0,
   "stub_cash_b": 33.7,
   "irr_pct": {
    "money": {
-    "k0": 8.9,
-    "k1": 10.8
+    "k0": 7.7,
+    "k1": 9.3
    },
    "money_p10": {
-    "k0": 7.1,
-    "k1": 8.6
+    "k0": 6.2,
+    "k1": 7.4
    },
    "money_p90": {
-    "k0": 11.3,
-    "k1": 13.6
+    "k0": 9.6,
+    "k1": 11.7
    },
    "w_caps_arrives": {
-    "k0": 8.8,
-    "k1": 10.6
+    "k0": 7.6,
+    "k1": 9.1
    },
    "w_ample_arrives": {
-    "k0": 10.6,
-    "k1": 13.8
+    "k0": 9.0,
+    "k1": 11.8
    },
    "w_ample_slow": {
-    "k0": 9.3,
-    "k1": 11.2
+    "k0": 7.9,
+    "k1": 9.6
    },
    "w_caps_slow": {
-    "k0": 8.1,
-    "k1": 9.8
+    "k0": 7.0,
+    "k1": 8.5
    },
    "outlook": {
-    "k0": 9.9,
-    "k1": 13.0
+    "k0": 8.4,
+    "k1": 11.1
    }
   },
   "worlds_weighted_irr_pct": {
-   "k0": 9.3,
-   "k1": 11.5
+   "k0": 7.9,
+   "k1": 9.9
   },
   "k_at_10pct": {
-   "money": 0.57,
-   "money_p10": 2.08,
-   "money_p90": -0.52,
-   "w_caps_arrives": 0.64,
-   "w_ample_arrives": -0.16,
-   "w_ample_slow": 0.36,
-   "w_caps_slow": 1.12,
-   "outlook": 0.02
+   "money": 1.5,
+   "money_p10": 3.35,
+   "money_p90": 0.17,
+   "w_caps_arrives": 1.59,
+   "w_ample_arrives": 0.35,
+   "w_ample_slow": 1.25,
+   "w_caps_slow": 2.17,
+   "outlook": 0.55
   },
   "levels": {
    "money": {
@@ -822,9 +822,9 @@
     "k1": 106.0
    }
   },
-  "k_reading_money": "part of the 2030 rent after 2030",
+  "k_reading_money": "more than the 2030 rent kept for good",
   "steady_margin_pct": {
-   "money": 48.0
+   "money": 61.0
   },
   "margin_pct_money": {
    "2027": 63.0,
@@ -926,12 +926,12 @@
   "parts_b": {
    "normal_business_b": 2279.0,
    "rent_2027_2030_b": 271.0,
-   "rent_after_2030_priced_b": 335.0
+   "rent_after_2030_priced_b": 882.0
   },
   "parts_pct": {
-   "normal_business_b": 79.0,
-   "rent_2027_2030_b": 9.0,
-   "rent_after_2030_priced_b": 12.0
+   "normal_business_b": 66.0,
+   "rent_2027_2030_b": 8.0,
+   "rent_after_2030_priced_b": 26.0
   },
   "eps_2027": {
    "money": 12.91,
@@ -952,37 +952,37 @@
    -13.0
   ],
   "pe": {
-   "money_2027": 9.2,
-   "outlook_2027": 8.0,
+   "money_2027": 11.0,
+   "outlook_2027": 9.5,
    "street_fy2028": [
-    7.2,
-    7.8
+    8.5,
+    9.3
    ]
   },
   "grid_k": [
-   -1.78,
-   3.69
+   -1.25,
+   5.2
   ],
-  "grid_k_median": 0.48,
-  "grid_share_k_ge_0_pct": 69.0,
-  "grid_share_k_ge_1_pct": 32.0,
+  "grid_k_median": 1.39,
+  "grid_share_k_ge_0_pct": 91.0,
+  "grid_share_k_ge_1_pct": 61.0,
   "grid_irr_k0_pct": [
-   5.8,
-   13.6
+   4.9,
+   11.6
   ],
   "grid_irr_k1_pct": [
-   7.4,
-   15.6
+   6.3,
+   13.4
   ],
   "normal_k": {
-   "0.34": 1.05,
-   "0.39": 0.57,
-   "0.47": -0.2
+   "0.34": 1.97,
+   "0.39": 1.5,
+   "0.47": 0.73
   },
   "normal_irr_k0_pct": {
-   "0.34": 8.0,
-   "0.39": 8.9,
-   "0.47": 10.4
+   "0.34": 6.9,
+   "0.39": 7.7,
+   "0.47": 8.9
   },
   "rule_q1_guide_b": {
    "money_p10": 125.0,
@@ -1115,7 +1115,7 @@
   {
    "check": "the parts of the price add up to the market value",
    "ok": true,
-   "detail": 2885.124
+   "detail": 3432.286
   },
   {
    "check": "growth below the cost of equity on the whole grid",

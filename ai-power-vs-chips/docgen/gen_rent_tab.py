@@ -375,10 +375,42 @@ else:
     assert Decimal(_kv) == Decimal(str(_iv['k_at_10pct'])) and 0.25 <= _iv['k_at_10pct'] < 0.75
     _IPP_PAYS = ("Talen's share price pays for the PJM capacity rent to mid-2030 and about none of it after; Vistra's pays for part of it after (k " + _kv + "), against 0.9 of it at our P50")
 md.append("- **Locked and still rising in the income statement:** turbine and transformer makers (order books of 4–6 years, priced in 2025–2026) and owners of existing plants in PJM (capped but cleared through " + _IPP_LAST + ", with the collar to mid-2030). The risk is new orders after 2028, not the book in hand. GE Vernova's share price already pays for its 2030 turbine rent kept for good after 2032 (main tab, turbine makers) [E]. " + _IPP_PAYS + " (main tab, plant owners) [E].")
-md.append("- **Rising with volume:** custom-chip partners, and TSMC, which has pricing power that it has not used. Broadcom's share price ($391.05 on 18 December) already pays for our custom-chip path with about all of its 2030 AI rent kept for good: a buyer earns 6.6–9.8% a year on our P50 (main tab, Broadcom) [E].")
+# WP148: the Broadcom and Nvidia sentences follow the stored readings of their checks, not fixed prices and returns
+_MON = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+
+
+def _px_txt(inp_path):
+    """'$398.38 on 24 December' from a Street input's price block (the stored price and its date)."""
+    pr = json.load(open(ROOT + inp_path))['company']['price']
+    v = '{:,.2f}'.format(Decimal(str(pr['central'])))
+    assert Decimal(v.replace(',', '')) == Decimal(str(pr['central']))
+    return '$%s on %d %s' % (v, int(pr['date'][8:10]), _MON[int(pr['date'][5:7]) - 1])
+
+
+def _irr_txt(d):
+    """'6.5–9.7%' from a check's display block: the return a year on our P50 with no rent after the path and with it kept."""
+    i = d['irr_pct']['money']
+    return '{:.1f}–{:.1f}%'.format(Decimal(str(i['k0'])), Decimal(str(i['k1'])))
+
+
+_AVD = json.load(open(ROOT + 'supply/power_street/out/avgo_check.json'))['display']
+_NVC = json.load(open(ROOT + 'supply/power_street/out/nvda_check.json'))
+_NVD = _NVC['display']
+assert 0.9 <= _AVD['k_at_10pct']['money'] <= 1.25 and _AVD['irr_pct']['money']['k1'] < 10      # 'about all of its 2030 AI rent kept for good'
+md.append("- **Rising with volume:** custom-chip partners, and TSMC, which has pricing power that it has not used. Broadcom's share price (" + _px_txt('supply/power_street/inputs/avgo_street.json') + ") already pays for our custom-chip path with about all of its 2030 AI rent kept for good: a buyer earns " + _irr_txt(_AVD) + " a year on our P50 (main tab, Broadcom) [E].")
+_nk = _NVD['k_at_10pct']['money']
+if 0.4 <= _nk <= 0.65:
+    _NV_PAYS = ("already pays for this path, with about half of its 2030 rent kept after 2030: a buyer earns " + _irr_txt(_NVD) + " a year on our P50")
+else:
+    assert _nk > 1.25 and _NVD['irr_pct']['money']['k1'] < _NVC['valuation']['hurdle'] * 100 and _NVD['k_reading_money'] == 'more than the 2030 rent kept for good'
+    _nkt = '{:.2f}'.format(Decimal(str(_nk)))
+    assert Decimal(_nkt) == Decimal(str(_nk))
+    _NV_PAYS = ("pays for more than this path with its 2030 rent kept for good (k " + _nkt + "): a buyer earns " + _irr_txt(_NVD) + " a year on our P50, below the 10% cost of equity")
+    assert _NVC['valuation']['hurdle'] == 0.10
 md.append("- **Contracted for one more year:** HBM. The 2027 volume and price are final. 2028 is open, and the makers plan more bits than our chip count needs. By the WS25 count the plan stays %s and %s above the need in 2029 and 2030, and rent per bit falls by %s from 2028 to 2030." % (
     pq(H25['planned_over_needed']['2029'][1]), pq(H25['planned_over_needed']['2030'][1]), pq(1 - L['memory_hbm']['spot_index_p50']['2030'] / L['memory_hbm']['spot_index_p50']['2028'])))
-md.append("- **Largest and most exposed:** standard DRAM, NAND and Nvidia. All three are at record margins. By our count NAND turns first (2027), standard DRAM next (prices from 1Q28) and Nvidia when money binds (2028). Nvidia's share price ($119.22 on 15 December) already pays for this path, with about half of its 2030 rent kept after 2030: a buyer earns about 9–11%% a year on our P50 (main tab, Nvidia) [E]. Memory has the worst base rate: each earlier peak reversed in 4–6 quarters. The agreements slow the fall; they do not stop it, because many reset the price each year. By the WS25 count the standard-DRAM price falls by %s from the peak quarter of 2027 to the 2030 average, about the size of the 2008–2009 fall and less than the 2022–2023 fall (about 70%% from peak to trough). The price starts so far above cost that the base still earns an operating margin of about %s in 2029 (%s in the bear case)." % (
+md.append("- **Largest and most exposed:** standard DRAM, NAND and Nvidia. All three are at record margins. By our count NAND turns first (2027), standard DRAM next (prices from 1Q28) and Nvidia when money binds (2028). Nvidia's share price (%s) %s (main tab, Nvidia) [E]. Memory has the worst base rate: each earlier peak reversed in 4–6 quarters. The agreements slow the fall; they do not stop it, because many reset the price each year. By the WS25 count the standard-DRAM price falls by %s from the peak quarter of 2027 to the 2030 average, about the size of the 2008–2009 fall and less than the 2022–2023 fall (about 70%% from peak to trough). The price starts so far above cost that the base still earns an operating margin of about %s in 2029 (%s in the bear case)." % (
+    _px_txt('supply/power_street/inputs/nvda_street.json'), _NV_PAYS.replace('%', '%%') % (),
     pq(abs(S25['peak_quarter_2027_to_2030_average'][1])), pq(S25['operating_margin']['base']['2029'][1]), pq(S25['operating_margin']['bear']['2029'][1])))
 md.append("- **Already loose:** optics. Margins are three times normal while supply runs to 2.6× demand in 2028.")
 md.append("- **No rent, and debt to carry:** rack makers and neoclouds. A neocloud buys from three links that earn rent (Nvidia, landlords, plant owners) and sells at fixed prices.")

@@ -1,6 +1,6 @@
 {
  "_about": "WP68: what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Every number here is E (computed); inputs carry their own labels in turbine_street.json.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-30",
  "valuation_date": "2026-12-18",
  "valuation": {
   "discount_rate": [
@@ -116,103 +116,103 @@
  },
  "gev": {
   "name": "GE Vernova",
-  "market_value_b": 194.93,
-  "enterprise_value_central_b": 194.93,
-  "enterprise_value_less_cash_b": 180.93,
+  "market_value_b": 208.7,
+  "enterprise_value_central_b": 208.7,
+  "enterprise_value_less_cash_b": 194.7,
   "cases": {
    "ours_p50": {
-    "k": 0.938,
+    "k": 1.163,
     "value_per_share_k0": 525.0,
     "value_per_share_k1": 758.6,
-    "price": 744.0,
-    "price_over_value_k0": 1.417,
+    "price": 796.57,
+    "price_over_value_k0": 1.517,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.273,
+    "implied_steady_margin": 0.3121,
     "implied_steady_margin_by_segment": {
-     "power": 0.273
+     "power": 0.3121
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "ours_p10": {
-    "k": 1.09,
+    "k": 1.344,
     "value_per_share_k0": 517.9,
     "value_per_share_k1": 725.3,
-    "price": 744.0,
-    "price_over_value_k0": 1.436,
+    "price": 796.57,
+    "price_over_value_k0": 1.538,
     "segment": "power",
     "margin_2030": 0.2643,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2782,
+    "implied_steady_margin": 0.3174,
     "implied_steady_margin_by_segment": {
-     "power": 0.2782
+     "power": 0.3174
     },
     "rent_2030_b": 6.008,
     "normal_earnings_2030_b": 9.39
    },
    "ours_p90": {
-    "k": 0.77,
+    "k": 0.964,
     "value_per_share_k0": 535.4,
     "value_per_share_k1": 806.4,
-    "price": 744.0,
-    "price_over_value_k0": 1.39,
+    "price": 796.57,
+    "price_over_value_k0": 1.488,
     "segment": "power",
     "margin_2030": 0.3116,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2652,
+    "implied_steady_margin": 0.3044,
     "implied_steady_margin_by_segment": {
-     "power": 0.2652
+     "power": 0.3044
     },
     "rent_2030_b": 7.85,
     "normal_earnings_2030_b": 9.39
    },
    "ours_both_links": {
-    "k": 1.087,
+    "k": 1.258,
     "value_per_share_k0": 409.5,
     "value_per_share_k1": 717.1,
-    "price": 744.0,
-    "price_over_value_k0": 1.817,
+    "price": 796.57,
+    "price_over_value_k0": 1.945,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.299,
+    "implied_steady_margin": 0.3287,
     "implied_steady_margin_by_segment": {
-     "power": 0.299,
-     "electrification": 0.189
+     "power": 0.3287,
+     "electrification": 0.2045
     },
     "rent_2030_b": 8.912,
     "normal_earnings_2030_b": 6.325
    },
    "orders_stop_2028": {
-    "k": 1.31,
+    "k": 1.602,
     "value_per_share_k0": 508.3,
     "value_per_share_k1": 688.2,
-    "price": 744.0,
-    "price_over_value_k0": 1.464,
+    "price": 796.57,
+    "price_over_value_k0": 1.567,
     "segment": "power",
     "margin_2030": 0.2439,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2854,
+    "implied_steady_margin": 0.3245,
     "implied_steady_margin_by_segment": {
-     "power": 0.2854
+     "power": 0.3245
     },
     "rent_2030_b": 5.213,
     "normal_earnings_2030_b": 9.39
    },
    "company": {
-    "k": 1.665,
+    "k": 2.02,
     "value_per_share_k0": 497.9,
     "value_per_share_k1": 645.8,
-    "price": 744.0,
-    "price_over_value_k0": 1.494,
+    "price": 796.57,
+    "price_over_value_k0": 1.6,
     "segment": "power",
     "margin_2030": 0.22,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2931,
+    "implied_steady_margin": 0.3322,
     "implied_steady_margin_by_segment": {
-     "power": 0.2931
+     "power": 0.3322
     },
     "rent_2030_b": 4.282,
     "normal_earnings_2030_b": 9.39
@@ -220,97 +220,97 @@
   },
   "sensitivities": {
    "net_cash_counted": {
-    "k": 0.709,
+    "k": 0.934,
     "value_per_share_k0": 578.4,
     "value_per_share_k1": 812.0,
-    "price": 744.0,
-    "price_over_value_k0": 1.286,
+    "price": 796.57,
+    "price_over_value_k0": 1.377,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2332,
+    "implied_steady_margin": 0.2723,
     "implied_steady_margin_by_segment": {
-     "power": 0.2332
+     "power": 0.2723
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "services_tail_g5": {
-    "k": 0.073,
+    "k": 0.214,
     "value_per_share_k0": 717.1,
     "value_per_share_k1": 1088.2,
-    "price": 744.0,
-    "price_over_value_k0": 1.038,
+    "price": 796.57,
+    "price_over_value_k0": 1.111,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.1226,
+    "implied_steady_margin": 0.1472,
     "implied_steady_margin_by_segment": {
-     "power": 0.1226
+     "power": 0.1472
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "price_low": {
-    "k": 0.714,
+    "k": 1.163,
     "value_per_share_k0": 525.0,
     "value_per_share_k1": 758.6,
-    "price": 691.76,
-    "price_over_value_k0": 1.318,
+    "price": 796.57,
+    "price_over_value_k0": 1.517,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2341,
+    "implied_steady_margin": 0.3121,
     "implied_steady_margin_by_segment": {
-     "power": 0.2341
+     "power": 0.3121
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "price_high": {
-    "k": 0.938,
+    "k": 1.257,
     "value_per_share_k0": 525.0,
     "value_per_share_k1": 758.6,
-    "price": 744.0,
-    "price_over_value_k0": 1.417,
+    "price": 818.55,
+    "price_over_value_k0": 1.559,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.273,
+    "implied_steady_margin": 0.3285,
     "implied_steady_margin_by_segment": {
-     "power": 0.273
+     "power": 0.3285
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "conversion_low": {
-    "k": 1.15,
+    "k": 1.39,
     "value_per_share_k0": 492.2,
     "value_per_share_k1": 711.1,
-    "price": 744.0,
-    "price_over_value_k0": 1.512,
+    "price": 796.57,
+    "price_over_value_k0": 1.618,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.3099,
+    "implied_steady_margin": 0.3516,
     "implied_steady_margin_by_segment": {
-     "power": 0.3099
+     "power": 0.3516
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
    },
    "conversion_high": {
-    "k": 0.75,
+    "k": 0.962,
     "value_per_share_k0": 557.8,
     "value_per_share_k1": 806.0,
-    "price": 744.0,
-    "price_over_value_k0": 1.334,
+    "price": 796.57,
+    "price_over_value_k0": 1.428,
     "segment": "power",
     "margin_2030": 0.2838,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2404,
+    "implied_steady_margin": 0.2772,
     "implied_steady_margin_by_segment": {
-     "power": 0.2404
+     "power": 0.2772
     },
     "rent_2030_b": 6.766,
     "normal_earnings_2030_b": 9.39
@@ -332,17 +332,17 @@
     "normal_earnings_2030_b": 9.39
    },
    "normal_at_2024_margin": {
-    "k": 1.015,
+    "k": 1.279,
     "value_per_share_k0": 541.1,
     "value_per_share_k1": 740.9,
-    "price": 744.0,
-    "price_over_value_k0": 1.375,
+    "price": 796.57,
+    "price_over_value_k0": 1.472,
     "segment": "power",
     "margin_2030": 0.2737,
     "normal_margin": 0.125,
-    "implied_steady_margin": 0.276,
+    "implied_steady_margin": 0.3152,
     "implied_steady_margin_by_segment": {
-     "power": 0.276
+     "power": 0.3152
     },
     "rent_2030_b": 5.79,
     "normal_earnings_2030_b": 9.974,
@@ -353,20 +353,20 @@
      "2029": 0.2749,
      "2030": 0.2737
     },
-    "growth_needed_no_rent_after_lock": 0.0499
+    "growth_needed_no_rent_after_lock": 0.0531
    },
    "normal_at_2025_margin": {
-    "k": 1.193,
+    "k": 1.542,
     "value_per_share_k0": 564.6,
     "value_per_share_k1": 715.0,
-    "price": 744.0,
-    "price_over_value_k0": 1.318,
+    "price": 796.57,
+    "price_over_value_k0": 1.411,
     "segment": "power",
     "margin_2030": 0.259,
     "normal_margin": 0.147,
-    "implied_steady_margin": 0.2805,
+    "implied_steady_margin": 0.3197,
     "implied_steady_margin_by_segment": {
-     "power": 0.2805
+     "power": 0.3197
     },
     "rent_2030_b": 4.359,
     "normal_earnings_2030_b": 10.83,
@@ -377,97 +377,97 @@
      "2029": 0.2598,
      "2030": 0.259
     },
-    "growth_needed_no_rent_after_lock": 0.0473
+    "growth_needed_no_rent_after_lock": 0.0506
    }
   },
   "grid_ours_p50": {
    "points": 486,
-   "min": -0.371,
-   "p10": 0.031,
-   "median": 0.739,
-   "p90": 1.617,
-   "max": 2.39,
-   "share_at_or_above_1": 0.335
+   "min": -0.114,
+   "p10": 0.279,
+   "median": 1.086,
+   "p90": 2.019,
+   "max": 2.889,
+   "share_at_or_above_1": 0.547
   },
   "grid_company": {
    "points": 486,
-   "min": -0.469,
-   "p10": 0.178,
-   "median": 1.356,
-   "p90": 2.775,
-   "max": 4.032,
-   "share_at_or_above_1": 0.642
+   "min": -0.063,
+   "p10": 0.558,
+   "median": 1.898,
+   "p90": 3.421,
+   "max": 4.821,
+   "share_at_or_above_1": 0.796
   },
   "k_by_rate_and_growth_ours_p50": {
    "8%": {
-    "2%": 0.87,
-    "3%": 0.43,
-    "4%": 0.03,
-    "5%": -0.36
+    "2%": 1.09,
+    "3%": 0.61,
+    "4%": 0.17,
+    "5%": -0.26
    },
    "9%": {
-    "2%": 1.41,
-    "3%": 0.94,
-    "4%": 0.49,
-    "5%": 0.07
+    "2%": 1.68,
+    "3%": 1.16,
+    "4%": 0.68,
+    "5%": 0.21
    },
    "10%": {
-    "2%": 2.01,
-    "3%": 1.5,
-    "4%": 1.01,
-    "5%": 0.55
+    "2%": 2.33,
+    "3%": 1.77,
+    "4%": 1.24,
+    "5%": 0.74
    }
   },
   "growth_needed": {
    "ours_p50": {
-    "no_rent_after_lock": 0.0518,
-    "full_rent_kept": 0.0286,
-    "no_rent_after_lock_net_cash_counted": 0.0481
+    "no_rent_after_lock": 0.0549,
+    "full_rent_kept": 0.0333,
+    "no_rent_after_lock_net_cash_counted": 0.0517
    },
    "ours_both_links": {
-    "no_rent_after_lock": 0.0638,
-    "full_rent_kept": 0.0325,
-    "no_rent_after_lock_net_cash_counted": 0.0612
+    "no_rent_after_lock": 0.066,
+    "full_rent_kept": 0.0368,
+    "no_rent_after_lock_net_cash_counted": 0.0638
    },
    "company": {
-    "no_rent_after_lock": 0.0534,
-    "full_rent_kept": 0.039,
-    "no_rent_after_lock_net_cash_counted": 0.05
+    "no_rent_after_lock": 0.0562,
+    "full_rent_kept": 0.0428,
+    "no_rent_after_lock_net_cash_counted": 0.0534
    }
   },
   "irr": {
    "ours_p50": {
-    "k0": 0.0704,
-    "k1": 0.0912
+    "k0": 0.0675,
+    "k1": 0.0871
    },
    "ours_p10": {
-    "k0": 0.07,
-    "k1": 0.0885
+    "k0": 0.0671,
+    "k1": 0.0846
    },
    "ours_p90": {
-    "k0": 0.0711,
-    "k1": 0.095
+    "k0": 0.0681,
+    "k1": 0.0907
    },
    "ours_both_links": {
-    "k0": 0.0588,
-    "k1": 0.0878
+    "k0": 0.0566,
+    "k1": 0.084
    },
    "orders_stop_2028": {
-    "k0": 0.0694,
-    "k1": 0.0855
+    "k0": 0.0666,
+    "k1": 0.0818
    },
    "company": {
-    "k0": 0.0688,
-    "k1": 0.0821
+    "k0": 0.066,
+    "k1": 0.0786
    }
   },
   "k_at_10pct": {
-   "ours_p50": 1.495,
-   "ours_p10": 1.724,
-   "ours_p90": 1.243,
-   "ours_both_links": 1.517,
-   "orders_stop_2028": 2.051,
-   "company": 2.58
+   "ours_p50": 1.771,
+   "ours_p10": 2.035,
+   "ours_p90": 1.481,
+   "ours_both_links": 1.726,
+   "orders_stop_2028": 2.409,
+   "company": 3.017
   },
   "levels_at_hurdle": {
    "ours_p50": {
@@ -701,103 +701,103 @@
  },
  "siemens_energy": {
   "name": "Siemens Energy",
-  "market_value_b": 103.95,
-  "enterprise_value_central_b": 103.95,
-  "enterprise_value_less_cash_b": 95.95,
+  "market_value_b": 115.63,
+  "enterprise_value_central_b": 115.63,
+  "enterprise_value_less_cash_b": 107.63,
   "cases": {
    "ours_p50": {
-    "k": -1.249,
+    "k": -0.792,
     "value_per_share_k0": 160.8,
     "value_per_share_k1": 191.0,
-    "price": 123.02,
-    "price_over_value_k0": 0.765,
+    "price": 136.84,
+    "price_over_value_k0": 0.851,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0336,
+    "implied_steady_margin": 0.0153,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0336
+     "gas_services": 0.0153
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "ours_p10": {
-    "k": -1.374,
+    "k": -0.859,
     "value_per_share_k0": 159.9,
     "value_per_share_k1": 186.7,
-    "price": 123.02,
-    "price_over_value_k0": 0.769,
+    "price": 136.84,
+    "price_over_value_k0": 0.856,
     "segment": "gas_services",
     "margin_2030": 0.195,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0305,
+    "implied_steady_margin": 0.0184,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0305
+     "gas_services": 0.0184
     },
     "rent_2030_b": 2.619,
     "normal_earnings_2030_b": 11.062
    },
    "ours_p90": {
-    "k": -1.114,
+    "k": -0.72,
     "value_per_share_k0": 162.1,
     "value_per_share_k1": 197.2,
-    "price": 123.02,
-    "price_over_value_k0": 0.759,
+    "price": 136.84,
+    "price_over_value_k0": 0.844,
     "segment": "gas_services",
     "margin_2030": 0.2241,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0383,
+    "implied_steady_margin": 0.0106,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0383
+     "gas_services": 0.0106
     },
     "rent_2030_b": 3.421,
     "normal_earnings_2030_b": 11.062
    },
    "ours_both_links": {
-    "k": -0.03,
+    "k": 0.233,
     "value_per_share_k0": 124.6,
     "value_per_share_k1": 177.0,
-    "price": 123.02,
-    "price_over_value_k0": 0.987,
+    "price": 136.84,
+    "price_over_value_k0": 1.098,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": 0.0968,
+    "implied_steady_margin": 0.125,
     "implied_steady_margin_by_segment": {
-     "gas_services": 0.0968,
-     "grid_technologies": 0.0771
+     "gas_services": 0.125,
+     "grid_technologies": 0.1021
     },
     "rent_2030_b": 5.11,
     "normal_earnings_2030_b": 7.859
    },
    "orders_stop_2028": {
-    "k": -1.533,
+    "k": -0.939,
     "value_per_share_k0": 158.7,
     "value_per_share_k1": 182.0,
-    "price": 123.02,
-    "price_over_value_k0": 0.775,
+    "price": 136.84,
+    "price_over_value_k0": 0.862,
     "segment": "gas_services",
     "margin_2030": 0.1824,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0263,
+    "implied_steady_margin": 0.0226,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0263
+     "gas_services": 0.0226
     },
     "rent_2030_b": 2.272,
     "normal_earnings_2030_b": 11.062
    },
    "company": {
-    "k": -0.961,
+    "k": -0.635,
     "value_per_share_k0": 163.8,
     "value_per_share_k1": 206.2,
-    "price": 123.02,
-    "price_over_value_k0": 0.751,
+    "price": 136.84,
+    "price_over_value_k0": 0.836,
     "segment": "gas_services",
     "margin_2030": 0.25,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0442,
+    "implied_steady_margin": 0.0047,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0442
+     "gas_services": 0.0047
     },
     "rent_2030_b": 4.136,
     "normal_earnings_2030_b": 11.062
@@ -805,97 +805,97 @@
   },
   "sensitivities": {
    "net_cash_counted": {
-    "k": -1.563,
+    "k": -1.105,
     "value_per_share_k0": 170.3,
     "value_per_share_k1": 200.5,
-    "price": 123.02,
-    "price_over_value_k0": 0.723,
+    "price": 136.84,
+    "price_over_value_k0": 0.804,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0671,
+    "implied_steady_margin": -0.0182,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0671
+     "gas_services": -0.0182
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "services_tail_g5": {
-    "k": -2.185,
+    "k": -1.897,
     "value_per_share_k0": 228.0,
     "value_per_share_k1": 276.0,
-    "price": 123.02,
-    "price_over_value_k0": 0.54,
+    "price": 136.84,
+    "price_over_value_k0": 0.6,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.1337,
+    "implied_steady_margin": -0.1029,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.1337
+     "gas_services": -0.1029
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "price_low": {
-    "k": -1.249,
+    "k": -0.987,
     "value_per_share_k0": 160.8,
     "value_per_share_k1": 191.0,
-    "price": 123.02,
-    "price_over_value_k0": 0.765,
+    "price": 130.94,
+    "price_over_value_k0": 0.814,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0336,
+    "implied_steady_margin": -0.0056,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0336
+     "gas_services": -0.0056
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "price_high": {
-    "k": -1.061,
+    "k": -0.792,
     "value_per_share_k0": 160.8,
     "value_per_share_k1": 191.0,
-    "price": 128.7,
-    "price_over_value_k0": 0.8,
+    "price": 136.84,
+    "price_over_value_k0": 0.851,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0135,
+    "implied_steady_margin": 0.0153,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0135
+     "gas_services": 0.0153
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "conversion_low": {
-    "k": -0.959,
+    "k": -0.469,
     "value_per_share_k0": 150.1,
     "value_per_share_k1": 178.3,
-    "price": 123.02,
-    "price_over_value_k0": 0.82,
+    "price": 136.84,
+    "price_over_value_k0": 0.912,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0025,
+    "implied_steady_margin": 0.0499,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0025
+     "gas_services": 0.0499
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
    },
    "conversion_high": {
-    "k": -1.504,
+    "k": -1.075,
     "value_per_share_k0": 171.5,
     "value_per_share_k1": 203.7,
-    "price": 123.02,
-    "price_over_value_k0": 0.717,
+    "price": 136.84,
+    "price_over_value_k0": 0.798,
     "segment": "gas_services",
     "margin_2030": 0.207,
     "normal_margin": 0.1,
-    "implied_steady_margin": -0.0608,
+    "implied_steady_margin": -0.015,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0608
+     "gas_services": -0.015
     },
     "rent_2030_b": 2.949,
     "normal_earnings_2030_b": 11.062
@@ -917,17 +917,17 @@
     "normal_earnings_2030_b": 11.062
    },
    "normal_at_fy2025_margin": {
-    "k": -2.777,
+    "k": -1.916,
     "value_per_share_k0": 167.6,
     "value_per_share_k1": 183.7,
-    "price": 123.02,
-    "price_over_value_k0": 0.734,
+    "price": 136.84,
+    "price_over_value_k0": 0.816,
     "segment": "gas_services",
     "margin_2030": 0.1868,
     "normal_margin": 0.13,
-    "implied_steady_margin": -0.0278,
+    "implied_steady_margin": 0.0211,
     "implied_steady_margin_by_segment": {
-     "gas_services": -0.0278
+     "gas_services": 0.0211
     },
     "rent_2030_b": 1.567,
     "normal_earnings_2030_b": 11.889,
@@ -938,97 +938,97 @@
      "2029": 0.1873,
      "2030": 0.1868
     },
-    "growth_needed_no_rent_after_lock": 0.0032
+    "growth_needed_no_rent_after_lock": 0.0138
    }
   },
   "grid_ours_p50": {
    "points": 486,
-   "min": -2.625,
-   "p10": -2.177,
-   "median": -1.362,
-   "p90": -0.387,
-   "max": 0.758,
-   "share_at_or_above_1": 0.0
+   "min": -2.477,
+   "p10": -1.945,
+   "median": -1.018,
+   "p90": 0.055,
+   "max": 1.182,
+   "share_at_or_above_1": 0.008
   },
   "grid_company": {
    "points": 486,
-   "min": -1.917,
-   "p10": -1.608,
-   "median": -1.041,
-   "p90": -0.36,
-   "max": 0.442,
+   "min": -1.811,
+   "p10": -1.432,
+   "median": -0.796,
+   "p90": -0.046,
+   "max": 0.744,
    "share_at_or_above_1": 0.0
   },
   "k_by_rate_and_growth_ours_p50": {
    "8%": {
-    "2%": -1.33,
-    "3%": -1.8,
-    "4%": -2.24,
-    "5%": -2.65
+    "2%": -0.89,
+    "3%": -1.44,
+    "4%": -1.96,
+    "5%": -2.45
    },
    "9%": {
-    "2%": -0.74,
-    "3%": -1.25,
-    "4%": -1.73,
-    "5%": -2.19
+    "2%": -0.19,
+    "3%": -0.79,
+    "4%": -1.36,
+    "5%": -1.9
    },
    "10%": {
-    "2%": -0.08,
-    "3%": -0.64,
-    "4%": -1.16,
-    "5%": -1.66
+    "2%": 0.58,
+    "3%": -0.08,
+    "4%": -0.7,
+    "5%": -1.28
    }
   },
   "growth_needed": {
    "ours_p50": {
-    "no_rent_after_lock": 0.0065,
-    "full_rent_kept": -0.0101,
-    "no_rent_after_lock_net_cash_counted": -0.0025
+    "no_rent_after_lock": 0.017,
+    "full_rent_kept": 0.0019,
+    "no_rent_after_lock_net_cash_counted": 0.0101
    },
    "ours_both_links": {
-    "no_rent_after_lock": 0.029,
-    "full_rent_kept": -0.0015,
-    "no_rent_after_lock_net_cash_counted": 0.0221
+    "no_rent_after_lock": 0.0368,
+    "full_rent_kept": 0.0094,
+    "no_rent_after_lock_net_cash_counted": 0.0317
    },
    "company": {
-    "no_rent_after_lock": 0.0039,
-    "full_rent_kept": -0.0195,
-    "no_rent_after_lock_net_cash_counted": -0.0058
+    "no_rent_after_lock": 0.015,
+    "full_rent_kept": -0.0063,
+    "no_rent_after_lock_net_cash_counted": 0.0077
    }
   },
   "irr": {
    "ours_p50": {
-    "k0": 0.1094,
-    "k1": 0.1226
+    "k0": 0.101,
+    "k1": 0.1134
    },
    "ours_p10": {
-    "k0": 0.1088,
-    "k1": 0.1206
+    "k0": 0.1005,
+    "k1": 0.1116
    },
    "ours_p90": {
-    "k0": 0.1102,
-    "k1": 0.1255
-   },
-   "ours_both_links": {
-    "k0": 0.0909,
+    "k0": 0.1017,
     "k1": 0.116
    },
+   "ours_both_links": {
+    "k0": 0.084,
+    "k1": 0.1074
+   },
    "orders_stop_2028": {
-    "k0": 0.1081,
-    "k1": 0.1184
+    "k0": 0.0999,
+    "k1": 0.1095
    },
    "company": {
-    "k0": 0.1113,
-    "k1": 0.1296
+    "k0": 0.1026,
+    "k1": 0.1197
    }
   },
   "k_at_10pct": {
-   "ours_p50": -0.636,
-   "ours_p10": -0.677,
-   "ours_p90": -0.592,
-   "ours_both_links": 0.336,
-   "orders_stop_2028": -0.72,
-   "company": -0.537
+   "ours_p50": -0.076,
+   "ours_p10": -0.047,
+   "ours_p90": -0.11,
+   "ours_both_links": 0.659,
+   "orders_stop_2028": 0.007,
+   "company": -0.138
   },
   "levels_at_hurdle": {
    "ours_p50": {
@@ -1263,21 +1263,21 @@
  "multiples": {
   "gev": {
    "pe_on_street_eps": {
-    "2026 (Barchart 14.99)": 49.6,
-    "2027 (Barchart 24.38)": 30.5,
-    "2027 (Erste 24.02)": 31.0
+    "2026 (Barchart 14.99)": 53.1,
+    "2027 (Barchart 24.38)": 32.7,
+    "2027 (Erste 24.02)": 33.2
    },
-   "ev_ebitda_street_2027": 20.8,
-   "ev_ebitda_company_outlook_2028": 17.4,
+   "ev_ebitda_street_2027": 22.2,
+   "ev_ebitda_company_outlook_2028": 18.6,
    "ev_ebitda_company_case": {
-    "2027": 22.0,
-    "2028": 17.1,
-    "2030": 14.3
+    "2027": 23.6,
+    "2028": 18.3,
+    "2030": 15.3
    },
    "ev_ebitda_ours_p50": {
-    "2027": 20.2,
-    "2028": 15.3,
-    "2030": 12.1
+    "2027": 21.6,
+    "2028": 16.3,
+    "2030": 12.9
    },
    "ebitda_b": {
     "street_2027": 9.386,
@@ -1295,16 +1295,16 @@
    }
   },
   "se": {
-   "pe_on_fy2027_net_income_guide": 20.8,
+   "pe_on_fy2027_net_income_guide": 23.1,
    "ev_profit_company_case": {
-    "2027": 13.6,
-    "2028": 10.7,
-    "2030": 6.8
+    "2027": 15.2,
+    "2028": 11.9,
+    "2030": 7.6
    },
    "ev_profit_ours_p50": {
-    "2027": 14.0,
-    "2028": 11.1,
-    "2030": 7.4
+    "2027": 15.6,
+    "2028": 12.3,
+    "2030": 8.3
    },
    "profit_b": {
     "company_case": {
@@ -1353,20 +1353,20 @@
    "2030": 11.17
   },
   "company_outlook_pass_through": 0.521,
-  "k_at_2025_pace": 0.96,
+  "k_at_2025_pace": 1.186,
   "rows": {
    "5": {
-    "k": 1.265,
+    "k": 1.548,
     "value_per_share_k0": 508.4,
     "value_per_share_k1": 694.6,
-    "price": 744.0,
-    "price_over_value_k0": 1.463,
+    "price": 796.57,
+    "price_over_value_k0": 1.567,
     "segment": "power",
     "margin_2030": 0.2486,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2853,
+    "implied_steady_margin": 0.3244,
     "implied_steady_margin_by_segment": {
-     "power": 0.2853
+     "power": 0.3244
     },
     "rent_2030_b": 5.394,
     "normal_earnings_2030_b": 9.39,
@@ -1384,20 +1384,20 @@
      "2029": 13.572,
      "2030": 14.784
     },
-    "growth_needed_no_rent_after_lock": 0.0528
+    "growth_needed_no_rent_after_lock": 0.0557
    },
    "11": {
-    "k": 0.96,
+    "k": 1.186,
     "value_per_share_k0": 521.0,
     "value_per_share_k1": 753.3,
-    "price": 744.0,
-    "price_over_value_k0": 1.428,
+    "price": 796.57,
+    "price_over_value_k0": 1.529,
     "segment": "power",
     "margin_2030": 0.2828,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2759,
+    "implied_steady_margin": 0.3151,
     "implied_steady_margin_by_segment": {
-     "power": 0.2759
+     "power": 0.3151
     },
     "rent_2030_b": 6.728,
     "normal_earnings_2030_b": 9.39,
@@ -1415,20 +1415,20 @@
      "2029": 14.761,
      "2030": 16.118
     },
-    "growth_needed_no_rent_after_lock": 0.052
+    "growth_needed_no_rent_after_lock": 0.0551
    },
    "15": {
-    "k": 0.816,
+    "k": 1.016,
     "value_per_share_k0": 529.4,
     "value_per_share_k1": 792.4,
-    "price": 744.0,
-    "price_over_value_k0": 1.405,
+    "price": 796.57,
+    "price_over_value_k0": 1.505,
     "segment": "power",
     "margin_2030": 0.3057,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2697,
+    "implied_steady_margin": 0.3088,
     "implied_steady_margin_by_segment": {
-     "power": 0.2697
+     "power": 0.3088
     },
     "rent_2030_b": 7.618,
     "normal_earnings_2030_b": 9.39,
@@ -1446,20 +1446,20 @@
      "2029": 15.554,
      "2030": 17.007
     },
-    "growth_needed_no_rent_after_lock": 0.0515
+    "growth_needed_no_rent_after_lock": 0.0546
    },
    "20": {
-    "k": 0.677,
+    "k": 0.852,
     "value_per_share_k0": 539.9,
     "value_per_share_k1": 841.2,
-    "price": 744.0,
-    "price_over_value_k0": 1.378,
+    "price": 796.57,
+    "price_over_value_k0": 1.475,
     "segment": "power",
     "margin_2030": 0.3342,
     "normal_margin": 0.11,
-    "implied_steady_margin": 0.2619,
+    "implied_steady_margin": 0.301,
     "implied_steady_margin_by_segment": {
-     "power": 0.2619
+     "power": 0.301
     },
     "rent_2030_b": 8.729,
     "normal_earnings_2030_b": 9.39,
@@ -1477,7 +1477,7 @@
      "2029": 16.545,
      "2030": 18.119
     },
-    "growth_needed_no_rent_after_lock": 0.0508
+    "growth_needed_no_rent_after_lock": 0.054
    }
   },
   "basis": "WP69 reading rule for the January 2027 call. X = the 2026 change in the average estimated contribution margin of Power's equipment backlog, in points (2025: +11, F). Power margin = the company's path (22% from 2028, set in January 2026 with the 2025 change known) + equipment share x weight x X, with services margins and the fixed-cost ratio held. Equipment share = 1 - services / Power revenue on the path; services grow 5% a year from FY2025's $13.08B (first nine months of 2026: +4.7%, F). Weight of the 2026 change in each year's shipments: 0 in 2027 ('isn't for 27 fulfillment', F, 3 December), 0.5 in 2028, 1 in 2029-2030 (E). A 2027 change is left at 0. Check: the company's own 2028 outlook implies a pass-through of (22% - 14.7%) / (3 + 11 points), about the 2028 equipment share."
@@ -1543,7 +1543,7 @@
   },
   {
    "id": "prices_fell",
-   "what": "Both shares fell about a third from their 2026 records (GE Vernova -37% from 30 June to 16 December; Siemens Energy -34% from 24 April to 11 December), on doubts about data-center financing and a buyer's charge on power equipment",
+   "what": "Both shares fell about a third from their 2026 records (GE Vernova -37% from 30 June to 16 December; Siemens Energy -34% from 24 April to 11 December), on doubts about data-center financing and a buyer's charge on power equipment; both have risen since (the price entries hold the figures of 28 and 23 December)",
    "label": "F2",
    "against": "worlds",
    "reading": "The market's fear is our 'money caps chips' worlds (55% of the reconciled weight: 36% with power arriving, 19% with power slow). In our map it reaches turbine earnings after the order book, through new-order prices, not before.",
@@ -1554,12 +1554,12 @@
   "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
   "gev": {
    "k": {
-    "ours_p50": 0.94,
-    "ours_p10": 1.09,
-    "ours_p90": 0.77,
-    "ours_both_links": 1.09,
-    "orders_stop_2028": 1.31,
-    "company": 1.66
+    "ours_p50": 1.16,
+    "ours_p10": 1.34,
+    "ours_p90": 0.96,
+    "ours_both_links": 1.26,
+    "orders_stop_2028": 1.6,
+    "company": 2.02
    },
    "value_per_share_k0": {
     "ours_p50": 525.0,
@@ -1578,75 +1578,75 @@
     "company": 646.0
    },
    "price_over_value_k0": {
-    "ours_p50": 1.42,
-    "ours_p10": 1.44,
-    "ours_p90": 1.39,
-    "ours_both_links": 1.82,
-    "orders_stop_2028": 1.46,
-    "company": 1.49
+    "ours_p50": 1.52,
+    "ours_p10": 1.54,
+    "ours_p90": 1.49,
+    "ours_both_links": 1.95,
+    "orders_stop_2028": 1.57,
+    "company": 1.6
    },
    "steady_margin_pct": {
-    "ours_p50": 27.3,
-    "ours_p10": 27.8,
-    "ours_p90": 26.5,
-    "ours_both_links": 29.9,
-    "orders_stop_2028": 28.5,
-    "company": 29.3
+    "ours_p50": 31.2,
+    "ours_p10": 31.7,
+    "ours_p90": 30.4,
+    "ours_both_links": 32.9,
+    "orders_stop_2028": 32.5,
+    "company": 33.2
    },
    "steady_margin_pct_six_cases": [
-    26.5,
-    29.9
+    30.4,
+    33.2
    ],
    "steady_margin_pct_whole": {
-    "ours_p50": 27.0,
-    "ours_p10": 28.0,
-    "ours_p90": 27.0,
-    "ours_both_links": 30.0,
-    "orders_stop_2028": 29.0,
-    "company": 29.0
+    "ours_p50": 31.0,
+    "ours_p10": 32.0,
+    "ours_p90": 30.0,
+    "ours_both_links": 33.0,
+    "orders_stop_2028": 32.0,
+    "company": 33.0
    },
    "sensitivity_k": {
-    "net_cash_counted": 0.71,
-    "services_tail_g5": 0.07,
-    "price_low": 0.71,
-    "price_high": 0.94,
-    "conversion_low": 1.15,
-    "conversion_high": 0.75,
+    "net_cash_counted": 0.93,
+    "services_tail_g5": 0.21,
+    "price_low": 1.16,
+    "price_high": 1.26,
+    "conversion_low": 1.39,
+    "conversion_high": 0.96,
     "record_price_on_todays_path": 2.78,
-    "normal_at_2024_margin": 1.02,
-    "normal_at_2025_margin": 1.19
+    "normal_at_2024_margin": 1.28,
+    "normal_at_2025_margin": 1.54
    },
    "sensitivity_steady_margin_pct": {
-    "net_cash_counted": 23.3,
-    "services_tail_g5": 12.3,
-    "price_low": 23.4,
-    "price_high": 27.3,
-    "conversion_low": 31.0,
-    "conversion_high": 24.0,
+    "net_cash_counted": 27.2,
+    "services_tail_g5": 14.7,
+    "price_low": 31.2,
+    "price_high": 32.8,
+    "conversion_low": 35.2,
+    "conversion_high": 27.7,
     "record_price_on_todays_path": 59.4,
-    "normal_at_2024_margin": 27.6,
-    "normal_at_2025_margin": 28.1
+    "normal_at_2024_margin": 31.5,
+    "normal_at_2025_margin": 32.0
    },
    "growth_no_rent_pct": {
-    "ours_p50": 5.2,
-    "ours_both_links": 6.4,
-    "company": 5.3
+    "ours_p50": 5.5,
+    "ours_both_links": 6.6,
+    "company": 5.6
    },
    "growth_full_rent_pct": {
-    "ours_p50": 2.9,
-    "ours_both_links": 3.2,
-    "company": 3.9
+    "ours_p50": 3.3,
+    "ours_both_links": 3.7,
+    "company": 4.3
    },
    "k_range_rates_8_10_growth_2_4": [
-    0.03,
-    2.01
+    0.17,
+    2.33
    ],
    "k_range_rates_8_10_growth_3_4": [
-    0.03,
-    1.5
+    0.17,
+    1.77
    ],
    "grid_points": 486,
-   "grid_share_k_at_or_above_1_pct": 34.0,
+   "grid_share_k_at_or_above_1_pct": 55.0,
    "margin_path_pct": {
     "2026": 20.0,
     "2027": 23.9,
@@ -1668,40 +1668,40 @@
     "2029": 12.6,
     "2030": 13.7
    },
-   "market_value_b": 194.9,
+   "market_value_b": 208.7,
    "irr_pct": {
     "ours_p50": {
-     "k0": 7.0,
-     "k1": 9.1
+     "k0": 6.7,
+     "k1": 8.7
     },
     "ours_p10": {
-     "k0": 7.0,
-     "k1": 8.8
+     "k0": 6.7,
+     "k1": 8.5
     },
     "ours_p90": {
-     "k0": 7.1,
-     "k1": 9.5
+     "k0": 6.8,
+     "k1": 9.1
     },
     "ours_both_links": {
-     "k0": 5.9,
-     "k1": 8.8
+     "k0": 5.7,
+     "k1": 8.4
     },
     "orders_stop_2028": {
-     "k0": 6.9,
-     "k1": 8.6
+     "k0": 6.7,
+     "k1": 8.2
     },
     "company": {
-     "k0": 6.9,
-     "k1": 8.2
+     "k0": 6.6,
+     "k1": 7.9
     }
    },
    "k_at_10pct": {
-    "ours_p50": 1.5,
-    "ours_p10": 1.72,
-    "ours_p90": 1.24,
-    "ours_both_links": 1.52,
-    "orders_stop_2028": 2.05,
-    "company": 2.58
+    "ours_p50": 1.77,
+    "ours_p10": 2.04,
+    "ours_p90": 1.48,
+    "ours_both_links": 1.73,
+    "orders_stop_2028": 2.41,
+    "company": 3.02
    },
    "levels": {
     "ours_p50": {
@@ -1754,12 +1754,12 @@
   },
   "siemens_energy": {
    "k": {
-    "ours_p50": -1.25,
-    "ours_p10": -1.37,
-    "ours_p90": -1.11,
-    "ours_both_links": -0.03,
-    "orders_stop_2028": -1.53,
-    "company": -0.96
+    "ours_p50": -0.79,
+    "ours_p10": -0.86,
+    "ours_p90": -0.72,
+    "ours_both_links": 0.23,
+    "orders_stop_2028": -0.94,
+    "company": -0.64
    },
    "value_per_share_k0": {
     "ours_p50": 161.0,
@@ -1778,73 +1778,73 @@
     "company": 206.0
    },
    "price_over_value_k0": {
-    "ours_p50": 0.77,
-    "ours_p10": 0.77,
-    "ours_p90": 0.76,
-    "ours_both_links": 0.99,
-    "orders_stop_2028": 0.78,
-    "company": 0.75
+    "ours_p50": 0.85,
+    "ours_p10": 0.86,
+    "ours_p90": 0.84,
+    "ours_both_links": 1.1,
+    "orders_stop_2028": 0.86,
+    "company": 0.84
    },
    "steady_margin_pct": {
-    "ours_p50": -3.4,
-    "ours_p10": -3.0,
-    "ours_p90": -3.8,
-    "ours_both_links": 9.7,
-    "orders_stop_2028": -2.6,
-    "company": -4.4
+    "ours_p50": 1.5,
+    "ours_p10": 1.8,
+    "ours_p90": 1.1,
+    "ours_both_links": 12.5,
+    "orders_stop_2028": 2.3,
+    "company": 0.5
    },
    "steady_margin_pct_six_cases": [
-    -4.4,
-    9.7
+    0.5,
+    12.5
    ],
    "steady_margin_pct_whole": {
-    "ours_p50": -3.0,
-    "ours_p10": -3.0,
-    "ours_p90": -4.0,
-    "ours_both_links": 10.0,
-    "orders_stop_2028": -3.0,
-    "company": -4.0
+    "ours_p50": 2.0,
+    "ours_p10": 2.0,
+    "ours_p90": 1.0,
+    "ours_both_links": 12.0,
+    "orders_stop_2028": 2.0,
+    "company": 0.0
    },
    "sensitivity_k": {
-    "net_cash_counted": -1.56,
-    "services_tail_g5": -2.19,
-    "price_low": -1.25,
-    "price_high": -1.06,
-    "conversion_low": -0.96,
-    "conversion_high": -1.5,
+    "net_cash_counted": -1.11,
+    "services_tail_g5": -1.9,
+    "price_low": -0.99,
+    "price_high": -0.79,
+    "conversion_low": -0.47,
+    "conversion_high": -1.08,
     "record_price_on_todays_path": 0.89,
-    "normal_at_fy2025_margin": -2.78
+    "normal_at_fy2025_margin": -1.92
    },
    "sensitivity_steady_margin_pct": {
-    "net_cash_counted": -6.7,
-    "services_tail_g5": -13.4,
-    "price_low": -3.4,
-    "price_high": -1.4,
-    "conversion_low": -0.3,
-    "conversion_high": -6.1,
+    "net_cash_counted": -1.8,
+    "services_tail_g5": -10.3,
+    "price_low": -0.6,
+    "price_high": 1.5,
+    "conversion_low": 5.0,
+    "conversion_high": -1.5,
     "record_price_on_todays_path": 19.5,
-    "normal_at_fy2025_margin": -2.8
+    "normal_at_fy2025_margin": 2.1
    },
    "growth_no_rent_pct": {
-    "ours_p50": 0.7,
-    "ours_both_links": 2.9,
-    "company": 0.4
+    "ours_p50": 1.7,
+    "ours_both_links": 3.7,
+    "company": 1.5
    },
    "growth_full_rent_pct": {
-    "ours_p50": -1.0,
-    "ours_both_links": -0.2,
-    "company": -2.0
+    "ours_p50": 0.2,
+    "ours_both_links": 0.9,
+    "company": -0.6
    },
    "k_range_rates_8_10_growth_2_4": [
-    -2.24,
-    -0.08
+    -1.96,
+    0.58
    ],
    "k_range_rates_8_10_growth_3_4": [
-    -2.24,
-    -0.64
+    -1.96,
+    -0.08
    ],
    "grid_points": 486,
-   "grid_share_k_at_or_above_1_pct": 0.0,
+   "grid_share_k_at_or_above_1_pct": 1.0,
    "margin_path_pct": {
     "2026": 16.4,
     "2027": 17.9,
@@ -1866,40 +1866,40 @@
     "2029": 12.2,
     "2030": 15.2
    },
-   "market_value_b": 104.0,
+   "market_value_b": 115.6,
    "irr_pct": {
     "ours_p50": {
-     "k0": 10.9,
-     "k1": 12.3
+     "k0": 10.1,
+     "k1": 11.3
     },
     "ours_p10": {
-     "k0": 10.9,
-     "k1": 12.1
+     "k0": 10.1,
+     "k1": 11.2
     },
     "ours_p90": {
-     "k0": 11.0,
-     "k1": 12.5
-    },
-    "ours_both_links": {
-     "k0": 9.1,
+     "k0": 10.2,
      "k1": 11.6
     },
+    "ours_both_links": {
+     "k0": 8.4,
+     "k1": 10.7
+    },
     "orders_stop_2028": {
-     "k0": 10.8,
-     "k1": 11.8
+     "k0": 10.0,
+     "k1": 11.0
     },
     "company": {
-     "k0": 11.1,
-     "k1": 13.0
+     "k0": 10.3,
+     "k1": 12.0
     }
    },
    "k_at_10pct": {
-    "ours_p50": -0.64,
-    "ours_p10": -0.68,
-    "ours_p90": -0.59,
-    "ours_both_links": 0.34,
-    "orders_stop_2028": -0.72,
-    "company": -0.54
+    "ours_p50": -0.08,
+    "ours_p10": -0.05,
+    "ours_p90": -0.11,
+    "ours_both_links": 0.66,
+    "orders_stop_2028": 0.01,
+    "company": -0.14
    },
    "levels": {
     "ours_p50": {
@@ -1974,10 +1974,10 @@
     "2030": 57.0
    },
    "company_outlook_pass_through": 0.52,
-   "k_at_2025_pace": 0.96,
+   "k_at_2025_pace": 1.19,
    "rows": {
     "5": {
-     "k": 1.27,
+     "k": 1.55,
      "power_margin_pct": {
       "2026": 20.0,
       "2027": 21.0,
@@ -1985,17 +1985,17 @@
       "2029": 24.8,
       "2030": 24.9
      },
-     "steady_margin_pct": 28.5,
-     "steady_margin_pct_whole": 29.0,
+     "steady_margin_pct": 32.4,
+     "steady_margin_pct_whole": 32.0,
      "ebitda_b": {
       "2028": 11.9,
       "2030": 14.8
      },
      "value_per_share_k0": 508.0,
-     "growth_no_rent_pct": 5.3
+     "growth_no_rent_pct": 5.6
     },
     "11": {
-     "k": 0.96,
+     "k": 1.19,
      "power_margin_pct": {
       "2026": 20.0,
       "2027": 21.0,
@@ -2003,17 +2003,17 @@
       "2029": 28.1,
       "2030": 28.3
      },
-     "steady_margin_pct": 27.6,
-     "steady_margin_pct_whole": 28.0,
+     "steady_margin_pct": 31.5,
+     "steady_margin_pct_whole": 32.0,
      "ebitda_b": {
       "2028": 12.4,
       "2030": 16.1
      },
      "value_per_share_k0": 521.0,
-     "growth_no_rent_pct": 5.2
+     "growth_no_rent_pct": 5.5
     },
     "15": {
-     "k": 0.82,
+     "k": 1.02,
      "power_margin_pct": {
       "2026": 20.0,
       "2027": 21.0,
@@ -2021,17 +2021,17 @@
       "2029": 30.3,
       "2030": 30.6
      },
-     "steady_margin_pct": 27.0,
-     "steady_margin_pct_whole": 27.0,
+     "steady_margin_pct": 30.9,
+     "steady_margin_pct_whole": 31.0,
      "ebitda_b": {
       "2028": 12.7,
       "2030": 17.0
      },
      "value_per_share_k0": 529.0,
-     "growth_no_rent_pct": 5.2
+     "growth_no_rent_pct": 5.5
     },
     "20": {
-     "k": 0.68,
+     "k": 0.85,
      "power_margin_pct": {
       "2026": 20.0,
       "2027": 21.0,
@@ -2039,14 +2039,14 @@
       "2029": 33.1,
       "2030": 33.4
      },
-     "steady_margin_pct": 26.2,
-     "steady_margin_pct_whole": 26.0,
+     "steady_margin_pct": 30.1,
+     "steady_margin_pct_whole": 30.0,
      "ebitda_b": {
       "2028": 13.2,
       "2030": 18.1
      },
      "value_per_share_k0": 540.0,
-     "growth_no_rent_pct": 5.1
+     "growth_no_rent_pct": 5.4
     }
    }
   }
@@ -2116,9 +2116,9 @@
    "check": "GE Vernova: k rises as the normal margin rises (11% < 12.5% < 14.7%)",
    "ok": true,
    "detail": [
-    0.938,
-    1.015,
-    1.193
+    1.163,
+    1.279,
+    1.542
    ]
   },
   {
@@ -2127,54 +2127,54 @@
    "detail": {
     "gev": {
      "ours_p50": [
-      0.0704,
-      0.0912
+      0.0675,
+      0.0871
      ],
      "ours_p10": [
-      0.07,
-      0.0885
+      0.0671,
+      0.0846
      ],
      "ours_p90": [
-      0.0711,
-      0.095
+      0.0681,
+      0.0907
      ],
      "ours_both_links": [
-      0.0588,
-      0.0878
+      0.0566,
+      0.084
      ],
      "orders_stop_2028": [
-      0.0694,
-      0.0855
+      0.0666,
+      0.0818
      ],
      "company": [
-      0.0688,
-      0.0821
+      0.066,
+      0.0786
      ]
     },
     "se": {
      "ours_p50": [
-      0.1094,
-      0.1226
+      0.101,
+      0.1134
      ],
      "ours_p10": [
-      0.1088,
-      0.1206
+      0.1005,
+      0.1116
      ],
      "ours_p90": [
-      0.1102,
-      0.1255
-     ],
-     "ours_both_links": [
-      0.0909,
+      0.1017,
       0.116
      ],
+     "ours_both_links": [
+      0.084,
+      0.1074
+     ],
      "orders_stop_2028": [
-      0.1081,
-      0.1184
+      0.0999,
+      0.1095
      ],
      "company": [
-      0.1113,
-      0.1296
+      0.1026,
+      0.1197
      ]
     }
    }
@@ -2184,20 +2184,20 @@
    "ok": true,
    "detail": {
     "gev": {
-     "ours_p50": 1.495,
-     "ours_p10": 1.724,
-     "ours_p90": 1.243,
-     "ours_both_links": 1.517,
-     "orders_stop_2028": 2.051,
-     "company": 2.58
+     "ours_p50": 1.771,
+     "ours_p10": 2.035,
+     "ours_p90": 1.481,
+     "ours_both_links": 1.726,
+     "orders_stop_2028": 2.409,
+     "company": 3.017
     },
     "se": {
-     "ours_p50": -0.636,
-     "ours_p10": -0.677,
-     "ours_p90": -0.592,
-     "ours_both_links": 0.336,
-     "orders_stop_2028": -0.72,
-     "company": -0.537
+     "ours_p50": -0.076,
+     "ours_p10": -0.047,
+     "ours_p90": -0.11,
+     "ours_both_links": 0.659,
+     "orders_stop_2028": 0.007,
+     "company": -0.138
     }
    }
   },
@@ -2221,10 +2221,10 @@
    "check": "backlog reading: k falls as X rises",
    "ok": true,
    "detail": [
-    1.265,
-    0.96,
-    0.816,
-    0.677
+    1.548,
+    1.186,
+    1.016,
+    0.852
    ]
   },
   {

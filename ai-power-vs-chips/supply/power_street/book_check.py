@@ -378,10 +378,23 @@ for a, b in itertools.permutations(ROWS, 2):
         p["fails_on_cross_case"] = any(B["company"][k] > A[k] for k in ("k0", "kept"))
     PAIRS.append(p)
 KEY_PAIRS = [("nvda", "avgo"), ("sie", "gev"), ("vst", "ceg"), ("tln", "ceg"), ("nvda", "vrt"), ("avgo", "vrt")]
+
+
+def why_not(a, b):
+    """A key pair that does not hold in every world (WP148): the worlds and cases where a does not beat b, and the
+    smallest and largest gap by case (shown values, as beats() gives them)."""
+    A, B = ROWS[a], ROWS[b]
+    gaps = {k: [A["worlds_pct"][w][k] - B["worlds_pct"][w][k] for w in WORLDS] for k in ("k0", "kept")}
+    return {"fails_in": [[w, k] for w in WORLDS for k in ("k0", "kept") if not A["worlds"][w][k] > B["worlds"][w][k]],
+            "holds_in_every_world_by_case": {k: all(A["worlds"][w][k] > B["worlds"][w][k] for w in WORLDS) for k in ("k0", "kept")},
+            "gap_pct": {k: {"min": r(min(gaps[k]), 1), "max": r(max(gaps[k]), 1)} for k in ("k0", "kept")}}
+
+
 key_pairs = []
 for a, b in KEY_PAIRS:
     p = next((q for q in PAIRS if q["long"] == a and q["short"] == b), None)
-    key_pairs.append({"long": a, "short": b, "holds_in_every_world": p is not None, "pair": p})
+    key_pairs.append({"long": a, "short": b, "holds_in_every_world": p is not None, "pair": p,
+                      "not_in_every_world": None if p is not None else why_not(a, b)})
 
 # ------------------------------------------------------------------ checks
 checks["every_name_read"] = len(ROWS) == len(IN["names"]) and len({x["ticker"] for x in ROWS.values()}) == len(ROWS)

@@ -1,6 +1,6 @@
 {
  "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels (lv: the value per share at the hurdle; move_pct: the price move to each level). WP79 adds the hurdle band (hb: the levels at 8-12%; hb_group: the group at each hurdle). See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "hurdle": 0.1,
  "hurdle_basis": "The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.",
  "world_weights": {
@@ -28,7 +28,7 @@
    "currency": "$",
    "price_date": "2026-12-24",
    "price_label": "F2",
-   "price_age_days": 5,
+   "price_age_days": 6,
    "price_stale": false,
    "k0": 0.1422,
    "kept": 0.1544,
@@ -171,52 +171,52 @@
    "layer": "turbine makers",
    "rent_link": "turbines",
    "group": "clears",
-   "price": 123.02,
+   "price": 136.84,
    "currency": "EUR ",
-   "price_date": "2026-12-11",
+   "price_date": "2026-12-23",
    "price_label": "F2",
-   "price_age_days": 18,
-   "price_stale": true,
-   "k0": 0.1094,
-   "kept": 0.1226,
+   "price_age_days": 7,
+   "price_stale": false,
+   "k0": 0.101,
+   "kept": 0.1134,
    "kept_k": 1.0,
    "range": [
-    0.1088,
-    0.1102
+    0.1005,
+    0.1017
    ],
    "range_basis": "our turbine path P10 to P90, k = 0",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.1094,
-     "kept": 0.1226
+     "k0": 0.101,
+     "kept": 0.1134
     },
     "ample_arrives": {
-     "k0": 0.1094,
-     "kept": 0.1226
+     "k0": 0.101,
+     "kept": 0.1134
     },
     "ample_slow": {
-     "k0": 0.1094,
-     "kept": 0.1226
+     "k0": 0.101,
+     "kept": 0.1134
     },
     "caps_slow": {
-     "k0": 0.1094,
-     "kept": 0.1226
+     "k0": 0.101,
+     "kept": 0.1134
     }
    },
    "weighted": {
-    "k0": 0.1094,
-    "kept": 0.1226
+    "k0": 0.101,
+    "kept": 0.1134
    },
    "world_basis": "the same in all four worlds (the rent model's turbine rent)",
    "worst_world": "caps_arrives",
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": -0.636,
+   "k_hurdle": -0.076,
    "k_scale": "the 2030 rent",
    "company": {
-    "k0": 0.1113,
-    "kept": 0.1296
+    "k0": 0.1026,
+    "kept": 0.1197
    },
    "company_basis": "the company's own margins",
    "construction": "as GE Vernova, on the Gas Services segment",
@@ -244,10 +244,10 @@
    },
    "level_group": "clears",
    "move_pct": {
-    "k0": 13.0,
-    "kept": 33.0,
-    "weighted_k0": 13.0,
-    "worst_k0": 13.0
+    "k0": 1.0,
+    "kept": 19.0,
+    "weighted_k0": 1.0,
+    "worst_k0": 1.0
    },
    "hb": {
     "0.08": {
@@ -276,7 +276,7 @@
     "0.09": "clears",
     "0.10": "clears",
     "0.11": "only_if_rent_lasts",
-    "0.12": "only_if_rent_lasts"
+    "0.12": "does_not_clear"
    },
    "hb_holds": false,
    "hb_holds_inner": false,
@@ -292,24 +292,24 @@
    },
    "hb_move_pct": {
     "0.08": {
-     "k0": 56.0,
-     "kept": 87.0
+     "k0": 40.0,
+     "kept": 68.0
     },
     "0.09": {
-     "k0": 31.0,
-     "kept": 55.0
+     "k0": 17.0,
+     "kept": 40.0
     },
     "0.10": {
-     "k0": 13.0,
-     "kept": 33.0
+     "k0": 1.0,
+     "kept": 19.0
     },
     "0.11": {
-     "k0": -1.0,
-     "kept": 16.0
+     "k0": -11.0,
+     "kept": 4.0
     },
     "0.12": {
-     "k0": -11.0,
-     "kept": 3.0
+     "k0": -20.0,
+     "kept": -7.0
     }
    }
   },
@@ -325,7 +325,7 @@
    "currency": "$",
    "price_date": "2026-12-23",
    "price_label": "F2",
-   "price_age_days": 6,
+   "price_age_days": 7,
    "price_stale": false,
    "k0": 0.1009,
    "kept": 0.1231,
@@ -472,7 +472,7 @@
    "currency": "$",
    "price_date": "2026-12-21",
    "price_label": "F2",
-   "price_age_days": 8,
+   "price_age_days": 9,
    "price_stale": true,
    "k0": 0.0937,
    "kept": 0.1056,
@@ -607,158 +607,8 @@
     }
    }
   },
-  "nvda": {
-   "rank": 5,
-   "ticker": "NVDA",
-   "name": "Nvidia",
-   "side": "chips",
-   "layer": "chip vendors",
-   "rent_link": "nvidia",
-   "group": "only_if_rent_lasts",
-   "price": 119.22,
-   "currency": "$",
-   "price_date": "2026-12-15",
-   "price_label": "F2",
-   "price_age_days": 14,
-   "price_stale": true,
-   "k0": 0.0892,
-   "kept": 0.1077,
-   "kept_k": 1.0,
-   "range": [
-    0.0713,
-    0.1134
-   ],
-   "range_basis": "our money path P10 to P90, k = 0",
-   "worlds": {
-    "caps_arrives": {
-     "k0": 0.088,
-     "kept": 0.1063
-    },
-    "ample_arrives": {
-     "k0": 0.1057,
-     "kept": 0.1375
-    },
-    "ample_slow": {
-     "k0": 0.0929,
-     "kept": 0.1121
-    },
-    "caps_slow": {
-     "k0": 0.0813,
-     "kept": 0.0981
-    }
-   },
-   "weighted": {
-    "k0": 0.0926,
-    "kept": 0.1148
-   },
-   "world_basis": "the check's four worlds",
-   "worst_world": "caps_slow",
-   "worst_label": "Money caps chips, power is slow",
-   "best_world": "ample_arrives",
-   "best_label": "Money is ample, power arrives",
-   "k_hurdle": 0.568,
-   "k_scale": "the 2030 rent",
-   "company": {
-    "k0": 0.0993,
-    "kept": 0.1303
-   },
-   "company_basis": "the company's own outlook",
-   "construction": "data-center revenue on our money path with the rent model's margin to 2030, then a perpetuity at 2% growth; k = the share of the 2030 rent kept after 2030",
-   "hurt_most": "Money caps chips and power is slow",
-   "next_test": "Q4 FY2027 results and the Q1 FY2028 guide: about $134B on our money path, about $142B on Nvidia's outlook (WORKPLAN row 89 (a))",
-   "next_test_when": "late February 2027 (date not set)",
-   "next_test_month": "2027-02",
-   "stance": "No position on our money view alone: the short side is in the price, and a long needs Nvidia's outlook or the money-ample worlds; the edge is small",
-   "section": "m3xvjp5kpc2.607070",
-   "on_the_line": false,
-   "stance_short": "No position; the edge is small",
-   "test_short": "Q4 FY2027 results, late February 2027",
-   "lv": {
-    "k0": 105.3672,
-    "kept": 129.7359,
-    "worlds_k0": {
-     "caps_arrives": 103.7596,
-     "ample_arrives": 126.256,
-     "ample_slow": 110.2327,
-     "caps_slow": 95.2853
-    },
-    "weighted_k0": 109.728,
-    "worst_k0": 95.2853,
-    "worst_world": "caps_slow"
-   },
-   "level_group": "only_if_rent_lasts",
-   "move_pct": {
-    "k0": -12.0,
-    "kept": 9.0,
-    "weighted_k0": -8.0,
-    "worst_k0": -20.0
-   },
-   "hb": {
-    "0.08": {
-     "k0": 134.9741,
-     "kept": 169.6429
-    },
-    "0.09": {
-     "k0": 118.0807,
-     "kept": 146.8443
-    },
-    "0.10": {
-     "k0": 105.3672,
-     "kept": 129.7359
-    },
-    "0.11": {
-     "k0": 95.442,
-     "kept": 116.4212
-    },
-    "0.12": {
-     "k0": 87.4702,
-     "kept": 105.7623
-    }
-   },
-   "hb_group": {
-    "0.08": "clears",
-    "0.09": "only_if_rent_lasts",
-    "0.10": "only_if_rent_lasts",
-    "0.11": "does_not_clear",
-    "0.12": "does_not_clear"
-   },
-   "hb_holds": false,
-   "hb_holds_inner": false,
-   "hb_level_change_pct": {
-    "k0": [
-     28.0,
-     -17.0
-    ],
-    "kept": [
-     31.0,
-     -18.0
-    ]
-   },
-   "hb_move_pct": {
-    "0.08": {
-     "k0": 13.0,
-     "kept": 42.0
-    },
-    "0.09": {
-     "k0": -1.0,
-     "kept": 23.0
-    },
-    "0.10": {
-     "k0": -12.0,
-     "kept": 9.0
-    },
-    "0.11": {
-     "k0": -20.0,
-     "kept": -2.0
-    },
-    "0.12": {
-     "k0": -27.0,
-     "kept": -11.0
-    }
-   }
-  },
   "mu": {
-   "rank": 6,
+   "rank": 5,
    "ticker": "MU",
    "name": "Micron",
    "side": "chips",
@@ -769,7 +619,7 @@
    "currency": "$",
    "price_date": "2026-12-24",
    "price_label": "F2",
-   "price_age_days": 5,
+   "price_age_days": 6,
    "price_stale": false,
    "k0": -0.0074,
    "kept": 0.4064,
@@ -904,6 +754,156 @@
     }
    }
   },
+  "nvda": {
+   "rank": 6,
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "side": "chips",
+   "layer": "chip vendors",
+   "rent_link": "nvidia",
+   "group": "does_not_clear",
+   "price": 141.83,
+   "currency": "$",
+   "price_date": "2026-12-24",
+   "price_label": "F2",
+   "price_age_days": 6,
+   "price_stale": false,
+   "k0": 0.0767,
+   "kept": 0.0927,
+   "kept_k": 1.0,
+   "range": [
+    0.0621,
+    0.0965
+   ],
+   "range_basis": "our money path P10 to P90, k = 0",
+   "worlds": {
+    "caps_arrives": {
+     "k0": 0.0757,
+     "kept": 0.0915
+    },
+    "ample_arrives": {
+     "k0": 0.0897,
+     "kept": 0.1176
+    },
+    "ample_slow": {
+     "k0": 0.0795,
+     "kept": 0.0961
+    },
+    "caps_slow": {
+     "k0": 0.0702,
+     "kept": 0.0846
+    }
+   },
+   "weighted": {
+    "k0": 0.0793,
+    "kept": 0.0985
+   },
+   "world_basis": "the check's four worlds",
+   "worst_world": "caps_slow",
+   "worst_label": "Money caps chips, power is slow",
+   "best_world": "ample_arrives",
+   "best_label": "Money is ample, power arrives",
+   "k_hurdle": 1.496,
+   "k_scale": "the 2030 rent",
+   "company": {
+    "k0": 0.0845,
+    "kept": 0.1114
+   },
+   "company_basis": "the company's own outlook",
+   "construction": "data-center revenue on our money path with the rent model's margin to 2030, then a perpetuity at 2% growth; k = the share of the 2030 rent kept after 2030",
+   "hurt_most": "Money caps chips and power is slow",
+   "next_test": "Q4 FY2027 results and the Q1 FY2028 guide: about $134B on our money path, about $142B on Nvidia's outlook (WORKPLAN row 89 (a))",
+   "next_test_when": "late February 2027 (date not set)",
+   "next_test_month": "2027-02",
+   "stance": "No position on our money view alone: no long, because at this price a buyer earns less than the hurdle on our path even with the rent kept; no short on valuation alone; the edge is small",
+   "section": "m3xvjp5kpc2.607070",
+   "on_the_line": false,
+   "stance_short": "No position: no long; no short on valuation alone",
+   "test_short": "Q4 FY2027 results, late February 2027",
+   "lv": {
+    "k0": 105.3672,
+    "kept": 129.7359,
+    "worlds_k0": {
+     "caps_arrives": 103.7596,
+     "ample_arrives": 126.256,
+     "ample_slow": 110.2327,
+     "caps_slow": 95.2853
+    },
+    "weighted_k0": 109.728,
+    "worst_k0": 95.2853,
+    "worst_world": "caps_slow"
+   },
+   "level_group": "does_not_clear",
+   "move_pct": {
+    "k0": -26.0,
+    "kept": -9.0,
+    "weighted_k0": -23.0,
+    "worst_k0": -33.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 134.9741,
+     "kept": 169.6429
+    },
+    "0.09": {
+     "k0": 118.0807,
+     "kept": 146.8443
+    },
+    "0.10": {
+     "k0": 105.3672,
+     "kept": 129.7359
+    },
+    "0.11": {
+     "k0": 95.442,
+     "kept": 116.4212
+    },
+    "0.12": {
+     "k0": 87.4702,
+     "kept": 105.7623
+    }
+   },
+   "hb_group": {
+    "0.08": "only_if_rent_lasts",
+    "0.09": "only_if_rent_lasts",
+    "0.10": "does_not_clear",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     28.0,
+     -17.0
+    ],
+    "kept": [
+     31.0,
+     -18.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -5.0,
+     "kept": 20.0
+    },
+    "0.09": {
+     "k0": -17.0,
+     "kept": 4.0
+    },
+    "0.10": {
+     "k0": -26.0,
+     "kept": -9.0
+    },
+    "0.11": {
+     "k0": -33.0,
+     "kept": -18.0
+    },
+    "0.12": {
+     "k0": -38.0,
+     "kept": -25.0
+    }
+   }
+  },
   "gev": {
    "rank": 7,
    "ticker": "GEV",
@@ -912,52 +912,52 @@
    "layer": "turbine makers",
    "rent_link": "turbines",
    "group": "does_not_clear",
-   "price": 744.0,
+   "price": 796.57,
    "currency": "$",
-   "price_date": "2026-12-16",
-   "price_label": "E",
-   "price_age_days": 13,
-   "price_stale": true,
-   "k0": 0.0704,
-   "kept": 0.0912,
+   "price_date": "2026-12-28",
+   "price_label": "F2",
+   "price_age_days": 2,
+   "price_stale": false,
+   "k0": 0.0675,
+   "kept": 0.0871,
    "kept_k": 1.0,
    "range": [
-    0.07,
-    0.0711
+    0.0671,
+    0.0681
    ],
    "range_basis": "our turbine path P10 to P90, k = 0",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.0704,
-     "kept": 0.0912
+     "k0": 0.0675,
+     "kept": 0.0871
     },
     "ample_arrives": {
-     "k0": 0.0704,
-     "kept": 0.0912
+     "k0": 0.0675,
+     "kept": 0.0871
     },
     "ample_slow": {
-     "k0": 0.0704,
-     "kept": 0.0912
+     "k0": 0.0675,
+     "kept": 0.0871
     },
     "caps_slow": {
-     "k0": 0.0704,
-     "kept": 0.0912
+     "k0": 0.0675,
+     "kept": 0.0871
     }
    },
    "weighted": {
-    "k0": 0.0704,
-    "kept": 0.0912
+    "k0": 0.0675,
+    "kept": 0.0871
    },
    "world_basis": "the same in all four worlds (the rent model's turbine rent)",
    "worst_world": "caps_arrives",
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": 1.495,
+   "k_hurdle": 1.771,
    "k_scale": "the 2030 rent",
    "company": {
-    "k0": 0.0688,
-    "kept": 0.0821
+    "k0": 0.066,
+    "kept": 0.0786
    },
    "company_basis": "the company's own margins",
    "construction": "cash flow on our turbine path to 2030 (other segments at the company's targets), two more order-book years with the 2030 rent, then a perpetuity at 3% growth on the enterprise value with no net cash; k = the share of the 2030 rent kept after the order book",
@@ -985,10 +985,10 @@
    },
    "level_group": "does_not_clear",
    "move_pct": {
-    "k0": -38.0,
-    "kept": -13.0,
-    "weighted_k0": -38.0,
-    "worst_k0": -38.0
+    "k0": -42.0,
+    "kept": -18.0,
+    "weighted_k0": -42.0,
+    "worst_k0": -42.0
    },
    "hb": {
     "0.08": {
@@ -1014,13 +1014,13 @@
    },
    "hb_group": {
     "0.08": "only_if_rent_lasts",
-    "0.09": "only_if_rent_lasts",
+    "0.09": "does_not_clear",
     "0.10": "does_not_clear",
     "0.11": "does_not_clear",
     "0.12": "does_not_clear"
    },
    "hb_holds": false,
-   "hb_holds_inner": false,
+   "hb_holds_inner": true,
    "hb_level_change_pct": {
     "k0": [
      34.0,
@@ -1033,24 +1033,24 @@
    },
    "hb_move_pct": {
     "0.08": {
-     "k0": -17.0,
-     "kept": 22.0
+     "k0": -23.0,
+     "kept": 14.0
     },
     "0.09": {
-     "k0": -29.0,
-     "kept": 2.0
+     "k0": -34.0,
+     "kept": -5.0
     },
     "0.10": {
-     "k0": -38.0,
-     "kept": -13.0
+     "k0": -42.0,
+     "kept": -18.0
     },
     "0.11": {
-     "k0": -45.0,
-     "kept": -24.0
+     "k0": -49.0,
+     "kept": -29.0
     },
     "0.12": {
-     "k0": -50.0,
-     "kept": -32.0
+     "k0": -53.0,
+     "kept": -37.0
     }
    }
   },
@@ -1062,52 +1062,52 @@
    "layer": "chip vendors",
    "rent_link": "custom_asic",
    "group": "does_not_clear",
-   "price": 391.05,
+   "price": 398.38,
    "currency": "$",
-   "price_date": "2026-12-18",
+   "price_date": "2026-12-24",
    "price_label": "F2",
-   "price_age_days": 11,
-   "price_stale": true,
-   "k0": 0.0661,
-   "kept": 0.0979,
+   "price_age_days": 6,
+   "price_stale": false,
+   "k0": 0.0653,
+   "kept": 0.0965,
    "kept_k": 1.0,
    "range": [
-    0.0599,
-    0.0733
+    0.0592,
+    0.0722
    ],
    "range_basis": "our money path P10 to P90, k = 0",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.0652,
-     "kept": 0.0961
+     "k0": 0.0643,
+     "kept": 0.0948
     },
     "ample_arrives": {
-     "k0": 0.0728,
-     "kept": 0.1259
+     "k0": 0.0718,
+     "kept": 0.1242
     },
     "ample_slow": {
-     "k0": 0.0648,
-     "kept": 0.0953
+     "k0": 0.064,
+     "kept": 0.0939
     },
     "caps_slow": {
-     "k0": 0.0601,
-     "kept": 0.0781
+     "k0": 0.0593,
+     "kept": 0.077
     }
    },
    "weighted": {
-    "k0": 0.0664,
-    "kept": 0.1012
+    "k0": 0.0655,
+    "kept": 0.0998
    },
    "world_basis": "the check's four worlds",
    "worst_world": "caps_slow",
    "worst_label": "Money caps chips, power is slow",
    "best_world": "ample_arrives",
    "best_label": "Money is ample, power arrives",
-   "k_hurdle": 1.076,
+   "k_hurdle": 1.125,
    "k_scale": "the 2030 rent",
    "company": {
-    "k0": 0.0776,
-    "kept": 0.1181
+    "k0": 0.0765,
+    "kept": 0.1165
    },
    "company_basis": "the company's own outlook",
    "construction": "AI revenue on our money path with the rent model's custom-chip margin to 2030, then a 5-year fade; k = the share of the 2030 AI rent kept after 2030",
@@ -1135,9 +1135,9 @@
    },
    "level_group": "does_not_clear",
    "move_pct": {
-    "k0": -41.0,
-    "kept": -3.0,
-    "weighted_k0": -40.0,
+    "k0": -42.0,
+    "kept": -5.0,
+    "weighted_k0": -41.0,
     "worst_k0": -49.0
    },
    "hb": {
@@ -1183,24 +1183,24 @@
    },
    "hb_move_pct": {
     "0.08": {
-     "k0": -22.0,
-     "kept": 32.0
+     "k0": -24.0,
+     "kept": 30.0
     },
     "0.09": {
-     "k0": -33.0,
-     "kept": 12.0
+     "k0": -34.0,
+     "kept": 10.0
     },
     "0.10": {
-     "k0": -41.0,
-     "kept": -3.0
+     "k0": -42.0,
+     "kept": -5.0
     },
     "0.11": {
-     "k0": -47.0,
-     "kept": -15.0
+     "k0": -48.0,
+     "kept": -16.0
     },
     "0.12": {
-     "k0": -52.0,
-     "kept": -24.0
+     "k0": -53.0,
+     "kept": -25.0
     }
    }
   },
@@ -1216,7 +1216,7 @@
    "currency": "$",
    "price_date": "2026-12-28",
    "price_label": "F2",
-   "price_age_days": 1,
+   "price_age_days": 2,
    "price_stale": false,
    "k0": 0.0611,
    "kept": 0.0703,
@@ -1363,7 +1363,7 @@
    "currency": "$",
    "price_date": "2026-12-16",
    "price_label": "E",
-   "price_age_days": 13,
+   "price_age_days": 14,
    "price_stale": true,
    "k0": 0.0493,
    "kept": 0.0697,
@@ -1515,13 +1515,13 @@
    "text": "Clears 10% only if the rent lasts",
    "names": [
     "vst",
-    "nvda",
     "mu"
    ]
   },
   "does_not_clear": {
    "text": "Does not clear 10% even if the rent is kept for good",
    "names": [
+    "nvda",
     "gev",
     "avgo",
     "ceg",
@@ -1532,69 +1532,25 @@
  "pairs_every_world": [
   {
    "long": "nvda",
-   "short": "avgo",
-   "same_side": true,
-   "same_layer": true,
-   "same_link": false,
-   "min_gap_pct": {
-    "k0": 2.1,
-    "kept": 1.0
-   },
-   "max_gap_k0_pct": 3.3,
-   "company_views_pct": {
-    "k0": 2.1,
-    "kept": 1.2
-   },
-   "cross_case_pct": {
-    "k0": 1.1,
-    "kept": -1.0
-   },
-   "holds_on_company_views": true,
-   "fails_on_cross_case": true
-  },
-  {
-   "long": "nvda",
    "short": "vrt",
    "same_side": false,
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 3.8,
-    "kept": 3.6
+    "k0": 2.6,
+    "kept": 2.1
    },
-   "max_gap_k0_pct": 5.6,
+   "max_gap_k0_pct": 4.0,
    "company_views_pct": {
-    "k0": 3.8,
-    "kept": 3.0
+    "k0": 2.3,
+    "kept": 1.1
    },
    "cross_case_pct": {
-    "k0": 2.8,
-    "kept": 0.8
+    "k0": 1.6,
+    "kept": -0.7
    },
    "holds_on_company_views": true,
-   "fails_on_cross_case": false
-  },
-  {
-   "long": "nvda",
-   "short": "gev",
-   "same_side": false,
-   "same_layer": false,
-   "same_link": false,
-   "min_gap_pct": {
-    "k0": 1.1,
-    "kept": 0.7
-   },
-   "max_gap_k0_pct": 3.6,
-   "company_views_pct": {
-    "k0": 3.0,
-    "kept": 4.8
-   },
-   "cross_case_pct": {
-    "k0": 2.0,
-    "kept": 2.6
-   },
-   "holds_on_company_views": true,
-   "fails_on_cross_case": false
+   "fails_on_cross_case": true
   },
   {
    "long": "nvda",
@@ -1603,10 +1559,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 2.0,
-    "kept": 2.8
+    "k0": 0.9,
+    "kept": 1.5
    },
-   "max_gap_k0_pct": 4.5
+   "max_gap_k0_pct": 2.9
   },
   {
    "long": "avgo",
@@ -1615,17 +1571,17 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 1.5,
+    "k0": 1.4,
+    "kept": 1.6
+   },
+   "max_gap_k0_pct": 2.5,
+   "company_views_pct": {
+    "k0": 1.6,
     "kept": 1.7
    },
-   "max_gap_k0_pct": 2.6,
-   "company_views_pct": {
-    "k0": 1.7,
-    "kept": 1.8
-   },
    "cross_case_pct": {
-    "k0": 0.5,
-    "kept": -0.2
+    "k0": 0.4,
+    "kept": -0.3
    },
    "holds_on_company_views": true,
    "fails_on_cross_case": true
@@ -1637,17 +1593,17 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 2.0,
-    "kept": 2.1
+    "k0": 1.7,
+    "kept": 1.7
    },
-   "max_gap_k0_pct": 3.1,
+   "max_gap_k0_pct": 2.8,
    "company_views_pct": {
-    "k0": 0.8,
-    "kept": -1.8
+    "k0": 0.5,
+    "kept": -2.1
    },
    "cross_case_pct": {
-    "k0": 0.9,
-    "kept": -0.9
+    "k0": 0.6,
+    "kept": -1.3
    },
    "holds_on_company_views": false,
    "fails_on_cross_case": true
@@ -1659,10 +1615,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 0.9,
-    "kept": 2.1
+    "k0": 0.6,
+    "kept": 1.7
    },
-   "max_gap_k0_pct": 0.9
+   "max_gap_k0_pct": 0.6
   },
   {
    "long": "sie",
@@ -1671,17 +1627,17 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 5.9,
-    "kept": 5.3
+    "k0": 5.1,
+    "kept": 4.3
    },
-   "max_gap_k0_pct": 7.0,
+   "max_gap_k0_pct": 6.2,
    "company_views_pct": {
-    "k0": 5.0,
-    "kept": 3.0
+    "k0": 4.2,
+    "kept": 2.0
    },
    "cross_case_pct": {
-    "k0": 4.8,
-    "kept": 2.3
+    "k0": 4.0,
+    "kept": 1.3
    },
    "holds_on_company_views": true,
    "fails_on_cross_case": false
@@ -1693,17 +1649,17 @@
    "same_layer": true,
    "same_link": true,
    "min_gap_pct": {
-    "k0": 3.9,
-    "kept": 3.2
+    "k0": 3.4,
+    "kept": 2.6
    },
-   "max_gap_k0_pct": 3.9,
+   "max_gap_k0_pct": 3.4,
    "company_views_pct": {
-    "k0": 4.2,
-    "kept": 4.8
+    "k0": 3.7,
+    "kept": 4.1
    },
    "cross_case_pct": {
-    "k0": 4.0,
-    "kept": 4.1
+    "k0": 3.5,
+    "kept": 3.4
    },
    "holds_on_company_views": true,
    "fails_on_cross_case": false
@@ -1715,10 +1671,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 4.8,
-    "kept": 5.3
+    "k0": 4.0,
+    "kept": 4.3
    },
-   "max_gap_k0_pct": 4.8
+   "max_gap_k0_pct": 4.0
   },
   {
    "long": "sie",
@@ -1727,10 +1683,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 1.5,
-    "kept": 1.7
+    "k0": 0.7,
+    "kept": 0.7
    },
-   "max_gap_k0_pct": 1.5
+   "max_gap_k0_pct": 0.7
   },
   {
    "long": "vst",
@@ -1751,10 +1707,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 2.4,
-    "kept": 1.5
+    "k0": 2.7,
+    "kept": 1.9
    },
-   "max_gap_k0_pct": 2.4
+   "max_gap_k0_pct": 2.7
   },
   {
    "long": "vst",
@@ -1767,6 +1723,18 @@
     "kept": 3.6
    },
    "max_gap_k0_pct": 3.3
+  },
+  {
+   "long": "tln",
+   "short": "nvda",
+   "same_side": false,
+   "same_layer": false,
+   "same_link": false,
+   "min_gap_pct": {
+    "k0": 1.1,
+    "kept": 0.5
+   },
+   "max_gap_k0_pct": 3.1
   },
   {
    "long": "tln",
@@ -1787,10 +1755,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 3.1,
-    "kept": 3.2
+    "k0": 3.4,
+    "kept": 3.6
    },
-   "max_gap_k0_pct": 3.1
+   "max_gap_k0_pct": 3.4
   },
   {
    "long": "tln",
@@ -1823,10 +1791,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 3.6,
-    "kept": 1.6
+    "k0": 5.2,
+    "kept": 3.6
    },
-   "max_gap_k0_pct": 6.1
+   "max_gap_k0_pct": 7.2
   },
   {
    "long": "nrg",
@@ -1835,10 +1803,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 6.9,
-    "kept": 2.8
+    "k0": 7.0,
+    "kept": 3.0
    },
-   "max_gap_k0_pct": 8.2
+   "max_gap_k0_pct": 8.3
   },
   {
    "long": "nrg",
@@ -1859,10 +1827,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 7.2,
-    "kept": 6.3
+    "k0": 7.5,
+    "kept": 6.7
    },
-   "max_gap_k0_pct": 7.2
+   "max_gap_k0_pct": 7.5
   },
   {
    "long": "nrg",
@@ -1871,10 +1839,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 3.3,
-    "kept": 3.1
+    "k0": 4.1,
+    "kept": 4.1
    },
-   "max_gap_k0_pct": 3.3
+   "max_gap_k0_pct": 4.1
   },
   {
    "long": "nrg",
@@ -1917,28 +1885,33 @@
   {
    "long": "nvda",
    "short": "avgo",
-   "holds_in_every_world": true,
-   "pair": {
-    "long": "nvda",
-    "short": "avgo",
-    "same_side": true,
-    "same_layer": true,
-    "same_link": false,
-    "min_gap_pct": {
-     "k0": 2.1,
-     "kept": 1.0
+   "holds_in_every_world": false,
+   "pair": null,
+   "not_in_every_world": {
+    "fails_in": [
+     [
+      "caps_arrives",
+      "kept"
+     ],
+     [
+      "ample_arrives",
+      "kept"
+     ]
+    ],
+    "holds_in_every_world_by_case": {
+     "k0": true,
+     "kept": false
     },
-    "max_gap_k0_pct": 3.3,
-    "company_views_pct": {
-     "k0": 2.1,
-     "kept": 1.2
-    },
-    "cross_case_pct": {
-     "k0": 1.1,
-     "kept": -1.0
-    },
-    "holds_on_company_views": true,
-    "fails_on_cross_case": true
+    "gap_pct": {
+     "k0": {
+      "min": 1.1,
+      "max": 1.8
+     },
+     "kept": {
+      "min": -0.6,
+      "max": 0.8
+     }
+    }
    }
   },
   {
@@ -1952,21 +1925,22 @@
     "same_layer": true,
     "same_link": true,
     "min_gap_pct": {
-     "k0": 3.9,
-     "kept": 3.2
+     "k0": 3.4,
+     "kept": 2.6
     },
-    "max_gap_k0_pct": 3.9,
+    "max_gap_k0_pct": 3.4,
     "company_views_pct": {
-     "k0": 4.2,
-     "kept": 4.8
+     "k0": 3.7,
+     "kept": 4.1
     },
     "cross_case_pct": {
-     "k0": 4.0,
-     "kept": 4.1
+     "k0": 3.5,
+     "kept": 3.4
     },
     "holds_on_company_views": true,
     "fails_on_cross_case": false
-   }
+   },
+   "not_in_every_world": null
   },
   {
    "long": "vst",
@@ -1983,7 +1957,8 @@
      "kept": 3.6
     },
     "max_gap_k0_pct": 3.3
-   }
+   },
+   "not_in_every_world": null
   },
   {
    "long": "tln",
@@ -2000,7 +1975,8 @@
      "kept": 5.3
     },
     "max_gap_k0_pct": 4.0
-   }
+   },
+   "not_in_every_world": null
   },
   {
    "long": "nvda",
@@ -2013,21 +1989,22 @@
     "same_layer": false,
     "same_link": false,
     "min_gap_pct": {
-     "k0": 3.8,
-     "kept": 3.6
+     "k0": 2.6,
+     "kept": 2.1
     },
-    "max_gap_k0_pct": 5.6,
+    "max_gap_k0_pct": 4.0,
     "company_views_pct": {
-     "k0": 3.8,
-     "kept": 3.0
+     "k0": 2.3,
+     "kept": 1.1
     },
     "cross_case_pct": {
-     "k0": 2.8,
-     "kept": 0.8
+     "k0": 1.6,
+     "kept": -0.7
     },
     "holds_on_company_views": true,
-    "fails_on_cross_case": false
-   }
+    "fails_on_cross_case": true
+   },
+   "not_in_every_world": null
   },
   {
    "long": "avgo",
@@ -2040,21 +2017,22 @@
     "same_layer": false,
     "same_link": false,
     "min_gap_pct": {
-     "k0": 1.5,
+     "k0": 1.4,
+     "kept": 1.6
+    },
+    "max_gap_k0_pct": 2.5,
+    "company_views_pct": {
+     "k0": 1.6,
      "kept": 1.7
     },
-    "max_gap_k0_pct": 2.6,
-    "company_views_pct": {
-     "k0": 1.7,
-     "kept": 1.8
-    },
     "cross_case_pct": {
-     "k0": 0.5,
-     "kept": -0.2
+     "k0": 0.4,
+     "kept": -0.3
     },
     "holds_on_company_views": true,
     "fails_on_cross_case": true
-   }
+   },
+   "not_in_every_world": null
   }
  ],
  "world_flat_links": {
@@ -2070,11 +2048,7 @@
   }
  },
  "stale_prices": [
-  "sie",
   "vst",
-  "nvda",
-  "gev",
-  "avgo",
   "vrt"
  ],
  "hurdle_band": {
@@ -2093,19 +2067,19 @@
   "basis": "WP79 (2026-12-19): the 10% hurdle plus and minus 2 points. The band covers each check's own range of rates: 9-11% for Nvidia, Broadcom, Vertiv and the plant owners, 8-10% for the turbine makers and 9-12% for Micron. The inner band, 9-11%, is the range that most of the checks use. A test of the screen, not a model of each company's cost of capital (I).",
   "counts": {
    "0.08": {
-    "clears": 5,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 2
-   },
-   "0.09": {
     "clears": 4,
     "only_if_rent_lasts": 4,
     "does_not_clear": 2
    },
+   "0.09": {
+    "clears": 4,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 3
+   },
    "0.10": {
     "clears": 3,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 4
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 5
    },
    "0.11": {
     "clears": 1,
@@ -2114,8 +2088,8 @@
    },
    "0.12": {
     "clears": 1,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 6
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 7
    }
   },
   "holds": [
@@ -2135,6 +2109,7 @@
   "holds_inner": [
    "nrg",
    "mu",
+   "gev",
    "ceg",
    "vrt"
   ],
@@ -2293,58 +2268,58 @@
     "ticker": "ENR",
     "name": "Siemens Energy",
     "group": "clears",
-    "price": 123.02,
+    "price": 136.84,
     "currency": "EUR ",
-    "price_date": "2026-12-11",
-    "price_stale": true,
-    "k0_pct": 10.9,
-    "kept_pct": 12.3,
-    "points_from_rent_lasting": 1.4,
+    "price_date": "2026-12-23",
+    "price_stale": false,
+    "k0_pct": 10.1,
+    "kept_pct": 11.3,
+    "points_from_rent_lasting": 1.2,
     "range_pct": [
-     10.9,
-     11.0
+     10.1,
+     10.2
     ],
     "weighted_pct": {
-     "k0": 10.9,
-     "kept": 12.3
+     "k0": 10.1,
+     "kept": 11.3
     },
     "worst_world": "caps_arrives",
     "worst_label": "the same in all four",
     "worst_pct": {
-     "k0": 10.9,
-     "kept": 12.3
+     "k0": 10.1,
+     "kept": 11.3
     },
     "best_world": "caps_arrives",
     "best_label": "the same in all four",
     "best_pct": {
-     "k0": 10.9,
-     "kept": 12.3
+     "k0": 10.1,
+     "kept": 11.3
     },
     "range_locked": false,
     "world_spread_k0_pct": 0.0,
     "worlds_pct": {
      "caps_arrives": {
-      "k0": 10.9,
-      "kept": 12.3
+      "k0": 10.1,
+      "kept": 11.3
      },
      "ample_arrives": {
-      "k0": 10.9,
-      "kept": 12.3
+      "k0": 10.1,
+      "kept": 11.3
      },
      "ample_slow": {
-      "k0": 10.9,
-      "kept": 12.3
+      "k0": 10.1,
+      "kept": 11.3
      },
      "caps_slow": {
-      "k0": 10.9,
-      "kept": 12.3
+      "k0": 10.1,
+      "kept": 11.3
      }
     },
-    "k_hurdle": -0.64,
+    "k_hurdle": -0.08,
     "k_scale": "the 2030 rent",
     "company_pct": {
-     "k0": 11.1,
-     "kept": 13.0
+     "k0": 10.3,
+     "kept": 12.0
     },
     "next_test_when": "February 2027 (date not set)",
     "levels": {
@@ -2360,10 +2335,10 @@
      "worst_k0": 139.0
     },
     "move_pct": {
-     "k0": 13.0,
-     "kept": 33.0,
-     "weighted_k0": 13.0,
-     "worst_k0": 13.0
+     "k0": 1.0,
+     "kept": 19.0,
+     "weighted_k0": 1.0,
+     "worst_k0": 1.0
     },
     "band_levels": {
      "0.08": {
@@ -2392,7 +2367,7 @@
      "0.09": "clears",
      "0.10": "clears",
      "0.11": "only_if_rent_lasts",
-     "0.12": "only_if_rent_lasts"
+     "0.12": "does_not_clear"
     },
     "band_holds": false,
     "band_holds_inner": false,
@@ -2408,24 +2383,24 @@
     },
     "band_move_pct": {
      "0.08": {
-      "k0": 56.0,
-      "kept": 87.0
+      "k0": 40.0,
+      "kept": 68.0
      },
      "0.09": {
-      "k0": 31.0,
-      "kept": 55.0
+      "k0": 17.0,
+      "kept": 40.0
      },
      "0.10": {
-      "k0": 13.0,
-      "kept": 33.0
+      "k0": 1.0,
+      "kept": 19.0
      },
      "0.11": {
-      "k0": -1.0,
-      "kept": 16.0
+      "k0": -11.0,
+      "kept": 4.0
      },
      "0.12": {
-      "k0": -11.0,
-      "kept": 3.0
+      "k0": -20.0,
+      "kept": -7.0
      }
     }
    },
@@ -2718,150 +2693,8 @@
     "stake_ai_pct": 9.0
    },
    {
-    "id": "nvda",
-    "rank": 5,
-    "ticker": "NVDA",
-    "name": "Nvidia",
-    "group": "only_if_rent_lasts",
-    "price": 119.22,
-    "currency": "$",
-    "price_date": "2026-12-15",
-    "price_stale": true,
-    "k0_pct": 8.9,
-    "kept_pct": 10.8,
-    "points_from_rent_lasting": 1.9,
-    "range_pct": [
-     7.1,
-     11.3
-    ],
-    "weighted_pct": {
-     "k0": 9.3,
-     "kept": 11.5
-    },
-    "worst_world": "caps_slow",
-    "worst_label": "Money caps chips, power is slow",
-    "worst_pct": {
-     "k0": 8.1,
-     "kept": 9.8
-    },
-    "best_world": "ample_arrives",
-    "best_label": "Money is ample, power arrives",
-    "best_pct": {
-     "k0": 10.6,
-     "kept": 13.8
-    },
-    "range_locked": false,
-    "world_spread_k0_pct": 2.5,
-    "worlds_pct": {
-     "caps_arrives": {
-      "k0": 8.8,
-      "kept": 10.6
-     },
-     "ample_arrives": {
-      "k0": 10.6,
-      "kept": 13.8
-     },
-     "ample_slow": {
-      "k0": 9.3,
-      "kept": 11.2
-     },
-     "caps_slow": {
-      "k0": 8.1,
-      "kept": 9.8
-     }
-    },
-    "k_hurdle": 0.57,
-    "k_scale": "the 2030 rent",
-    "company_pct": {
-     "k0": 9.9,
-     "kept": 13.0
-    },
-    "next_test_when": "late February 2027 (date not set)",
-    "levels": {
-     "k0": 105.0,
-     "kept": 130.0,
-     "worlds_k0": {
-      "caps_arrives": 104.0,
-      "ample_arrives": 126.0,
-      "ample_slow": 110.0,
-      "caps_slow": 95.0
-     },
-     "weighted_k0": 110.0,
-     "worst_k0": 95.0
-    },
-    "move_pct": {
-     "k0": -12.0,
-     "kept": 9.0,
-     "weighted_k0": -8.0,
-     "worst_k0": -20.0
-    },
-    "band_levels": {
-     "0.08": {
-      "k0": 135.0,
-      "kept": 170.0
-     },
-     "0.09": {
-      "k0": 118.0,
-      "kept": 147.0
-     },
-     "0.10": {
-      "k0": 105.0,
-      "kept": 130.0
-     },
-     "0.11": {
-      "k0": 95.0,
-      "kept": 116.0
-     },
-     "0.12": {
-      "k0": 87.0,
-      "kept": 106.0
-     }
-    },
-    "band_groups": {
-     "0.08": "clears",
-     "0.09": "only_if_rent_lasts",
-     "0.10": "only_if_rent_lasts",
-     "0.11": "does_not_clear",
-     "0.12": "does_not_clear"
-    },
-    "band_holds": false,
-    "band_holds_inner": false,
-    "band_level_change_pct": {
-     "k0": [
-      28.0,
-      -17.0
-     ],
-     "kept": [
-      31.0,
-      -18.0
-     ]
-    },
-    "band_move_pct": {
-     "0.08": {
-      "k0": 13.0,
-      "kept": 42.0
-     },
-     "0.09": {
-      "k0": -1.0,
-      "kept": 23.0
-     },
-     "0.10": {
-      "k0": -12.0,
-      "kept": 9.0
-     },
-     "0.11": {
-      "k0": -20.0,
-      "kept": -2.0
-     },
-     "0.12": {
-      "k0": -27.0,
-      "kept": -11.0
-     }
-    }
-   },
-   {
     "id": "mu",
-    "rank": 6,
+    "rank": 5,
     "ticker": "MU",
     "name": "Micron",
     "group": "only_if_rent_lasts",
@@ -3003,63 +2836,205 @@
     }
    },
    {
-    "id": "gev",
-    "rank": 7,
-    "ticker": "GEV",
-    "name": "GE Vernova",
+    "id": "nvda",
+    "rank": 6,
+    "ticker": "NVDA",
+    "name": "Nvidia",
     "group": "does_not_clear",
-    "price": 744.0,
+    "price": 141.83,
     "currency": "$",
-    "price_date": "2026-12-16",
-    "price_stale": true,
-    "k0_pct": 7.0,
-    "kept_pct": 9.1,
-    "points_from_rent_lasting": 2.1,
+    "price_date": "2026-12-24",
+    "price_stale": false,
+    "k0_pct": 7.7,
+    "kept_pct": 9.3,
+    "points_from_rent_lasting": 1.6,
     "range_pct": [
-     7.0,
-     7.1
+     6.2,
+     9.6
     ],
     "weighted_pct": {
-     "k0": 7.0,
-     "kept": 9.1
+     "k0": 7.9,
+     "kept": 9.9
     },
-    "worst_world": "caps_arrives",
-    "worst_label": "the same in all four",
+    "worst_world": "caps_slow",
+    "worst_label": "Money caps chips, power is slow",
     "worst_pct": {
      "k0": 7.0,
-     "kept": 9.1
+     "kept": 8.5
     },
-    "best_world": "caps_arrives",
-    "best_label": "the same in all four",
+    "best_world": "ample_arrives",
+    "best_label": "Money is ample, power arrives",
     "best_pct": {
-     "k0": 7.0,
-     "kept": 9.1
+     "k0": 9.0,
+     "kept": 11.8
     },
     "range_locked": false,
-    "world_spread_k0_pct": 0.0,
+    "world_spread_k0_pct": 2.0,
     "worlds_pct": {
      "caps_arrives": {
-      "k0": 7.0,
+      "k0": 7.6,
       "kept": 9.1
      },
      "ample_arrives": {
-      "k0": 7.0,
-      "kept": 9.1
+      "k0": 9.0,
+      "kept": 11.8
      },
      "ample_slow": {
-      "k0": 7.0,
-      "kept": 9.1
+      "k0": 7.9,
+      "kept": 9.6
      },
      "caps_slow": {
       "k0": 7.0,
-      "kept": 9.1
+      "kept": 8.5
      }
     },
     "k_hurdle": 1.5,
     "k_scale": "the 2030 rent",
     "company_pct": {
-     "k0": 6.9,
-     "kept": 8.2
+     "k0": 8.4,
+     "kept": 11.1
+    },
+    "next_test_when": "late February 2027 (date not set)",
+    "levels": {
+     "k0": 105.0,
+     "kept": 130.0,
+     "worlds_k0": {
+      "caps_arrives": 104.0,
+      "ample_arrives": 126.0,
+      "ample_slow": 110.0,
+      "caps_slow": 95.0
+     },
+     "weighted_k0": 110.0,
+     "worst_k0": 95.0
+    },
+    "move_pct": {
+     "k0": -26.0,
+     "kept": -9.0,
+     "weighted_k0": -23.0,
+     "worst_k0": -33.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 135.0,
+      "kept": 170.0
+     },
+     "0.09": {
+      "k0": 118.0,
+      "kept": 147.0
+     },
+     "0.10": {
+      "k0": 105.0,
+      "kept": 130.0
+     },
+     "0.11": {
+      "k0": 95.0,
+      "kept": 116.0
+     },
+     "0.12": {
+      "k0": 87.0,
+      "kept": 106.0
+     }
+    },
+    "band_groups": {
+     "0.08": "only_if_rent_lasts",
+     "0.09": "only_if_rent_lasts",
+     "0.10": "does_not_clear",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      28.0,
+      -17.0
+     ],
+     "kept": [
+      31.0,
+      -18.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -5.0,
+      "kept": 20.0
+     },
+     "0.09": {
+      "k0": -17.0,
+      "kept": 4.0
+     },
+     "0.10": {
+      "k0": -26.0,
+      "kept": -9.0
+     },
+     "0.11": {
+      "k0": -33.0,
+      "kept": -18.0
+     },
+     "0.12": {
+      "k0": -38.0,
+      "kept": -25.0
+     }
+    }
+   },
+   {
+    "id": "gev",
+    "rank": 7,
+    "ticker": "GEV",
+    "name": "GE Vernova",
+    "group": "does_not_clear",
+    "price": 796.57,
+    "currency": "$",
+    "price_date": "2026-12-28",
+    "price_stale": false,
+    "k0_pct": 6.7,
+    "kept_pct": 8.7,
+    "points_from_rent_lasting": 2.0,
+    "range_pct": [
+     6.7,
+     6.8
+    ],
+    "weighted_pct": {
+     "k0": 6.7,
+     "kept": 8.7
+    },
+    "worst_world": "caps_arrives",
+    "worst_label": "the same in all four",
+    "worst_pct": {
+     "k0": 6.7,
+     "kept": 8.7
+    },
+    "best_world": "caps_arrives",
+    "best_label": "the same in all four",
+    "best_pct": {
+     "k0": 6.7,
+     "kept": 8.7
+    },
+    "range_locked": false,
+    "world_spread_k0_pct": 0.0,
+    "worlds_pct": {
+     "caps_arrives": {
+      "k0": 6.7,
+      "kept": 8.7
+     },
+     "ample_arrives": {
+      "k0": 6.7,
+      "kept": 8.7
+     },
+     "ample_slow": {
+      "k0": 6.7,
+      "kept": 8.7
+     },
+     "caps_slow": {
+      "k0": 6.7,
+      "kept": 8.7
+     }
+    },
+    "k_hurdle": 1.77,
+    "k_scale": "the 2030 rent",
+    "company_pct": {
+     "k0": 6.6,
+     "kept": 7.9
     },
     "next_test_when": "from 28 January 2027 (date not set)",
     "levels": {
@@ -3075,10 +3050,10 @@
      "worst_k0": 459.0
     },
     "move_pct": {
-     "k0": -38.0,
-     "kept": -13.0,
-     "weighted_k0": -38.0,
-     "worst_k0": -38.0
+     "k0": -42.0,
+     "kept": -18.0,
+     "weighted_k0": -42.0,
+     "worst_k0": -42.0
     },
     "band_levels": {
      "0.08": {
@@ -3104,13 +3079,13 @@
     },
     "band_groups": {
      "0.08": "only_if_rent_lasts",
-     "0.09": "only_if_rent_lasts",
+     "0.09": "does_not_clear",
      "0.10": "does_not_clear",
      "0.11": "does_not_clear",
      "0.12": "does_not_clear"
     },
     "band_holds": false,
-    "band_holds_inner": false,
+    "band_holds_inner": true,
     "band_level_change_pct": {
      "k0": [
       34.0,
@@ -3123,24 +3098,24 @@
     },
     "band_move_pct": {
      "0.08": {
-      "k0": -17.0,
-      "kept": 22.0
+      "k0": -23.0,
+      "kept": 14.0
      },
      "0.09": {
-      "k0": -29.0,
-      "kept": 2.0
+      "k0": -34.0,
+      "kept": -5.0
      },
      "0.10": {
-      "k0": -38.0,
-      "kept": -13.0
+      "k0": -42.0,
+      "kept": -18.0
      },
      "0.11": {
-      "k0": -45.0,
-      "kept": -24.0
+      "k0": -49.0,
+      "kept": -29.0
      },
      "0.12": {
-      "k0": -50.0,
-      "kept": -32.0
+      "k0": -53.0,
+      "kept": -37.0
      }
     }
    },
@@ -3150,58 +3125,58 @@
     "ticker": "AVGO",
     "name": "Broadcom",
     "group": "does_not_clear",
-    "price": 391.05,
+    "price": 398.38,
     "currency": "$",
-    "price_date": "2026-12-18",
-    "price_stale": true,
-    "k0_pct": 6.6,
-    "kept_pct": 9.8,
+    "price_date": "2026-12-24",
+    "price_stale": false,
+    "k0_pct": 6.5,
+    "kept_pct": 9.7,
     "points_from_rent_lasting": 3.2,
     "range_pct": [
-     6.0,
-     7.3
+     5.9,
+     7.2
     ],
     "weighted_pct": {
-     "k0": 6.6,
-     "kept": 10.1
+     "k0": 6.5,
+     "kept": 10.0
     },
     "worst_world": "caps_slow",
     "worst_label": "Money caps chips, power is slow",
     "worst_pct": {
-     "k0": 6.0,
-     "kept": 7.8
+     "k0": 5.9,
+     "kept": 7.7
     },
     "best_world": "ample_arrives",
     "best_label": "Money is ample, power arrives",
     "best_pct": {
-     "k0": 7.3,
-     "kept": 12.6
+     "k0": 7.2,
+     "kept": 12.4
     },
     "range_locked": false,
     "world_spread_k0_pct": 1.3,
     "worlds_pct": {
      "caps_arrives": {
-      "k0": 6.5,
-      "kept": 9.6
-     },
-     "ample_arrives": {
-      "k0": 7.3,
-      "kept": 12.6
-     },
-     "ample_slow": {
-      "k0": 6.5,
+      "k0": 6.4,
       "kept": 9.5
      },
+     "ample_arrives": {
+      "k0": 7.2,
+      "kept": 12.4
+     },
+     "ample_slow": {
+      "k0": 6.4,
+      "kept": 9.4
+     },
      "caps_slow": {
-      "k0": 6.0,
-      "kept": 7.8
+      "k0": 5.9,
+      "kept": 7.7
      }
     },
-    "k_hurdle": 1.08,
+    "k_hurdle": 1.12,
     "k_scale": "the 2030 rent",
     "company_pct": {
-     "k0": 7.8,
-     "kept": 11.8
+     "k0": 7.7,
+     "kept": 11.7
     },
     "next_test_when": "early March 2027 (date not set)",
     "levels": {
@@ -3217,9 +3192,9 @@
      "worst_k0": 201.0
     },
     "move_pct": {
-     "k0": -41.0,
-     "kept": -3.0,
-     "weighted_k0": -40.0,
+     "k0": -42.0,
+     "kept": -5.0,
+     "weighted_k0": -41.0,
      "worst_k0": -49.0
     },
     "band_levels": {
@@ -3265,24 +3240,24 @@
     },
     "band_move_pct": {
      "0.08": {
-      "k0": -22.0,
-      "kept": 32.0
+      "k0": -24.0,
+      "kept": 30.0
      },
      "0.09": {
-      "k0": -33.0,
-      "kept": 12.0
+      "k0": -34.0,
+      "kept": 10.0
      },
      "0.10": {
-      "k0": -41.0,
-      "kept": -3.0
+      "k0": -42.0,
+      "kept": -5.0
      },
      "0.11": {
-      "k0": -47.0,
-      "kept": -15.0
+      "k0": -48.0,
+      "kept": -16.0
      },
      "0.12": {
-      "k0": -52.0,
-      "kept": -24.0
+      "k0": -53.0,
+      "kept": -25.0
      }
     }
    },
@@ -3575,16 +3550,16 @@
   ],
   "side_mean_k0_by_world_pct": {
    "chips": {
-    "caps_arrives": 4.9,
-    "ample_arrives": 13.3,
-    "ample_slow": 5.0,
-    "caps_slow": 1.9
+    "caps_arrives": 4.4,
+    "ample_arrives": 12.8,
+    "ample_slow": 4.5,
+    "caps_slow": 1.5
    },
    "power": {
-    "caps_arrives": 9.0,
-    "ample_arrives": 9.0,
-    "ample_slow": 8.8,
-    "caps_slow": 8.8
+    "caps_arrives": 8.8,
+    "ample_arrives": 8.8,
+    "ample_slow": 8.6,
+    "caps_slow": 8.6
    }
   },
   "worst_world_count": {
@@ -3595,19 +3570,19 @@
   },
   "band_counts": {
    "0.08": {
-    "clears": 5,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 2
-   },
-   "0.09": {
     "clears": 4,
     "only_if_rent_lasts": 4,
     "does_not_clear": 2
    },
+   "0.09": {
+    "clears": 4,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 3
+   },
    "0.10": {
     "clears": 3,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 4
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 5
    },
    "0.11": {
     "clears": 1,
@@ -3616,8 +3591,8 @@
    },
    "0.12": {
     "clears": 1,
-    "only_if_rent_lasts": 3,
-    "does_not_clear": 6
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 7
    }
   }
  },
