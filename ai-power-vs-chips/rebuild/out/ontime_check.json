@@ -219,31 +219,31 @@
  ],
  "epoch_dir": "epoch_20261215",
  "seconds_per_run": {
-  "own": 127.8,
-  "seed_20270101": 132.5,
-  "seed_20270102": 127.2,
-  "seed_20270103": 131.9,
-  "seed_20270104": 128.3,
-  "seed_20270105": 121.3,
-  "seed_20270106": 128.9,
-  "seed_20270107": 126.7,
-  "seed_20270108": 129.7,
-  "seed_20270109": 129.2,
-  "seed_20270110": 127.0,
-  "cp_0": 130.1,
-  "cp_0.15": 125.4,
-  "cp_0.5": 129.4,
-  "cp_0.7": 128.1,
-  "year_0.5": 132.3,
-  "year_0.9": 128.7,
-  "go_-0.3": 119.9,
-  "go_0": 122.6,
-  "go_0.3": 128.9,
-  "go_0.6": 129.9,
-  "held_0.5": 126.2,
-  "held_0.7": 130.3
+  "own": 175.6,
+  "seed_20270101": 198.3,
+  "seed_20270102": 207.2,
+  "seed_20270103": 382.2,
+  "seed_20270104": 383.4,
+  "seed_20270105": 386.6,
+  "seed_20270106": 383.7,
+  "seed_20270107": 389.1,
+  "seed_20270108": 390.0,
+  "seed_20270109": 384.7,
+  "seed_20270110": 382.1,
+  "cp_0": 402.3,
+  "cp_0.15": 399.5,
+  "cp_0.5": 370.4,
+  "cp_0.7": 367.7,
+  "year_0.5": 367.6,
+  "year_0.9": 367.2,
+  "go_-0.3": 367.9,
+  "go_0": 368.3,
+  "go_0.3": 347.2,
+  "go_0.6": 346.9,
+  "held_0.5": 391.9,
+  "held_0.7": 392.0
  },
- "seconds_total": 1539.5,
+ "seconds_total": 4165.4,
  "summary": {
   "runs": 23,
   "runs_done": 23,
@@ -262,23 +262,21 @@
   "cells": 6,
   "cells_that_change": {
    "Power switched on at on-time base rates (low\u2013high case; back-test) | 2027": {
-    "21.2 (17.7\u201323.8; 19.7)": 18,
-    "21.1 (17.6\u201323.8; 19.6)": 3,
-    "21.2 (17.7\u201323.9; 19.7)": 1,
-    "21.1 (17.6\u201323.7; 19.6)": 1
+    "21.1 (17.6\u201323.7; 19.6)": 21,
+    "21.1 (17.6\u201323.8; 19.6)": 1,
+    "21.0 (17.5\u201323.6; 19.55)": 1
    },
    "Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027": {
-    "15% (8%)": 11,
-    "15% (8.5%)": 2,
-    "18% (11%)": 1,
+    "15% (8%)": 13,
+    "17% (10.5%)": 1,
     "16% (9%)": 1,
-    "14% (7.5%)": 1,
     "14% (7%)": 1,
+    "13.5% (7%)": 1,
     "11% (5%)": 1,
-    "14% (8%)": 1,
-    "17% (10%)": 1,
+    "14% (7.5%)": 1,
+    "16.5% (10%)": 1,
     "19% (12%)": 1,
-    "13% (6%)": 1,
+    "12% (6%)": 1,
     "9% (4%)": 1
    },
    "Break-even power switched on: simple; chips the limit in half of runs | 2027": {
@@ -286,22 +284,25 @@
     "25.0; 25.9": 7
    },
    "Power switched on at on-time base rates (low\u2013high case; back-test) | 2028": {
-    "34.0 (28.5\u201336.6; 33.1)": 16,
-    "33.9 (28.5\u201336.5; 33.1)": 2,
-    "33.9 (28.4\u201336.5; 33.1)": 2,
-    "33.8 (28.4\u201336.4; 33.0)": 1,
-    "34.1 (28.6\u201336.7; 33.2)": 1,
-    "33.8 (28.4\u201336.3; 33.0)": 1
+    "34.0 (28.5\u201336.7; 33.2)": 16,
+    "34.0 (28.5\u201336.6; 33.15)": 2,
+    "33.9 (28.5\u201336.6; 33.1)": 2,
+    "33.9 (28.5\u201336.5; 33.1)": 1,
+    "34.1 (28.6\u201336.8; 33.3)": 1,
+    "33.8 (28.4\u201336.4; 33.0)": 1
    },
    "Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028": {
-    "70% (68%)": 9,
-    "69.5% (67.5%)": 5,
-    "68% (66%)": 2,
-    "69% (67%)": 2,
-    "70.5% (68.5%)": 1,
-    "73% (71%)": 2,
-    "66.5% (65%)": 1,
-    "71% (69%)": 1
+    "70% (68%)": 13,
+    "68.5% (67%)": 1,
+    "69% (67%)": 1,
+    "71% (69%)": 1,
+    "69.5% (67.5%)": 1,
+    "73% (71%)": 1,
+    "71% (68.5%)": 1,
+    "68% (66.5%)": 1,
+    "67% (65%)": 1,
+    "71.5% (69%)": 1,
+    "73.5% (71%)": 1
    },
    "Break-even power switched on: simple; chips the limit in half of runs | 2028": {
     "26.8; 27.9": 12,
@@ -328,10 +329,10 @@
     "move": 0.2,
     "unit": "points",
     "family": "seed",
-    "number": "mid case, 2027"
+    "number": "back-test, 2027"
    },
    "on-time odds, links": {
-    "move": 5.8,
+    "move": 5.7,
     "unit": "points",
     "family": "held",
     "number": "mid case, 2027"
@@ -366,8 +367,8 @@
     "12%"
    ],
    "mid case, 2028": [
-    "66.5%",
-    "73%"
+    "67%",
+    "73.5%"
    ],
    "back-test, 2028": [
     "65%",
@@ -430,20 +431,16 @@
   {
    "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
    "year": "2027",
-   "ours": "21.2 (17.7\u201323.8; 19.7)",
+   "ours": "21.1 (17.6\u201323.7; 19.6)",
    "shown_counts": {
-    "21.2 (17.7\u201323.8; 19.7)": 18,
-    "21.1 (17.6\u201323.8; 19.6)": 3,
-    "21.2 (17.7\u201323.9; 19.7)": 1,
-    "21.1 (17.6\u201323.7; 19.6)": 1
+    "21.1 (17.6\u201323.7; 19.6)": 21,
+    "21.1 (17.6\u201323.8; 19.6)": 1,
+    "21.0 (17.5\u201323.6; 19.55)": 1
    },
    "holds": false,
    "runs_that_show_another": [
-    "cp_0.7",
     "go_-0.3",
-    "go_0.3",
-    "go_0.6",
-    "seed_20270104"
+    "go_0.6"
    ]
   },
   {
@@ -451,17 +448,16 @@
    "year": "2027",
    "ours": "15% (8%)",
    "shown_counts": {
-    "15% (8%)": 11,
-    "15% (8.5%)": 2,
-    "18% (11%)": 1,
+    "15% (8%)": 13,
+    "17% (10.5%)": 1,
     "16% (9%)": 1,
-    "14% (7.5%)": 1,
     "14% (7%)": 1,
+    "13.5% (7%)": 1,
     "11% (5%)": 1,
-    "14% (8%)": 1,
-    "17% (10%)": 1,
+    "14% (7.5%)": 1,
+    "16.5% (10%)": 1,
     "19% (12%)": 1,
-    "13% (6%)": 1,
+    "12% (6%)": 1,
     "9% (4%)": 1
    },
    "holds": false,
@@ -475,9 +471,7 @@
     "go_0.3",
     "go_0.6",
     "held_0.5",
-    "held_0.7",
-    "seed_20270108",
-    "year_0.9"
+    "held_0.7"
    ]
   },
   {
@@ -502,14 +496,14 @@
   {
    "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
    "year": "2028",
-   "ours": "34.0 (28.5\u201336.6; 33.1)",
+   "ours": "34.0 (28.5\u201336.7; 33.2)",
    "shown_counts": {
-    "34.0 (28.5\u201336.6; 33.1)": 16,
-    "33.9 (28.5\u201336.5; 33.1)": 2,
-    "33.9 (28.4\u201336.5; 33.1)": 2,
-    "33.8 (28.4\u201336.4; 33.0)": 1,
-    "34.1 (28.6\u201336.7; 33.2)": 1,
-    "33.8 (28.4\u201336.3; 33.0)": 1
+    "34.0 (28.5\u201336.7; 33.2)": 16,
+    "34.0 (28.5\u201336.6; 33.15)": 2,
+    "33.9 (28.5\u201336.6; 33.1)": 2,
+    "33.9 (28.5\u201336.5; 33.1)": 1,
+    "34.1 (28.6\u201336.8; 33.3)": 1,
+    "33.8 (28.4\u201336.4; 33.0)": 1
    },
    "holds": false,
    "runs_that_show_another": [
@@ -527,29 +521,28 @@
    "year": "2028",
    "ours": "70% (68%)",
    "shown_counts": {
-    "70% (68%)": 9,
-    "69.5% (67.5%)": 5,
-    "68% (66%)": 2,
-    "69% (67%)": 2,
-    "70.5% (68.5%)": 1,
-    "73% (71%)": 2,
-    "66.5% (65%)": 1,
-    "71% (69%)": 1
+    "70% (68%)": 13,
+    "68.5% (67%)": 1,
+    "69% (67%)": 1,
+    "71% (69%)": 1,
+    "69.5% (67.5%)": 1,
+    "73% (71%)": 1,
+    "71% (68.5%)": 1,
+    "68% (66.5%)": 1,
+    "67% (65%)": 1,
+    "71.5% (69%)": 1,
+    "73.5% (71%)": 1
    },
    "holds": false,
    "runs_that_show_another": [
     "cp_0",
     "cp_0.15",
     "go_-0.3",
+    "go_0",
     "go_0.3",
     "go_0.6",
     "held_0.5",
     "held_0.7",
-    "seed_20270101",
-    "seed_20270103",
-    "seed_20270104",
-    "seed_20270105",
-    "seed_20270110",
     "year_0.5",
     "year_0.9"
    ]
@@ -587,10 +580,10 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "21.2",
+   "ours": "21.1",
    "shown_counts": {
-    "21.2": 19,
-    "21.1": 4
+    "21.1": 22,
+    "21.0": 1
    },
    "holds": false,
    "largest_move": {
@@ -602,141 +595,141 @@
    },
    "at": {
     "own": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270103": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 21.13,
+     "store": 21.05,
      "raw": null,
      "shown": "21.1",
      "move": -0.03
     },
     "seed_20270105": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "cp_0": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "cp_0.7": {
-     "store": 21.13,
+     "store": 21.05,
      "raw": null,
      "shown": "21.1",
      "move": -0.03
     },
     "year_0.5": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 21.2,
+     "store": 21.12,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.04
     },
     "go_0": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 21.13,
+     "store": 21.05,
      "raw": null,
      "shown": "21.1",
      "move": -0.03
     },
     "go_0.6": {
-     "store": 21.09,
+     "store": 21.01,
      "raw": null,
-     "shown": "21.1",
+     "shown": "21.0",
      "move": -0.07
     },
     "held_0.5": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 21.16,
+     "store": 21.08,
      "raw": null,
-     "shown": "21.2",
+     "shown": "21.1",
      "move": 0.0
     }
    }
@@ -748,10 +741,10 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "17.7",
+   "ours": "17.6",
    "shown_counts": {
-    "17.7": 19,
-    "17.6": 4
+    "17.6": 22,
+    "17.5": 1
    },
    "holds": false,
    "largest_move": {
@@ -763,141 +756,141 @@
    },
    "at": {
     "own": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270103": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 17.64,
+     "store": 17.56,
      "raw": null,
      "shown": "17.6",
      "move": -0.02
     },
     "seed_20270105": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "cp_0": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "cp_0.7": {
-     "store": 17.64,
+     "store": 17.56,
      "raw": null,
      "shown": "17.6",
      "move": -0.02
     },
     "year_0.5": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 17.68,
+     "store": 17.6,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.02
     },
     "go_0": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 17.64,
+     "store": 17.56,
      "raw": null,
      "shown": "17.6",
      "move": -0.02
     },
     "go_0.6": {
-     "store": 17.62,
+     "store": 17.54,
      "raw": null,
-     "shown": "17.6",
+     "shown": "17.5",
      "move": -0.04
     },
     "held_0.5": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 17.66,
+     "store": 17.58,
      "raw": null,
-     "shown": "17.7",
+     "shown": "17.6",
      "move": 0.0
     }
    }
@@ -909,11 +902,11 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "23.8",
+   "ours": "23.7",
    "shown_counts": {
-    "23.8": 21,
-    "23.9": 1,
-    "23.7": 1
+    "23.7": 21,
+    "23.8": 1,
+    "23.6": 1
    },
    "holds": false,
    "largest_move": {
@@ -925,141 +918,141 @@
    },
    "at": {
     "own": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270103": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 23.75,
+     "store": 23.67,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": -0.05
     },
     "seed_20270105": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "cp_0": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "cp_0.7": {
-     "store": 23.75,
+     "store": 23.67,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": -0.05
     },
     "year_0.5": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 23.85,
+     "store": 23.77,
      "raw": null,
-     "shown": "23.9",
+     "shown": "23.8",
      "move": 0.05
     },
     "go_0": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 23.75,
+     "store": 23.67,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": -0.05
     },
     "go_0.6": {
-     "store": 23.7,
+     "store": 23.62,
      "raw": null,
-     "shown": "23.7",
+     "shown": "23.6",
      "move": -0.1
     },
     "held_0.5": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 23.8,
+     "store": 23.72,
      "raw": null,
-     "shown": "23.8",
+     "shown": "23.7",
      "move": 0.0
     }
    }
@@ -1071,156 +1064,156 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "19.7",
+   "ours": "19.6",
    "shown_counts": {
-    "19.7": 19,
-    "19.6": 4
+    "19.6": 22,
+    "19.55": 1
    },
    "holds": false,
    "largest_move": {
     "seed": 0.03,
     "chip-power": 0.03,
     "year": 0.0,
-    "grid-onsite": 0.05,
+    "grid-onsite": 0.06,
     "held": 0.0
    },
    "at": {
     "own": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270103": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 19.64,
+     "store": 19.58,
      "raw": null,
      "shown": "19.6",
      "move": -0.03
     },
     "seed_20270105": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "cp_0": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "cp_0.7": {
-     "store": 19.64,
+     "store": 19.58,
      "raw": null,
      "shown": "19.6",
      "move": -0.03
     },
     "year_0.5": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 19.7,
+     "store": 19.64,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.03
     },
     "go_0": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 19.64,
+     "store": 19.58,
      "raw": null,
      "shown": "19.6",
      "move": -0.03
     },
     "go_0.6": {
-     "store": 19.62,
+     "store": 19.55,
      "raw": null,
-     "shown": "19.6",
-     "move": -0.05
+     "shown": "19.55",
+     "move": -0.06
     },
     "held_0.5": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 19.67,
+     "store": 19.61,
      "raw": null,
-     "shown": "19.7",
+     "shown": "19.6",
      "move": 0.0
     }
    }
@@ -1235,167 +1228,168 @@
    "ours": "15%",
    "shown_counts": {
     "15%": 13,
-    "18%": 1,
-    "16%": 1,
-    "14%": 3,
-    "11%": 1,
     "17%": 1,
+    "16%": 1,
+    "14%": 2,
+    "13.5%": 1,
+    "11%": 1,
+    "16.5%": 1,
     "19%": 1,
-    "13%": 1,
+    "12%": 1,
     "9%": 1
    },
    "holds": false,
    "largest_move": {
-    "seed": 0.2,
+    "seed": 0.1,
     "chip-power": 2.5,
     "year": 0.2,
     "grid-onsite": 4.0,
-    "held": 5.8
+    "held": 5.7
    },
    "at": {
     "own": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 0.151,
+     "store": 0.147,
      "raw": null,
      "shown": "15%",
      "move": -0.1
     },
     "seed_20270103": {
-     "store": 0.15,
+     "store": 0.147,
      "raw": null,
      "shown": "15%",
-     "move": -0.2
+     "move": -0.1
     },
     "seed_20270104": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
     "seed_20270105": {
-     "store": 0.151,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
-     "move": -0.1
+     "move": 0.0
     },
     "seed_20270106": {
-     "store": 0.151,
+     "store": 0.147,
      "raw": null,
      "shown": "15%",
      "move": -0.1
     },
     "seed_20270107": {
-     "store": 0.151,
-     "raw": null,
-     "shown": "15%",
-     "move": -0.1
-    },
-    "seed_20270108": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
+    "seed_20270108": {
+     "store": 0.149,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.1
+    },
     "seed_20270109": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 0.152,
+     "store": 0.148,
      "raw": null,
      "shown": "15%",
      "move": 0.0
     },
     "cp_0": {
-     "store": 0.177,
+     "store": 0.173,
      "raw": null,
-     "shown": "18%",
+     "shown": "17%",
      "move": 2.5
     },
     "cp_0.15": {
-     "store": 0.163,
+     "store": 0.159,
      "raw": null,
      "shown": "16%",
      "move": 1.1
     },
     "cp_0.5": {
-     "store": 0.141,
+     "store": 0.137,
      "raw": null,
      "shown": "14%",
      "move": -1.1
     },
     "cp_0.7": {
-     "store": 0.139,
+     "store": 0.135,
      "raw": null,
-     "shown": "14%",
+     "shown": "13.5%",
      "move": -1.3
     },
     "year_0.5": {
-     "store": 0.15,
+     "store": 0.146,
      "raw": null,
      "shown": "15%",
      "move": -0.2
     },
     "year_0.9": {
-     "store": 0.153,
+     "store": 0.15,
      "raw": null,
      "shown": "15%",
-     "move": 0.1
+     "move": 0.2
     },
     "go_-0.3": {
-     "store": 0.112,
+     "store": 0.108,
      "raw": null,
      "shown": "11%",
      "move": -4.0
     },
     "go_0": {
-     "store": 0.144,
+     "store": 0.141,
      "raw": null,
      "shown": "14%",
-     "move": -0.8
+     "move": -0.7
     },
     "go_0.3": {
-     "store": 0.169,
+     "store": 0.165,
      "raw": null,
-     "shown": "17%",
+     "shown": "16.5%",
      "move": 1.7
     },
     "go_0.6": {
-     "store": 0.189,
+     "store": 0.186,
      "raw": null,
      "shown": "19%",
-     "move": 3.7
+     "move": 3.8
     },
     "held_0.5": {
-     "store": 0.126,
+     "store": 0.122,
      "raw": null,
-     "shown": "13%",
+     "shown": "12%",
      "move": -2.6
     },
     "held_0.7": {
-     "store": 0.094,
+     "store": 0.091,
      "raw": null,
      "shown": "9%",
-     "move": -5.8
+     "move": -5.7
     }
    },
    "direction_holds": true,
    "whole_percent_holds": false,
-   "lowest": 0.094,
-   "highest": 0.189
+   "lowest": 0.091,
+   "highest": 0.186
   },
   {
    "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
@@ -1406,13 +1400,12 @@
    "move_unit": "points",
    "ours": "8%",
    "shown_counts": {
-    "8%": 12,
-    "8.5%": 2,
-    "11%": 1,
+    "8%": 13,
+    "10.5%": 1,
     "9%": 1,
-    "7.5%": 1,
-    "7%": 1,
+    "7%": 2,
     "5%": 1,
+    "7.5%": 1,
     "10%": 1,
     "12%": 1,
     "6%": 1,
@@ -1420,156 +1413,156 @@
    },
    "holds": false,
    "largest_move": {
-    "seed": 0.1,
+    "seed": 0.2,
     "chip-power": 2.3,
     "year": 0.2,
-    "grid-onsite": 3.6,
-    "held": 4.5
+    "grid-onsite": 3.5,
+    "held": 4.4
    },
    "at": {
     "own": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "seed_20270103": {
-     "store": 0.083,
+     "store": 0.08,
      "raw": null,
      "shown": "8%",
-     "move": -0.1
+     "move": -0.2
     },
     "seed_20270104": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "seed_20270105": {
-     "store": 0.083,
+     "store": 0.081,
      "raw": null,
      "shown": "8%",
      "move": -0.1
     },
     "seed_20270106": {
-     "store": 0.083,
+     "store": 0.081,
      "raw": null,
      "shown": "8%",
      "move": -0.1
     },
     "seed_20270107": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 0.085,
+     "store": 0.083,
      "raw": null,
-     "shown": "8.5%",
+     "shown": "8%",
      "move": 0.1
     },
     "seed_20270109": {
-     "store": 0.084,
+     "store": 0.081,
      "raw": null,
      "shown": "8%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270110": {
-     "store": 0.084,
+     "store": 0.082,
      "raw": null,
      "shown": "8%",
      "move": 0.0
     },
     "cp_0": {
-     "store": 0.107,
+     "store": 0.105,
      "raw": null,
-     "shown": "11%",
+     "shown": "10.5%",
      "move": 2.3
     },
     "cp_0.15": {
-     "store": 0.094,
+     "store": 0.092,
      "raw": null,
      "shown": "9%",
      "move": 1.0
     },
     "cp_0.5": {
-     "store": 0.075,
+     "store": 0.073,
      "raw": null,
-     "shown": "7.5%",
+     "shown": "7%",
      "move": -0.9
     },
     "cp_0.7": {
-     "store": 0.073,
+     "store": 0.071,
      "raw": null,
      "shown": "7%",
      "move": -1.1
     },
     "year_0.5": {
-     "store": 0.082,
+     "store": 0.08,
      "raw": null,
      "shown": "8%",
      "move": -0.2
     },
     "year_0.9": {
-     "store": 0.085,
+     "store": 0.083,
      "raw": null,
-     "shown": "8.5%",
+     "shown": "8%",
      "move": 0.1
     },
     "go_-0.3": {
-     "store": 0.051,
+     "store": 0.05,
      "raw": null,
      "shown": "5%",
-     "move": -3.3
+     "move": -3.2
     },
     "go_0": {
-     "store": 0.077,
+     "store": 0.075,
      "raw": null,
-     "shown": "8%",
+     "shown": "7.5%",
      "move": -0.7
     },
     "go_0.3": {
-     "store": 0.1,
+     "store": 0.098,
      "raw": null,
      "shown": "10%",
      "move": 1.6
     },
     "go_0.6": {
-     "store": 0.12,
+     "store": 0.117,
      "raw": null,
      "shown": "12%",
-     "move": 3.6
+     "move": 3.5
     },
     "held_0.5": {
-     "store": 0.062,
+     "store": 0.06,
      "raw": null,
      "shown": "6%",
      "move": -2.2
     },
     "held_0.7": {
-     "store": 0.039,
+     "store": 0.038,
      "raw": null,
      "shown": "4%",
-     "move": -4.5
+     "move": -4.4
     }
    },
    "direction_holds": true,
    "whole_percent_holds": false,
-   "lowest": 0.039,
-   "highest": 0.12
+   "lowest": 0.038,
+   "highest": 0.117
   },
   {
    "row": "Break-even power switched on: simple; chips the limit in half of runs",
@@ -1901,154 +1894,154 @@
    "move_unit": "GW",
    "ours": "34.0",
    "shown_counts": {
-    "34.0": 16,
-    "33.9": 4,
-    "33.8": 2,
-    "34.1": 1
+    "34.0": 18,
+    "33.9": 3,
+    "34.1": 1,
+    "33.8": 1
    },
    "holds": false,
    "largest_move": {
     "seed": 0.08,
-    "chip-power": 0.12,
+    "chip-power": 0.11,
     "year": 0.0,
-    "grid-onsite": 0.2,
+    "grid-onsite": 0.19,
     "held": 0.0
    },
    "at": {
     "own": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 33.91,
+     "store": 33.97,
      "raw": null,
-     "shown": "33.9",
-     "move": -0.05
+     "shown": "34.0",
+     "move": -0.04
     },
     "seed_20270103": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 33.88,
+     "store": 33.93,
      "raw": null,
      "shown": "33.9",
      "move": -0.08
     },
     "seed_20270105": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "cp_0": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 33.92,
+     "store": 33.98,
      "raw": null,
-     "shown": "33.9",
-     "move": -0.04
+     "shown": "34.0",
+     "move": -0.03
     },
     "cp_0.7": {
-     "store": 33.84,
+     "store": 33.9,
      "raw": null,
-     "shown": "33.8",
-     "move": -0.12
+     "shown": "33.9",
+     "move": -0.11
     },
     "year_0.5": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 34.07,
+     "store": 34.13,
      "raw": null,
      "shown": "34.1",
-     "move": 0.11
+     "move": 0.12
     },
     "go_0": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 33.88,
+     "store": 33.93,
      "raw": null,
      "shown": "33.9",
      "move": -0.08
     },
     "go_0.6": {
-     "store": 33.76,
+     "store": 33.82,
      "raw": null,
      "shown": "33.8",
-     "move": -0.2
+     "move": -0.19
     },
     "held_0.5": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 33.96,
+     "store": 34.01,
      "raw": null,
      "shown": "34.0",
      "move": 0.0
@@ -2064,9 +2057,9 @@
    "move_unit": "GW",
    "ours": "28.5",
    "shown_counts": {
-    "28.5": 18,
-    "28.4": 4,
-    "28.6": 1
+    "28.5": 21,
+    "28.6": 1,
+    "28.4": 1
    },
    "holds": false,
    "largest_move": {
@@ -2078,139 +2071,139 @@
    },
    "at": {
     "own": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 28.46,
+     "store": 28.5,
      "raw": null,
      "shown": "28.5",
      "move": -0.03
     },
     "seed_20270103": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 28.43,
+     "store": 28.47,
      "raw": null,
-     "shown": "28.4",
+     "shown": "28.5",
      "move": -0.06
     },
     "seed_20270105": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "cp_0": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 28.47,
+     "store": 28.51,
      "raw": null,
      "shown": "28.5",
      "move": -0.02
     },
     "cp_0.7": {
-     "store": 28.41,
+     "store": 28.45,
      "raw": null,
-     "shown": "28.4",
+     "shown": "28.5",
      "move": -0.08
     },
     "year_0.5": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 28.56,
+     "store": 28.6,
      "raw": null,
      "shown": "28.6",
      "move": 0.07
     },
     "go_0": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 28.43,
+     "store": 28.47,
      "raw": null,
-     "shown": "28.4",
+     "shown": "28.5",
      "move": -0.06
     },
     "go_0.6": {
-     "store": 28.36,
+     "store": 28.4,
      "raw": null,
      "shown": "28.4",
      "move": -0.13
     },
     "held_0.5": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 28.49,
+     "store": 28.53,
      "raw": null,
      "shown": "28.5",
      "move": 0.0
@@ -2224,13 +2217,13 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "36.6",
+   "ours": "36.7",
    "shown_counts": {
-    "36.6": 16,
-    "36.5": 4,
-    "36.4": 1,
-    "36.7": 1,
-    "36.3": 1
+    "36.7": 16,
+    "36.6": 4,
+    "36.5": 1,
+    "36.8": 1,
+    "36.4": 1
    },
    "holds": false,
    "largest_move": {
@@ -2242,141 +2235,141 @@
    },
    "at": {
     "own": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 36.52,
+     "store": 36.59,
      "raw": null,
-     "shown": "36.5",
+     "shown": "36.6",
      "move": -0.06
     },
     "seed_20270103": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 36.49,
+     "store": 36.56,
      "raw": null,
-     "shown": "36.5",
+     "shown": "36.6",
      "move": -0.09
     },
     "seed_20270105": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270106": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270108": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "cp_0": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "cp_0.15": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "cp_0.5": {
-     "store": 36.53,
+     "store": 36.6,
      "raw": null,
-     "shown": "36.5",
+     "shown": "36.6",
      "move": -0.05
     },
     "cp_0.7": {
-     "store": 36.44,
+     "store": 36.51,
      "raw": null,
-     "shown": "36.4",
+     "shown": "36.5",
      "move": -0.14
     },
     "year_0.5": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 36.73,
+     "store": 36.8,
      "raw": null,
-     "shown": "36.7",
+     "shown": "36.8",
      "move": 0.15
     },
     "go_0": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 36.49,
+     "store": 36.56,
      "raw": null,
-     "shown": "36.5",
+     "shown": "36.6",
      "move": -0.09
     },
     "go_0.6": {
-     "store": 36.34,
+     "store": 36.41,
      "raw": null,
-     "shown": "36.3",
+     "shown": "36.4",
      "move": -0.24
     },
     "held_0.5": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 36.58,
+     "store": 36.65,
      "raw": null,
-     "shown": "36.6",
+     "shown": "36.7",
      "move": 0.0
     }
    }
@@ -2388,157 +2381,159 @@
    "unit": "GW",
    "read": "stored",
    "move_unit": "GW",
-   "ours": "33.1",
+   "ours": "33.2",
    "shown_counts": {
-    "33.1": 20,
-    "33.0": 2,
-    "33.2": 1
+    "33.2": 16,
+    "33.15": 2,
+    "33.1": 3,
+    "33.3": 1,
+    "33.0": 1
    },
    "holds": false,
    "largest_move": {
-    "seed": 0.08,
-    "chip-power": 0.11,
+    "seed": 0.07,
+    "chip-power": 0.1,
     "year": 0.0,
     "grid-onsite": 0.18,
     "held": 0.0
    },
    "at": {
     "own": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "seed_20270102": {
-     "store": 33.1,
+     "store": 33.15,
      "raw": null,
-     "shown": "33.1",
-     "move": -0.04
+     "shown": "33.15",
+     "move": -0.03
     },
     "seed_20270103": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "seed_20270104": {
-     "store": 33.06,
-     "raw": null,
-     "shown": "33.1",
-     "move": -0.08
-    },
-    "seed_20270105": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "seed_20270106": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "seed_20270107": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "seed_20270108": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "seed_20270109": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "seed_20270110": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "cp_0": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "cp_0.15": {
-     "store": 33.14,
-     "raw": null,
-     "shown": "33.1",
-     "move": 0.0
-    },
-    "cp_0.5": {
      "store": 33.11,
      "raw": null,
      "shown": "33.1",
+     "move": -0.07
+    },
+    "seed_20270105": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 33.15,
+     "raw": null,
+     "shown": "33.15",
      "move": -0.03
     },
     "cp_0.7": {
-     "store": 33.03,
-     "raw": null,
-     "shown": "33.0",
-     "move": -0.11
-    },
-    "year_0.5": {
-     "store": 33.14,
+     "store": 33.08,
      "raw": null,
      "shown": "33.1",
+     "move": -0.1
+    },
+    "year_0.5": {
+     "store": 33.18,
+     "raw": null,
+     "shown": "33.2",
      "move": 0.0
     },
     "year_0.9": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "go_-0.3": {
-     "store": 33.24,
+     "store": 33.29,
      "raw": null,
-     "shown": "33.2",
-     "move": 0.1
+     "shown": "33.3",
+     "move": 0.11
     },
     "go_0": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "go_0.3": {
-     "store": 33.06,
+     "store": 33.11,
      "raw": null,
      "shown": "33.1",
-     "move": -0.08
+     "move": -0.07
     },
     "go_0.6": {
-     "store": 32.96,
+     "store": 33.0,
      "raw": null,
      "shown": "33.0",
      "move": -0.18
     },
     "held_0.5": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     },
     "held_0.7": {
-     "store": 33.14,
+     "store": 33.18,
      "raw": null,
-     "shown": "33.1",
+     "shown": "33.2",
      "move": 0.0
     }
    }
@@ -2552,167 +2547,169 @@
    "move_unit": "points",
    "ours": "70%",
    "shown_counts": {
-    "70%": 9,
-    "69.5%": 5,
-    "68%": 2,
-    "69%": 2,
-    "70.5%": 1,
-    "73%": 2,
-    "66.5%": 1,
-    "71%": 1
+    "70%": 13,
+    "68.5%": 1,
+    "69%": 1,
+    "71%": 2,
+    "69.5%": 1,
+    "73%": 1,
+    "68%": 1,
+    "67%": 1,
+    "71.5%": 1,
+    "73.5%": 1
    },
    "holds": false,
    "largest_move": {
     "seed": 0.1,
-    "chip-power": 1.3,
-    "year": 0.9,
-    "grid-onsite": 3.2,
+    "chip-power": 1.4,
+    "year": 0.8,
+    "grid-onsite": 3.1,
     "held": 3.6
    },
    "at": {
     "own": {
-     "store": 0.696,
+     "store": 0.699,
      "raw": null,
      "shown": "70%",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 0.695,
+     "store": 0.698,
      "raw": null,
-     "shown": "69.5%",
+     "shown": "70%",
      "move": -0.1
     },
     "seed_20270102": {
-     "store": 0.696,
+     "store": 0.698,
      "raw": null,
      "shown": "70%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270103": {
-     "store": 0.695,
+     "store": 0.698,
      "raw": null,
-     "shown": "69.5%",
+     "shown": "70%",
      "move": -0.1
     },
     "seed_20270104": {
-     "store": 0.695,
+     "store": 0.698,
      "raw": null,
-     "shown": "69.5%",
+     "shown": "70%",
      "move": -0.1
     },
     "seed_20270105": {
-     "store": 0.695,
+     "store": 0.698,
      "raw": null,
-     "shown": "69.5%",
+     "shown": "70%",
      "move": -0.1
     },
     "seed_20270106": {
-     "store": 0.696,
+     "store": 0.699,
      "raw": null,
      "shown": "70%",
      "move": 0.0
     },
     "seed_20270107": {
-     "store": 0.696,
+     "store": 0.698,
      "raw": null,
      "shown": "70%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270108": {
-     "store": 0.696,
+     "store": 0.699,
      "raw": null,
      "shown": "70%",
      "move": 0.0
     },
     "seed_20270109": {
-     "store": 0.696,
+     "store": 0.699,
      "raw": null,
      "shown": "70%",
      "move": 0.0
     },
     "seed_20270110": {
-     "store": 0.695,
+     "store": 0.698,
      "raw": null,
-     "shown": "69.5%",
+     "shown": "70%",
      "move": -0.1
     },
     "cp_0": {
-     "store": 0.683,
+     "store": 0.685,
      "raw": null,
-     "shown": "68%",
-     "move": -1.3
+     "shown": "68.5%",
+     "move": -1.4
     },
     "cp_0.15": {
-     "store": 0.691,
+     "store": 0.693,
      "raw": null,
      "shown": "69%",
-     "move": -0.5
+     "move": -0.6
     },
     "cp_0.5": {
-     "store": 0.701,
+     "store": 0.704,
      "raw": null,
      "shown": "70%",
      "move": 0.5
     },
     "cp_0.7": {
-     "store": 0.697,
+     "store": 0.7,
      "raw": null,
      "shown": "70%",
      "move": 0.1
     },
     "year_0.5": {
-     "store": 0.705,
+     "store": 0.707,
      "raw": null,
-     "shown": "70.5%",
-     "move": 0.9
+     "shown": "71%",
+     "move": 0.8
     },
     "year_0.9": {
-     "store": 0.692,
+     "store": 0.695,
      "raw": null,
-     "shown": "69%",
+     "shown": "69.5%",
      "move": -0.4
     },
     "go_-0.3": {
-     "store": 0.728,
+     "store": 0.73,
      "raw": null,
      "shown": "73%",
-     "move": 3.2
+     "move": 3.1
     },
     "go_0": {
-     "store": 0.703,
+     "store": 0.706,
      "raw": null,
-     "shown": "70%",
+     "shown": "71%",
      "move": 0.7
     },
     "go_0.3": {
-     "store": 0.682,
+     "store": 0.684,
      "raw": null,
      "shown": "68%",
-     "move": -1.4
+     "move": -1.5
     },
     "go_0.6": {
-     "store": 0.665,
+     "store": 0.668,
      "raw": null,
-     "shown": "66.5%",
+     "shown": "67%",
      "move": -3.1
     },
     "held_0.5": {
-     "store": 0.712,
+     "store": 0.715,
      "raw": null,
-     "shown": "71%",
+     "shown": "71.5%",
      "move": 1.6
     },
     "held_0.7": {
-     "store": 0.732,
+     "store": 0.735,
      "raw": null,
-     "shown": "73%",
+     "shown": "73.5%",
      "move": 3.6
     }
    },
    "direction_holds": true,
    "whole_percent_holds": false,
-   "lowest": 0.665,
-   "highest": 0.732
+   "lowest": 0.668,
+   "highest": 0.735
   },
   {
    "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
@@ -2723,167 +2720,167 @@
    "move_unit": "points",
    "ours": "68%",
    "shown_counts": {
-    "68%": 9,
-    "67.5%": 5,
-    "66%": 2,
+    "68%": 13,
     "67%": 2,
-    "68.5%": 1,
+    "69%": 2,
+    "67.5%": 1,
     "71%": 2,
-    "65%": 1,
-    "69%": 1
+    "68.5%": 1,
+    "66.5%": 1,
+    "65%": 1
    },
    "holds": false,
    "largest_move": {
-    "seed": 0.1,
-    "chip-power": 1.2,
-    "year": 0.9,
-    "grid-onsite": 3.0,
-    "held": 3.4
+    "seed": 0.2,
+    "chip-power": 1.3,
+    "year": 0.8,
+    "grid-onsite": 2.9,
+    "held": 3.3
    },
    "at": {
     "own": {
-     "store": 0.676,
+     "store": 0.679,
      "raw": null,
      "shown": "68%",
      "move": 0.0
     },
     "seed_20270101": {
-     "store": 0.675,
+     "store": 0.678,
      "raw": null,
-     "shown": "67.5%",
+     "shown": "68%",
      "move": -0.1
     },
     "seed_20270102": {
+     "store": 0.679,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270103": {
      "store": 0.677,
      "raw": null,
      "shown": "68%",
-     "move": 0.1
-    },
-    "seed_20270103": {
-     "store": 0.675,
-     "raw": null,
-     "shown": "67.5%",
-     "move": -0.1
+     "move": -0.2
     },
     "seed_20270104": {
-     "store": 0.675,
+     "store": 0.677,
      "raw": null,
-     "shown": "67.5%",
-     "move": -0.1
+     "shown": "68%",
+     "move": -0.2
     },
     "seed_20270105": {
-     "store": 0.675,
+     "store": 0.678,
      "raw": null,
-     "shown": "67.5%",
+     "shown": "68%",
      "move": -0.1
     },
     "seed_20270106": {
-     "store": 0.676,
+     "store": 0.678,
      "raw": null,
      "shown": "68%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270107": {
-     "store": 0.676,
+     "store": 0.678,
      "raw": null,
      "shown": "68%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270108": {
-     "store": 0.676,
+     "store": 0.678,
      "raw": null,
      "shown": "68%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270109": {
-     "store": 0.676,
+     "store": 0.678,
      "raw": null,
      "shown": "68%",
-     "move": 0.0
+     "move": -0.1
     },
     "seed_20270110": {
-     "store": 0.675,
+     "store": 0.678,
      "raw": null,
-     "shown": "67.5%",
+     "shown": "68%",
      "move": -0.1
     },
     "cp_0": {
-     "store": 0.664,
-     "raw": null,
-     "shown": "66%",
-     "move": -1.2
-    },
-    "cp_0.15": {
-     "store": 0.671,
+     "store": 0.666,
      "raw": null,
      "shown": "67%",
-     "move": -0.5
+     "move": -1.3
+    },
+    "cp_0.15": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": -0.6
     },
     "cp_0.5": {
-     "store": 0.681,
+     "store": 0.684,
      "raw": null,
      "shown": "68%",
      "move": 0.5
     },
     "cp_0.7": {
-     "store": 0.677,
+     "store": 0.68,
      "raw": null,
      "shown": "68%",
      "move": 0.1
     },
     "year_0.5": {
+     "store": 0.687,
+     "raw": null,
+     "shown": "69%",
+     "move": 0.8
+    },
+    "year_0.9": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.4
+    },
+    "go_-0.3": {
+     "store": 0.708,
+     "raw": null,
+     "shown": "71%",
+     "move": 2.9
+    },
+    "go_0": {
      "store": 0.685,
      "raw": null,
      "shown": "68.5%",
-     "move": 0.9
-    },
-    "year_0.9": {
-     "store": 0.673,
-     "raw": null,
-     "shown": "67%",
-     "move": -0.3
-    },
-    "go_-0.3": {
-     "store": 0.706,
-     "raw": null,
-     "shown": "71%",
-     "move": 3.0
-    },
-    "go_0": {
-     "store": 0.683,
-     "raw": null,
-     "shown": "68%",
-     "move": 0.7
+     "move": 0.6
     },
     "go_0.3": {
-     "store": 0.663,
+     "store": 0.665,
      "raw": null,
-     "shown": "66%",
-     "move": -1.3
+     "shown": "66.5%",
+     "move": -1.4
     },
     "go_0.6": {
-     "store": 0.648,
+     "store": 0.65,
      "raw": null,
      "shown": "65%",
-     "move": -2.8
+     "move": -2.9
     },
     "held_0.5": {
-     "store": 0.691,
+     "store": 0.694,
      "raw": null,
      "shown": "69%",
      "move": 1.5
     },
     "held_0.7": {
-     "store": 0.71,
+     "store": 0.712,
      "raw": null,
      "shown": "71%",
-     "move": 3.4
+     "move": 3.3
     }
    },
    "direction_holds": true,
    "whole_percent_holds": false,
-   "lowest": 0.648,
-   "highest": 0.71
+   "lowest": 0.65,
+   "highest": 0.712
   },
   {
    "row": "Break-even power switched on: simple; chips the limit in half of runs",
@@ -3212,15 +3209,15 @@
   "own": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3236,15 +3233,15 @@
   "seed_20270101": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3260,15 +3257,15 @@
   "seed_20270102": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8542,
+    0.732,
+    0.8556,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8338,
+    0.6809,
+    0.8349,
     1.0,
     1.0
    ],
@@ -3284,15 +3281,15 @@
   "seed_20270103": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3308,15 +3305,15 @@
   "seed_20270104": {
    "k_mid": [
     1.0,
-    0.7361,
-    0.8533,
+    0.7334,
+    0.8547,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6845,
-    0.8328,
+    0.6823,
+    0.8339,
     1.0,
     1.0
    ],
@@ -3332,15 +3329,15 @@
   "seed_20270105": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3356,15 +3353,15 @@
   "seed_20270106": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3380,15 +3377,15 @@
   "seed_20270107": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3404,15 +3401,15 @@
   "seed_20270108": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3428,15 +3425,15 @@
   "seed_20270109": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3452,15 +3449,15 @@
   "seed_20270110": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3476,15 +3473,15 @@
   "cp_0": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3500,15 +3497,15 @@
   "cp_0.15": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3524,15 +3521,15 @@
   "cp_0.5": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8544,
+    0.732,
+    0.8558,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.834,
+    0.6809,
+    0.8351,
     1.0,
     1.0
    ],
@@ -3548,15 +3545,15 @@
   "cp_0.7": {
    "k_mid": [
     1.0,
-    0.7361,
-    0.8546,
+    0.7334,
+    0.856,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6845,
-    0.8342,
+    0.6823,
+    0.8353,
     1.0,
     1.0
    ],
@@ -3572,15 +3569,15 @@
   "year_0.5": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3596,15 +3593,15 @@
   "year_0.9": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3620,15 +3617,15 @@
   "go_-0.3": {
    "k_mid": [
     1.0,
-    0.7335,
-    0.8518,
+    0.7307,
+    0.8532,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6817,
-    0.8311,
+    0.6795,
+    0.8322,
     1.0,
     1.0
    ],
@@ -3644,15 +3641,15 @@
   "go_0": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3668,15 +3665,15 @@
   "go_0.3": {
    "k_mid": [
     1.0,
-    0.7361,
-    0.8533,
+    0.7334,
+    0.8547,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6845,
-    0.8328,
+    0.6823,
+    0.8339,
     1.0,
     1.0
    ],
@@ -3692,15 +3689,15 @@
   "go_0.6": {
    "k_mid": [
     1.0,
-    0.7375,
-    0.8547,
+    0.7347,
+    0.8561,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6859,
-    0.8343,
+    0.6837,
+    0.8354,
     1.0,
     1.0
    ],
@@ -3716,15 +3713,15 @@
   "held_0.5": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
@@ -3740,15 +3737,15 @@
   "held_0.7": {
    "k_mid": [
     1.0,
-    0.7348,
-    0.8532,
+    0.732,
+    0.8546,
     1.0,
     1.0
    ],
    "k_backtest": [
     1.0,
-    0.6831,
-    0.8326,
+    0.6809,
+    0.8337,
     1.0,
     1.0
    ],
