@@ -35,6 +35,8 @@ def iso_long(d):
 
 def iso_span(a, b):
     """2026-12-07, 2026-12-18 -> 7 to 18 December 2026 (WP102: footer dates read from output files)."""
+    if a == b:                     # WP150: one date, not a span ("30 to 30 December")
+        return iso_long(a)
     if a[:7] == b[:7]:
         return "%d to %s" % (int(a[8:10]), iso_long(b))
     return "%s to %s" % (iso_long(a), iso_long(b))
@@ -590,6 +592,17 @@ def _lvl_base_ok(i, key):
     r_ = [x for x in BOOK["display"]["rows"] if x["id"] == i][0]
     assert a_ == b_ == hu(abs(Decimal(str(r_["move_pct"][key]))), 0), (i, key, a_, b_, r_["move_pct"][key])
     return True
+
+
+def share_word(k, word, lo, hi):
+    """WP150: the words for a share of the rent. The fixed word of the state the sentence was written for (for example
+    'about half' for 0.45-0.60) stays inside its own range; outside it the share is given as a percentage rounded once to
+    the nearest 5% from the stored k."""
+    k = Decimal(str(k))
+    if Decimal(str(lo)) <= k <= Decimal(str(hi)):
+        return word
+    assert Decimal("0.1") < k < Decimal("0.9"), k
+    return f"about {int(_q(k * 20, 0)) * 5}%"
 
 
 def _nv_state():
@@ -1493,7 +1506,7 @@ def sec_decision():
          f"${hu(VR['display']['revenue_b']['w_arrives']['2027'], 1)}B when power arrives and ${hu(VR['display']['revenue_b']['w_slow']['2027'], 1)}B when it is slow, and the shares are worth "
          f"${hu(VR['display']['value_per_share']['w_arrives']['k0'])}{NDASH}{hu(VR['display']['value_per_share']['w_arrives']['k1'])} and "
          f"${hu(VR['display']['value_per_share']['w_slow']['k0'])}{NDASH}{hu(VR['display']['value_per_share']['w_slow']['k1'])} (k = 0 to k = 1)",
-         f"At ${hu(VR['display']['price'])} Vertiv{RSQ}s price pays for its own 2030 frame (about ${hu(VR['display']['frame_end_2030_b'], 1)}B of sales at a 27% margin, kept for good). "
+         f"At ${_vr_px()} Vertiv{RSQ}s price pays for its own 2030 frame (about ${hu(VR['display']['frame_end_2030_b'], 1)}B of sales at a 27% margin, kept for good). "
          f"On our link path a buyer earns {hu(VR['display']['irr_pct']['lead']['k0'], 1)}{NDASH}{hu(VR['display']['irr_pct']['lead']['k1'], 1)}% a year: no long. No short before the 2027 sales guide (February 2027), because our 2027 sales "
          f"(${hu(VR['display']['revenue_b']['lead']['2027'], 1)}B) are above the frame{RSQ}s (${hu(VR['display']['rule_2027_sales_b']['frame_rate'], 1)}B); the gap is in 2029{NDASH}2030 (section 4)"],
     ]
@@ -1979,7 +1992,8 @@ def turbine_street_block():
         se_both = "k is about 0: the price pays for the order book and nothing after"
     else:
         assert 0.15 <= kb <= 0.35, kb
-        se_both = f"k is {hu(kb, 2)}: the price pays for the order book and about a quarter of the 2030 rent after it"
+        se_both = (f"k is {hu(kb, 2)}: the price pays for the order book and {share_word(kb, 'about a quarter', 0.22, 0.28)} "
+                   f"of the 2030 rent after it")
     below = {c: (1 - Decimal(str(x["price"]["central"])) / Decimal(str(x["record_close"]["value"]))) * 100 for c, x in (("g", gi), ("s", si))}
     assert below["g"] > 0 and below["s"] > 0
     assert gi["price"]["central"] > gi["price"]["previous"]["central"] and si["price"]["central"] > si["price"]["previous"]["central"]
@@ -2281,7 +2295,8 @@ def street_nvidia():
         assert 0.4 <= k["outlook"] <= 0.65 and px["walk_move"] < 0 and px["rise"] > 0 and _lvl_base_ok("nvda", "kept")
         title = "the share price is now above our path"
         pays = (f"the price pays for more than our P50 with the 2030 rent kept for good (k = {hu(k['money'], 2)}), or for "
-                f"Nvidia{RSQ}s own outlook held flat with about half of the 2030 rent kept after 2030 (k = {hu(k['outlook'], 2)})")
+                f"Nvidia{RSQ}s own outlook held flat with {share_word(k['outlook'], 'about half', 0.45, 0.6)} of the 2030 rent kept "
+                f"after 2030 (k = {hu(k['outlook'], 2)})")
         so = (f"So the price is no longer at our path: after a rise of {hu(px['rise'], 0)}% from the close of {px['prev_date']} "
               f"(${px['prev']}) it is {hu(-px['walk_move'], 0)}% above our walk-away level (${px['walk']}) {lb('E')}. Our money "
               f"view gives no long, and no short on valuation alone; the gap with the Street is still in earnings {lb('I')}.")
@@ -2629,7 +2644,7 @@ def book_block():
                     f"{hu(kn['gap_pct']['k0']['min'], 1)}{NDASH}{hu(kn['gap_pct']['k0']['max'], 1)} points a year at k = 0 in each "
                     f"world. With the rent kept it fails in {WORD[len(fw)].lower()} of the four worlds (when {WN[fw[0]]}, and when "
                     f"{WN[fw[1]]}): Broadcom earns up to {hu(-gmin, 1)} points a year more, and Nvidia at most {hu(gmax, 1)} more "
-                    f"in the other worlds. After the price rise Nvidia{RSQ}s return with the rent kept is {p1(nv['kept_pct'])} on our "
+                    f"in the other worlds. At ${hu(Decimal(str(nv['price'])), 2)} Nvidia{RSQ}s return with the rent kept is {p1(nv['kept_pct'])} on our "
                     f"path, against {p1(av['kept_pct'])} for Broadcom. This pair is not a position on our map.</li>")
     st = len(BOOK["stale_prices"])
     # WP142: the weighted mean may sit on the hurdle (10.1% at $678.07) or below it (4.5% at $760.19)
@@ -2649,16 +2664,64 @@ def book_block():
         variant_ = (f"and Talen, what is left of the plant owners{RSQ} variant, waits on FERC{RSQ}s order on PJM{RSQ}s backstop rules. "
                     f"Vistra has left this group: at its new price a buyer earns {pc(BOOK['hurdle'])} a year only if k is "
                     f"{hu(R['vst']['k_hurdle'], 2)} or more of the capacity rent at the cap after the collar.")
+    # WP150: the sentences that name the group that clears, by state (Siemens Energy in it or not)
+    CL = BOOK["groups"]["clears"]["names"]
+    assert set(CL) <= {"nrg", "sie", "tln", "vst"} and "nrg" in CL and "tln" in CL
+    locked_ = (f"PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book" if "sie" in CL else
+               f"PJM{RSQ}s price collar to May 2030")
+    # the names with a deciding return on the hurdle (book_check.json, on_the_hurdle): none before; Siemens Energy at EUR 139.96
+    OH = BOOK["on_the_hurdle"]
+    KT_ = {"k0": "with no rent after our path", "kept": "with the rent kept"}
+    if not OH:
+        hurdle_t = ""
+    else:
+        assert len(OH) == 1
+        _k1 = {"k0": "k0_pct", "kept": "kept_pct"}[OH[0][1]]
+        hurdle_t = (f"One group is on the line: {R[OH[0][0]]['name']}{RSQ}s return {KT_[OH[0][1]]} is "
+                    f"{_p2(N[OH[0][0]][OH[0][1]])}% ({hu(R[OH[0][0]][_k1], 1)}% at one decimal; each is rounded once from the "
+                    f"unrounded return), within {hu(Decimal(str(J('supply/power_street/inputs/book_inputs.json')['near_hurdle'])) * 100, 2)} "
+                    f"points of the hurdle. ")
+    if "sie" in CL:
+        clears_ = f"Siemens Energy only as a pair over GE Vernova, {variant_}"
+    else:
+        # WP150: NRG and Talen clear; Siemens Energy and Vistra sit just above their buy levels
+        assert CL == ["nrg", "tln"] and R["sie"]["group"] == R["vst"]["group"] == "only_if_rent_lasts"
+        assert _lvl_base_ok("tln", "k0") and 0 < R["sie"]["k_hurdle"] < R["vst"]["k_hurdle"] < 0.25
+        clears_ = (f"NRG gives no position on the capacity rent, and Talen waits on FERC{RSQ}s order on PJM{RSQ}s backstop rules "
+                   f"with its price {hu(R['tln']['move_pct']['k0'], 0)}% below its buy level. Siemens Energy has left this group "
+                   f"at its new price, and Vistra stays outside it: a buyer earns {pc(BOOK['hurdle'])} a year only if k is "
+                   f"{hu(R['sie']['k_hurdle'], 2)} or more for Siemens Energy (of the 2030 turbine rent after its order book) and "
+                   f"{hu(R['vst']['k_hurdle'], 2)} or more for Vistra (of the capacity rent at the cap after the collar). Siemens "
+                   f"Energy stays a pair over GE Vernova only.")
+    # WP150: the conviction line. When a return is on the hurdle, the groups as they are get low conviction
+    n_move = WORD[sum(1 for x in d['rows'] if not x['band_holds'])].lower()
+    hb_ = BOOK['hurdle_band']['hurdles']
+    if not OH:
+        conv_ = (f"medium that the three groups hold at a {pc(BOOK['hurdle'])} hurdle ({n_move} of the ten change group between "
+                 f"{pc(hb_[0])} and {pc(hb_[-1])}: see <a href=\"#band\">the hurdle band</a>)")
+    else:
+        NEAR_B = 3          # percent, as in the entry levels below
+        nearl = [x["id"] for x in d["rows"] if min(abs(x["move_pct"]["k0"]), abs(x["move_pct"]["kept"])) <= NEAR_B]
+        assert len(nearl) == 4
+        conv_ = (f"medium on the order of the names; low that the groups hold as they are, because one return is on the hurdle "
+                 f"and {WORD[len(nearl)].lower()} prices are within {NEAR_B}% of a level (see <a href=\"#levels\">the entry levels</a>), "
+                 f"and {n_move} of the ten change group between {pc(hb_[0])} and {pc(hb_[-1])} (see <a href=\"#band\">the hurdle band</a>)")
+    if st:
+        act_ = " Refresh the old prices before acting on any row."
+    elif IPI["companies"]["tln"]["price"]["kind"] == "a close, one page":
+        act_ = f" Talen{RSQ}s close is from one page: confirm it before acting on its row."
+    else:
+        act_ = ""
     return f"""
 <h3 id="book">One view across the checked names (as of {iso_long(BOOK['as_of'])})</h3>
-<p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked (PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
+<p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked ({locked_}). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> {hurdle_t}Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
 {keep(t)}
 <p class="note aft">* The plant owners{RSQ} k is a share of the capacity rent at the cap. Our P50 keeps 0.9 of it, so {LDQ}rent kept{RDQ} for them is our P50 held. For Constellation and NRG, k is not a useful reading: their prices rest on other businesses. Micron{RSQ}s {LDQ}rent kept{RDQ} is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level, about eight times its EPS at normal margins: an upper bound, not a case. {_book_stale_t(st)} Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
 <li><b>The world view sits on the chip side</b> {lb('I')}. At k = 0 the three chip names (Nvidia, Broadcom, Micron) average {p1(side['chips']['ample_arrives'])} a year when money is ample and power arrives, and {p1(side['chips']['caps_slow'])} when money caps chips and power is slow. The seven power-side names average {hu(min(pw), 1)}{NDASH}{p1(max(pw))} in every world: the rent model gives the turbine and capacity rent the same in all four worlds, and Vertiv moves {hu(R['vrt']['world_spread_k0_pct'], 1)} points.</li>
 {pairs_li}
 <li><b>Micron has the most torque to the world</b> {lb('I')}: {p1(mu['k0_pct'])} a year at k = 0 on our P50, {p1(mu['worlds_pct']['ample_arrives']['k0'])} when money is ample and power arrives (the memory shortage lasts to 2030) and {p1(mu['worlds_pct']['caps_slow']['k0'])} when money caps chips and power is slow. {mu_wm}</li>
-<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, {variant_} Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold at a {pc(BOOK['hurdle'])} hurdle ({WORD[sum(1 for x in d['rows'] if not x['band_holds'])].lower()} of the ten change group between {pc(BOOK['hurdle_band']['hurdles'][0])} and {pc(BOOK['hurdle_band']['hurdles'][-1])}: see <a href="#band">the hurdle band</a>); {'low on each pair' if na is not None else 'low on the pair'}.</li>
+<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: {clears_}{act_} <b>Conviction:</b> {conv_}; {'low on each pair' if na is not None else 'low on the pair'}.</li>
 </ul>"""
 
 
@@ -3187,22 +3250,51 @@ def guide_book_block():
     else:                                                          # WP148: at $141.83 the rent-kept case needs a strong guide
         assert P["consensus"]["guide_sum_b"] < nv_k["guide_sum_b"] < P["g1300"]["guide_sum_b"]
         assert P["consensus"]["names"]["nvda"]["weighted_pct"]["kept"] < h * 100 < P["g1300"]["names"]["nvda"]["weighted_pct"]["kept"]
-        nv_kept = (f"With the rent kept, its return passes {pc(h)} only at a sum of about ${r10(nv_k['guide_sum_b'])}B or more "
-                   f"({pd('nvda', 'weighted kept'):g}%); at about the consensus ($1,100B) it is "
-                   f"{rp(P['consensus']['names']['nvda']['weighted_pct']['kept'])}.")
+        if r10(nv_k["guide_sum_b"]) == r10(P["consensus"]["guide_sum_b"]):
+            # WP150: at $136.67 the crossing sits on the consensus sum itself, so the two sums are not both shown as 'about'
+            assert P["consensus"]["guide_sum_b"] == 1100.0
+            nv_kept = (f"With the rent kept, its return passes {pc(h)} at about the consensus sum itself: at "
+                       f"${nv_k['guide_sum_b']:,.0f}B on our grid (a {pd('nvda', 'weighted kept'):g}% chance of that sum or more); "
+                       f"at $1,100B it is {rp(P['consensus']['names']['nvda']['weighted_pct']['kept'])}.")
+        else:
+            nv_kept = (f"With the rent kept, its return passes {pc(h)} only at a sum of about ${r10(nv_k['guide_sum_b'])}B or more "
+                       f"({pd('nvda', 'weighted kept'):g}%); at about the consensus ($1,100B) it is "
+                       f"{rp(P['consensus']['names']['nvda']['weighted_pct']['kept'])}.")
+    # WP150: the mean over the guide sums against the book's weighted return, as shown (equal before; Micron 8.8% against 8.7%)
+    BK_ = {x["id"]: x["weighted_pct"]["k0"] for x in BOOK["display"]["rows"]}
+    e_diff = [n for n in ("nvda", "avgo", "mu") if rp(E_[n]["k0"]) != rp(BK_[n])]
+    assert all(abs(Decimal(str(E_[n]["k0"])) - Decimal(str(BK_[n]))) <= Decimal("0.1") for n in ("nvda", "avgo", "mu"))
+    e_t = lambda n: rp(E_[n]["k0"]) + (f" ({rp(BK_[n])} in the book)" if n in e_diff else "")
+    e_lead = "are the book’s" if not e_diff else "are the book’s to 0.1 points"
     return f"""
 <h3 id="guides-book">What the January capex guides do to the book (as of {iso_long(GB['as_of'])})</h3>
 <p>{lb('E')} <b>The guide sum moves three of the ten names, and Micron most. {mu_lead} {nv_lead} Broadcom stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}.</b> We read each sum of the four 2027 capex guides with the central reading of section 9: the guide moves the chips, not the power build. So it moves the weight on the money-ample worlds ({P['no_guide']['w_ample_pct']:.0f}% before the guide) and the chips inside each world, and the seven power-side names do not move. Each return is world-weighted, a year, at today{RSQ}s price, from the name{RSQ}s own market check.</p>
 {t}
 <p class="note aft">Each cell: the return a year with no rent after our path / with the rent kept; below it, the buy level (the world-weighted value per share at {pc(h)} with no rent after our path). Inside each world, Nvidia{RSQ}s and Broadcom{RSQ}s revenue moves with the world{RSQ}s chips after the guide (2028 held through 2030), with the margin per unit kept. Micron{RSQ}s memory case moves too, at the memory model{RSQ}s own response to the chip count (2029{NDASH}2030 prices and bits; in 2027{NDASH}2028 only the bear case{RSQ}s HBM bits); on our map it runs from {rp(mu_lo['k0'])} / {rp(mu_lo['kept'])} at $1,000B to {rp(mu_hi['k0'])} / {rp(mu_hi['kept'])} at $1,300B ({rp(mu_map['k0'])} / {rp(mu_map['kept'])} now). Source: <code>supply/power_street/out/guide_book.json</code>.</p>
 <ul>
-<li><b>The guide spreads the returns; it does not move their mean</b> {lb('E')}. Over the spread of guide sums that our weights expect, the mean weighted returns are the book{RSQ}s: Nvidia {rp(E_['nvda']['k0'])}, Broadcom {rp(E_['avgo']['k0'])} and Micron {rp(E_['mu']['k0'])} with no rent after our path.</li>
+<li><b>The guide spreads the returns; it does not move their mean</b> {lb('E')}. Over the spread of guide sums that our weights expect, the mean weighted returns {e_lead}: Nvidia {e_t('nvda')}, Broadcom {e_t('avgo')} and Micron {e_t('mu')} with no rent after our path.</li>
 <li><b>Micron is the name the guide decides</b> {lb('I')}. Its weighted buy level moves from {mu_lvl_txt}, against a price of ${N['mu']['price']:,.2f}. The most likely sums, near the consensus, put its weighted case under the hurdle: a {po('mu', 'weighted k0'):g}% chance of a sum under about ${r10(mu_x['guide_sum_b'])}B.</li>
 <li><b>Micron{RSQ}s memory response inside each world is small next to the weights</b> {lb('E')}. {mu_modes} The response is small: in the base case, 10% more chips in 2029 lift the standard DRAM price about {up10(EL29['dram_price'])} and HBM bits about {up10(EL29['hbm_bits_sold'])}. From $1,000B to $1,300B it moves Micron{RSQ}s weighted return by {MM['max_within_move_1000_1300_pts']['k0']:.1f} points or less with no rent after our path ({MM['max_within_move_pts']['k0']:.1f} points at the low end of the grid, $800B); the makers{RSQ} case, which the money-ample world where power arrives carries, does not respond in the memory model.</li>
 <li><b>Nvidia needs a lower price, not a stronger guide</b> {lb('I')}. Its weighted buy level stays under the price for every sum up to $1,300B (${P['g1300']['names']['nvda']['level_weighted_k0']:,.2f} there). A $1,300B guide makes the money-ample worlds almost certain ({P['g1300']['w_ample_pct']:.0f}%), but it is below the about ${r10(x13)}B that the 30%-more-money world needs, so the chips inside those worlds fall a little. {nv_kept}</li>
 <li><b>Broadcom: the guide decides only whether the rent-kept case clears</b> {lb('I')}. Its weighted return with the rent kept passes {pc(h)} at a sum of about ${r10(av_k['guide_sum_b'])}B or more ({pd('avgo', 'weighted kept'):g}%). With no rent after our path it stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}, and its buy level stays {-max(mv('avgo')):.1f}{NDASH}{-min(mv('avgo')):.1f}% under the price.</li>
 <li><b>What to do</b> {lb('I')}. The stances do not change before the guides (late January to early February 2027): no position in Micron or Nvidia, and no new long in Broadcom. On a sum of about ${r10(mu_x['guide_sum_b'])}B or more, re-test a Micron long on the money-ample worlds; on our map it still needs the memory rent to last. On a sum near the consensus or below, Micron{RSQ}s weighted case is under the hurdle at today{RSQ}s price. <b>Conviction:</b> medium on the direction of each move; low on the sums, which rest on the central reading and on each check{RSQ}s inputs.</li>
 </ul>"""
+
+
+def _vr_px():
+    """WP150: Vertiv's price as shown: whole dollars for the earlier estimate ($181), two decimals for a close ($180.58)."""
+    v = Decimal(str(VR["display"]["price"]))
+    return hu(v, 0 if v == v.to_integral_value() else 2)
+
+
+def _vr_at_price(v):
+    """WP150: the words beside the frame end-point value. 'the price' only when the shown value is the shown price ($181);
+    with the close of 30 December the value ($182) is within 1% of the price ($180.58), so the text says so."""
+    px = Decimal(str(VR["display"]["price"]))
+    if hu(v) == hu(px) and px == px.to_integral_value():
+        return "the price"
+    assert abs(Decimal(str(v)) / px - 1) < Decimal("0.02"), (v, px)
+    return f"about the price (${_vr_px()})"
 
 
 def street_vertiv():
@@ -3214,7 +3306,7 @@ def street_vertiv():
     _vr_sales_share()
     return f"""<p>{lb('I')} <b>Vertiv: the share price pays for Vertiv{RSQ}s own 2030 frame; our cooling-gear path is worth less, from 2029.</b></p>
 <ul class="pts">
-<li>At ${hu(d['price'])} ({_ts_date(co['price']['date'])}) the price is the value of Vertiv{RSQ}s frame end point: about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 (21% a year from 2025) at a 27% margin kept for good (k = {hu(k['frame_end'], 2)}) {lb('E')}.</li>
+<li>At ${_vr_px()} ({_ts_date(co['price']['date'])}) the price is the value of Vertiv{RSQ}s frame end point: about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 (21% a year from 2025) at a 27% margin kept for good (k = {hu(k['frame_end'], 2)}) {lb('E')}.</li>
 <li>Our cooling-gear link path (the rent model{RSQ}s P50, half a year ahead of our power path) gives ${hu(rs['lead']['2027'], 1)}B of sales in 2027 and ${hu(rs['lead']['2030'], 1)}B in 2030, with the margin falling from {hu(d['m_now_pct'], 1)}% to {hu(d['margin_pct']['lead']['2030'], 1)}% as idle power slows new orders. On it the shares are worth ${hu(v['lead']['k0'])}{NDASH}{hu(v['lead']['k1'])} and a buyer earns {hu(i['lead']['k0'], 1)}{NDASH}{hu(i['lead']['k1'], 1)}% a year {lb('E')}.</li>
 <li>The gap is after 2028, not in 2027: our 2027 sales are above the frame{RSQ}s (${hu(r['frame_rate'], 1)}B). About two thirds of the gap in value is sales after 2028 and one third is margin {lb('E')}. The Street{RSQ}s average target is ${hu(d['street_avg_target'], 2)} ({d['street_n']} analysts, about 2 December) {lb('Fs')}; we have no citable Street EPS for 2027.</li>
 <li>So there is no long on our path, and no short before the data turn: the near-term data favor the company {lb('I')}.</li>
@@ -3239,7 +3331,7 @@ def vrt_street_block():
                      f"{hu(i[pid]['k0'], 1)}% / {hu(i[pid]['k1'], 1)}%", hu(k[pid], 2),
                      f"${hu(v[pid]['k0'])} / ${hu(v[pid]['k1'])}"])
     t = table([f"Path {lb('E')}", "Sales 2027 / 2028 / 2030 ($B)", "Adjusted operating margin 2027 / 2030",
-               f"Return at ${hu(d['price'])}: k = 0 / k = 1", "k the price pays for at a 10% cost of equity",
+               f"Return at ${_vr_px()}: k = 0 / k = 1", "k the price pays for at a 10% cost of equity",
                "Value a share, k = 0 / k = 1"],
               rows, num=(1, 2, 3, 4, 5), colw=["30%", "16%", "13%", "14%", "13%", "14%"])
     ss = _vr_sales_share()
@@ -3250,14 +3342,14 @@ def vrt_street_block():
     return f"""
 <h3 id="vrt-street">What the market prices for Vertiv (19 December 2026)</h3>
 <p class="note pre">Conviction: low. Vertiv{RSQ}s results, guides and frame, the share price and the Street{RSQ}s targets come from search results {lb('Fs')}; the paths, values and k are ours {lb('E')}. Source: <code>supply/power_street/out/vrt_check.json</code>.</p>
-<p><b>Vertiv{RSQ}s share price pays for Vertiv{RSQ}s own 2030 frame, not for our cooling-gear path. At ${hu(d['price'])} a buyer earns {hu(i['lead']['k0'], 1)}% a year on our path if the margin goes back to normal after 2030, and {hu(i['lead']['k1'], 1)}% if the 2030 margin is kept for good. On the frame{RSQ}s end point (about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 at a 27% margin) the price is fair: {hu(i['frame_end']['k1'], 1)}% at k = 1.</b> We valued Vertiv on its sales by path: the rent model{RSQ}s cooling-gear link (its P50 margin, half a year ahead of our power path, WP74), Vertiv{RSQ}s own long-range frame and the two power worlds. Then we asked how much of the 2030 excess margin (the margin above a normal {pc(rm['normal'][1])}) the price keeps after 2030. k = 0 means the margin goes back to normal; k = 1 means the 2030 margin is kept for good.</p>
+<p><b>Vertiv{RSQ}s share price pays for Vertiv{RSQ}s own 2030 frame, not for our cooling-gear path. At ${_vr_px()} a buyer earns {hu(i['lead']['k0'], 1)}% a year on our path if the margin goes back to normal after 2030, and {hu(i['lead']['k1'], 1)}% if the 2030 margin is kept for good. On the frame{RSQ}s end point (about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 at a 27% margin) the price is fair: {hu(i['frame_end']['k1'], 1)}% at k = 1.</b> We valued Vertiv on its sales by path: the rent model{RSQ}s cooling-gear link (its P50 margin, half a year ahead of our power path, WP74), Vertiv{RSQ}s own long-range frame and the two power worlds. Then we asked how much of the 2030 excess margin (the margin above a normal {pc(rm['normal'][1])}) the price keeps after 2030. k = 0 means the margin goes back to normal; k = 1 means the 2030 margin is kept for good.</p>
 {keep(t)}
 <p class="note aft">Calendar years. The money worlds do not change the link{RSQ}s sales, so the four worlds become two. Weighted over them, a buyer earns {hu(ww['k0'], 1)}% (k = 0) to {hu(ww['k1'], 1)}% (k = 1). Value a share is at a {pc(va['hurdle'])} cost of equity.</p>
 <ul>
 <li><b>Parts of the price</b> {lb('E')}. On the link path at {pc(va['hurdle'])}, the normal business (a {pc(rm['normal'][1])} margin in every year) is worth ${hu(pp['normal_business_b'])}B, {hu(pq['normal_business_b'])}% of the ${hu(d['market_value_b'])}B market value. The excess margin of 2027{NDASH}2030 adds ${hu(pp['rent_2027_2030_b'])}B ({hu(pq['rent_2027_2030_b'])}%). The other ${hu(pp['rent_after_2030_priced_b'])}B ({hu(pq['rent_after_2030_priced_b'])}%) is excess margin after 2030: on the link path{RSQ}s sales the price needs a steady margin of {hu(sm['lead'])}% after 2030, against {hu(mg['lead']['2030'], 1)}% in 2030 on our path. So the price needs more sales than our path, not only a margin that lasts.</li>
-<li><b>Bridge, a share at k = 1</b> {lb('E')}. Our link path gives ${hu(br['link_path'])}. Vertiv{RSQ}s margin frame on the same sales gives ${hu(br['margin_to_frame'])}; the frame{RSQ}s end-point sales give ${hu(br['sales_to_frame_end'])}, the price. Sales after 2028 make up about two thirds of the gap ({pc(ss)}), and the margin about one third.</li>
+<li><b>Bridge, a share at k = 1</b> {lb('E')}. Our link path gives ${hu(br['link_path'])}. Vertiv{RSQ}s margin frame on the same sales gives ${hu(br['margin_to_frame'])}; the frame{RSQ}s end-point sales give ${hu(br['sales_to_frame_end'])}, {_vr_at_price(br['sales_to_frame_end'])}. Sales after 2028 make up about two thirds of the gap ({pc(ss)}), and the margin about one third.</li>
 <li><b>Growth the price needs</b> {lb('E')}. At k = 1 and a {pc(va['hurdle'])} cost of equity, the price needs sales to grow {hu(ng['frame_margin'], 1)}% a year from 2026 at Vertiv{RSQ}s margin frame (${hu(n30['frame_margin'], 1)}B in 2030), or {hu(ng['rent_margin'], 1)}% at the rent model{RSQ}s margin path (${hu(n30['rent_margin'], 1)}B). Our link path grows {pc(lg, 1)} a year (to ${hu(rs['lead']['2030'], 1)}B). At a 9% or 11% cost of equity the frame needs {hu(nr['frame_0.09'], 1)}% or {hu(nr['frame_0.11'], 1)}%.</li>
-<li><b>Earnings</b> {lb('E')}. On the link path our EPS is ${hu(ep['lead']['2027'], 2)} in 2027 and ${hu(ep['lead']['2028'], 2)} in 2028; on the frame rate ${hu(ep['frame_rate']['2027'], 2)} and ${hu(ep['frame_rate']['2028'], 2)}. At ${hu(d['price'])} the stock trades at {hu(pe['guide_2026'], 1)}{TIMES} the FY2026 guide{RSQ}s adjusted EPS (${hu(d['eps_2026_guide'], 2)}), {hu(pe['lead_2027'], 1)}{TIMES} our 2027 EPS and {hu(pe['lead_2028'], 1)}{TIMES} our 2028 EPS ({hu(pe['frame_rate_2027'], 1)}{TIMES} the frame{RSQ}s 2027). Our EPS falls after 2028 (${hu(ep['lead']['2030'], 2)} in 2030), while the frame{RSQ}s rises to ${hu(ep['frame_rate']['2030'], 2)}. On the 2026 guide our formula gives ${hu(d['eps_2026_formula'], 2)} against Vertiv{RSQ}s ${hu(d['eps_2026_guide'], 2)}. We have no citable Street EPS for 2027 after the Q3 raise; the Street{RSQ}s average target is ${hu(d['street_avg_target'], 2)} ({d['street_n']} analysts, about 2 December) {lb('Fs')}.</li>
+<li><b>Earnings</b> {lb('E')}. On the link path our EPS is ${hu(ep['lead']['2027'], 2)} in 2027 and ${hu(ep['lead']['2028'], 2)} in 2028; on the frame rate ${hu(ep['frame_rate']['2027'], 2)} and ${hu(ep['frame_rate']['2028'], 2)}. At ${_vr_px()} the stock trades at {hu(pe['guide_2026'], 1)}{TIMES} the FY2026 guide{RSQ}s adjusted EPS (${hu(d['eps_2026_guide'], 2)}), {hu(pe['lead_2027'], 1)}{TIMES} our 2027 EPS and {hu(pe['lead_2028'], 1)}{TIMES} our 2028 EPS ({hu(pe['frame_rate_2027'], 1)}{TIMES} the frame{RSQ}s 2027). Our EPS falls after 2028 (${hu(ep['lead']['2030'], 2)} in 2030), while the frame{RSQ}s rises to ${hu(ep['frame_rate']['2030'], 2)}. On the 2026 guide our formula gives ${hu(d['eps_2026_formula'], 2)} against Vertiv{RSQ}s ${hu(d['eps_2026_guide'], 2)}. We have no citable Street EPS for 2027 after the Q3 raise; the Street{RSQ}s average target is ${hu(d['street_avg_target'], 2)} ({d['street_n']} analysts, about 2 December) {lb('Fs')}.</li>
 <li><b>What the price pays for</b> {lb('I')}. The price is Vertiv{RSQ}s frame end point with its 27% margin kept for good (k = {hu(k['frame_end'], 2)}). On our link path the price needs {hu(k['lead'], 2)} times the 2030 excess margin kept for good, a steady margin of {hu(sm['lead'])}%: that is a question of sales, not of margin. Only the frame rate (k = {hu(k['frame_rate'], 2)}) leaves room.</li>
 <li><b>What to do.</b> {lb('I')} No long: on our link path a buyer earns {hu(i['lead']['k0'], 1)}{NDASH}{hu(i['lead']['k1'], 1)}% a year ({hu(ww['k0'], 1)}{NDASH}{hu(ww['k1'], 1)}% weighted over the worlds), below the {pc(va['hurdle'])} cost of equity even if the 2030 margin lasts, and the shares are worth ${hu(v['lead']['k0'])}{NDASH}{hu(v['lead']['k1'])}. No short before the 2027 guide: our 2027 sales (${hu(rs['lead']['2027'], 1)}B) are above the frame{RSQ}s (${hu(r['frame_rate'], 1)}B), and organic orders more than doubled in Q3, so the near-term data favor the company. Our case against the price is about 2029{NDASH}2030, when idle power slows new orders; Vertiv{RSQ}s orders and backlog through 2027 are the first test of it. The shares have already fallen {hu(d['fall_from_high_pct'])}% from their high close (about ${hu(d['high_close'])} in May) {lb('Fs')}.</li>
 <li><b>The test in numbers: the 2027 sales guide (with the Q4 2026 results, February 2027).</b> Vertiv guides Q4 2026 sales at ${hu(q4[0], 2)}{NDASH}{hu(q4[1], 2)}B, about {hu(d['rule_over_2026']['q4_run_rate_flat'], 1)}{TIMES} the 2026 average, and expects {ci['outlook_2027']['text']} {lb('Fs')}. From the Q4 guide{RSQ}s midpoint (${hu(co['q4_2026_guide_mid_b'], 2)}B), a 2027 sales guide of about ${hu(r['lead'], 1)}B ({hu(rq['lead'], 1)}% growth a quarter) tracks our link path; about ${hu(r['q4_run_rate_flat'], 1)}B (the Q4 run rate held flat, which is also the frame{RSQ}s 21%) is below it; ${hu(r['lead_ai_p10'], 1)}{NDASH}{hu(r['lead_ai_p90'], 1)}B is our AI-share range (45{NDASH}75%); ${hu(r['same_year'], 1)}B or more ({hu(rq['same_year'], 1)}% a quarter) says the gear tracks the power build in the same year, and we would re-run the rent model with a shorter lead {lb('E')}.</li>
@@ -4421,6 +4513,17 @@ def memory_street_block():
     ie_ar = AR["implied_normalized_eps_from_fy2029"]
     VDM = AR["if_valuation_date_moved_to_price_date"]
     assert VDM["days"] >= 0 and MS["checks"]["wp142_valuation_date_effect_is_small"] and VDM["price_date"] == AR["price_date"]
+    if VDM["days"] == 0:
+        # WP150: the valuation date is the price date, so there is no shift to report
+        assert VDM["valuation_date"] == VDM["price_date"] and VDM["level_change"] == 0
+        vd_t = (f"The valuation date and the year settings are now those of the price date ({_ts_date(VDM['price_date'])}), so "
+                f"the levels and the returns carry no gap between the two dates. ")
+    else:
+        vd_t = (f"The valuation date and the year settings stay as of {_ts_date(VDM['valuation_date'])}; moving them to "
+                f"{_ts_date(VDM['price_date'])} would lift each level by {pc(VDM['level_change'], 2)} (the buy level from "
+                f"${hu(VDM['level_base_normal'][0], 2)} to ${hu(VDM['level_base_normal'][1], 2)}) and move the returns by "
+                f"{hu(100 * VDM['max_abs_return_move']['normal'], 1)} point or less with no rent after fiscal 2030 and by "
+                f"{hu(100 * VDM['max_abs_return_move']['hold'], 1)} point or less with the rent kept {lb('E')}. ")
     ms_after = (f"<li><b>After the 17 December results (WP142).</b> Micron reported fiscal first-quarter revenue of "
                 f"${hu(q1['revenue_reported_b'], 2)}B and non-GAAP EPS of ${hu(q1['eps_non_gaap'], 2)}, against a consensus of "
                 f"${hu(q1['consensus_before']['eps_non_gaap'][0], 2)}{NDASH}{hu(q1['consensus_before']['eps_non_gaap'][1], 2)}, and "
@@ -4437,11 +4540,7 @@ def memory_street_block():
                 f"${hu(ie_ar['at_price'], 1)} to ${hu(ie_ar['at_price_and_bridge'], 1)}; the price alone moved it from "
                 f"${hu(ie_ar['at_price_before_wp142'], 1)} to ${hu(ie_ar['at_price'], 1)} {lb('E')}. A beat and a guide above the consensus, "
                 f"and the shares fell: the market is pricing how long the rent lasts, not the next quarter {lb('I')}. "
-                f"The valuation date and the year settings stay as of {_ts_date(VDM['valuation_date'])}; moving them to "
-                f"{_ts_date(VDM['price_date'])} would lift each level by {pc(VDM['level_change'], 2)} (the buy level from "
-                f"${hu(VDM['level_base_normal'][0], 2)} to ${hu(VDM['level_base_normal'][1], 2)}) and move the returns by "
-                f"{hu(100 * VDM['max_abs_return_move']['normal'], 1)} point or less with no rent after fiscal 2030 and by "
-                f"{hu(100 * VDM['max_abs_return_move']['hold'], 1)} point or less with the rent kept {lb('E')}. "
+                f"{vd_t}"
                 f"Source: <code>supply/dram/out/street_check.json</code> (<code>valuation.after_results</code>).</li>")
     return f"""
 <h3 id="memory-street">What the market prices for memory makers ({iso_long(MS['as_of'])})</h3>

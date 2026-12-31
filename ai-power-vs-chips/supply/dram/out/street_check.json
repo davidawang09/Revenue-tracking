@@ -768,7 +768,7 @@
     "at_price_and_bridge": -0.759
    },
    "if_valuation_date_moved_to_price_date": {
-    "_note": "WP142. The valuation date and the three year-settings stay as of 2026-12-30; the central price is of 2026-12-30, 0 days later. Each pair is [as stored, with the three settings less 0/365 of a year]. Nothing else in this file uses the second value. E.",
+    "_note": "WP150. The valuation date and the three year-settings are those of the price date (2026-12-30), so there is no shift to measure: the two values of each pair are the same. (WP142 measured the shift while the settings stayed behind the price.) E.",
     "valuation_date": "2026-12-30",
     "price_date": "2026-12-30",
     "days": 0,

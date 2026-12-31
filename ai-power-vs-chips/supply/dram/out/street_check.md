@@ -41,7 +41,7 @@ Consensus 2027: 1072.9 (3Q26 run rate 774.3).
 - FY2027 consensus bridge (E; no compiled consensus after the results was found): 177.88 against 175.08 before (1.6%).
 - Implied normalized EPS from FY2029: 47.3 at the price of the check before, 49.7 at the price, 49.4 at the price and the bridge.
 - Share repurchases added: $36B, 4.5% of the market value at the price ($802.1B).
-- The valuation date and the three year-settings stay as of 2026-12-30; the price is of 2026-12-30, 0 days later. Moving the settings to the price date would lift each level by 0.00% (the base buy level from 611.27 to 611.27) and move the buyer's return by 0.00 point or less with no rent after FY2030 (base 3.22% to 3.22%) and by 0.00 point or less with the FY2030 EPS held.
+- The valuation date and the three year-settings are those of the price date (2026-12-30): there is no shift to measure (WP150).
 
 ## Fiscal 2029-2030 on the WS25 memory balance
 

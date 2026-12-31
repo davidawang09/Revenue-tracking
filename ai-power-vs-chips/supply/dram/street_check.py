@@ -724,10 +724,17 @@ def _vd_run():
 _vl, _vi, _vw, _vimp, _vterm = at_price_date(_vd_run)
 assert abs(value_ours("base", *CEN, "normal") - LEVELS["base"]["normal"]) < 1e-9, "the year-settings are back"
 assert abs(implied_eps(p_after, *CEN) - central) < 1e-9
+# WP150: when the valuation date is the price date there is no shift to measure, and the note says so
+if VD_DAYS == 0:
+    _VD_NOTE = ("WP150. The valuation date and the three year-settings are those of the price date (%s), so there is no shift "
+                "to measure: the two values of each pair are the same. (WP142 measured the shift while the settings stayed "
+                "behind the price.) E." % VAL["valuation_date"])
+else:
+    _VD_NOTE = ("WP142. The valuation date and the three year-settings stay as of %s; the central price is of %s, %d days "
+                "later. Each pair is [as stored, with the three settings less %d/365 of a year]. Nothing else in this file "
+                "uses the second value. E." % (VAL["valuation_date"], VP["central_date"], VD_DAYS, VD_DAYS))
 VD = {
-    "_note": "WP142. The valuation date and the three year-settings stay as of %s; the central price is of %s, %d days later. "
-             "Each pair is [as stored, with the three settings less %d/365 of a year]. Nothing else in this file uses the "
-             "second value. E." % (VAL["valuation_date"], VP["central_date"], VD_DAYS, VD_DAYS),
+    "_note": _VD_NOTE,
     "valuation_date": VAL["valuation_date"], "price_date": VP["central_date"],
     "days": VD_DAYS, "years": r(VD_SHIFT, 4),
     "level_change": r(_vl["base"]["normal"] / LEVELS["base"]["normal"] - 1, 5),
@@ -865,6 +872,8 @@ L += ["## After the 17 December results (WP142)", "",
           AR["implied_normalized_eps_from_fy2029"]["at_price_and_bridge"]),
       "- Share repurchases added: $%.0fB, %.1f%% of the market value at the price ($%.1fB)." % (
           AR["buyback_added_b"], 100 * AR["buyback_added_over_market_value"], AR["market_value_b"]),
+      ("- The valuation date and the three year-settings are those of the price date (%s): there is no shift to measure "
+       "(WP150)." % VAL["valuation_date"]) if VD["days"] == 0 else
       "- The valuation date and the three year-settings stay as of %s; the price is of %s, %d days later. Moving the "
       "settings to the price date would lift each level by %.2f%% (the base buy level from %.2f to %.2f) and move the "
       "buyer's return by %.2f point or less with no rent after FY2030 (base %.2f%% to %.2f%%) and by %.2f point or less "
