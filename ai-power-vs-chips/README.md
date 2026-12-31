@@ -4925,19 +4925,19 @@ the old outputs hold, and found no other stale share. A search of the registry,
 the hand-kept inputs and the tab generators for the old prices found only notes
 that say what a price was before. The past-date scan lists 147 dates (134
 before); the new ones are the closes of 30 December and lines with new wording,
-and none needs a change. The rebuild check runs after this update, alone; its
-record goes into the database tab and into `rebuild/out/rebuild_check.*` with a
-follow-up commit.
+and none needs a change. The rebuild check ran after the package commit, alone,
+on commit bfc0e25: 113 lines run, none failed, a fixed point after 2 passes and
+no file changed against the commit (65.0 minutes). Its record of 2026-12-31 is
+in `rebuild/out/rebuild_check.*`.
 
 **11. Open**
 
 The closings of the two site-note issues, once a day (the next check is at a
 run on 1 January 2027). NRG's Texas plant, to size by script. The name of
-Siemens Energy's listing. A second page for Talen's close. The rebuild check
-after the changes to three scripts of the run order (it runs after this update,
-alone). The makers' 2028 DRAM and HBM plans in late January, for Micron. The
-Federal Register date of DOE's proposed rule, not confirmed at 31 December. The
-weekly checks are due again from 6 January 2027, one at a time.
+Siemens Energy's listing. A second page for Talen's close. The makers' 2028
+DRAM and HBM plans in late January, for Micron. The Federal Register date of
+DOE's proposed rule, not confirmed at 31 December. The weekly checks are due
+again from 6 January 2027, one at a time.
 
 **12. Files**
 
