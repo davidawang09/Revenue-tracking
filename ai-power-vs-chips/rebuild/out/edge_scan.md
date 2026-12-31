@@ -6,24 +6,24 @@ A line counts under the sibling rule when it holds the share's whole percent and
 
 | Doc | Line | Rule | File | Path | Stored | Whole percent | How | The rule shows |
 |---|---|---|---|---|---|---|---|---|
-| db | 121 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 121 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 129 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
-| db | 219 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
-| db | 249 | series | supply/dram/out/tool_slip_check.json | /micron_moves_vs_stored/hbm_held_delayed/makers_case_share_of_weighted_k0_move | 0.725 | 72% | rounded down | 72.5% |
-| db | 304 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 304 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 304 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 304 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 413 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 413 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 413 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
-| db | 413 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
-| db | 413 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 9% | half up | 8.5% |
-| db | 418 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
-| db | 463 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
-| db | 464 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 123 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 123 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 131 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
+| db | 221 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
+| db | 251 | series | supply/dram/out/tool_slip_check.json | /micron_moves_vs_stored/hbm_held_delayed/makers_case_share_of_weighted_k0_move | 0.725 | 72% | rounded down | 72.5% |
+| db | 306 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 306 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 306 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 306 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 415 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 415 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 415 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
+| db | 415 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
+| db | 415 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 9% | half up | 8.5% |
+| db | 420 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
 | db | 465 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 466 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 467 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/bridge_slow/base_dc[2][1] | 0.045 | 5% | half up | 4.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/most_bridges/base_dc[2][1] | 0.055 | 6% | half up | 5.5% |
 | ledger | 166 | siblings | gov/out/ercot_side_run.json | /cases[1]/years/2027/base_runs | 0.715 | 71% | rounded down | 71.5% |

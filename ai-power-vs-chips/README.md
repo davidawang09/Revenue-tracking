@@ -4754,6 +4754,171 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The book-links check on the refreshed book: no group changes; Broadcom's weighted return sits on the 10% hurdle; two tests of a side run are changed (WP149; 2026-12-31)
+
+A run of the scheduled task took the next due row of the work plan: the check
+of the book's links (`rebuild/book_links_check.py`; WORKPLAN row 138 (a)),
+alone. Row 138 (a) asks for this check after a change to the gap model's draws,
+inputs or code, or to the run block. Its record of 2026-12-21 was older than
+the two side runs of the reconciliation (WP129, WP130), the on-time record of
+29 December (WP147) and the prices of 30 December (WP148). The call (which side
+limits the build) did not move, and no model output at our links changed.
+
+**1. What ran [E]**
+
+The check runs every line of the run block again in a git worktree of the
+commit, at each of two link settings, to a fixed point, and compares each
+output with the same commit's. It ran on commit 3ca01c9 from 23:43 UTC on 30
+December to 03:42 UTC on 31 December, one rebuild at a time (the rule of
+WP147).
+
+| End | Links between the draws | Lines run | Failed | Passes | Minutes | Files changed |
+|---|---|---|---|---|---|---|
+| Narrow | chip-power 0.7, year-to-year 0.5 | 112 | 3 | 3 | 118.0 | 94 |
+| Wide | chip-power 0, grid-on-site 0.6 | 112 | 3 | 3 | 115.9 | 94 |
+
+In the record of 21 December each end ran 101 lines in about 86 minutes, with 1
+failed line. One line of the run block (the call-table check, which needs an
+export of the doc) does not run at the ends, so an end runs 112 lines where the
+rebuild check runs 113.
+
+**2. The result at the two ends [E]**
+
+| Item | Our links | Narrow end | Wide end |
+|---|---|---|---|
+| The call's 107 numbers against the pair-links runs | - | all equal | all equal |
+| Names that change group at a 10% hurdle | - | 0 | 0 |
+| Largest move of a return, points | - | 0.10 | 0.06 |
+| Broadcom, weighted over the four worlds, rent kept | 9.98% | 10.08% | 9.92% |
+| Nvidia, the same measure | 9.85% | 9.92% | 9.81% |
+| Rent pool, largest move of the P50 | - | $1.6B | $1.4B |
+| Idle capacity cost in 2028, outside views weighted in | $71.0B | $64.4B | $78.6B |
+| Chance of more than 20 GW of idle chips, end of 2028 | 24% | 21% | 28% |
+| Chips the limit at on-time base rates, mid case, 2027; 2028 | 15%; 70% | 9%; 77% | 21%; 65% |
+| Guide sum that turns 2027 to chips; 2028 to power | $1,033B; $1,212B | $1,038B; $1,359B | $1,017B; $1,191B |
+
+The two weighted returns are shown to two decimals, as stored; the book shows
+Nvidia's as 9.9%. No name changes its group at a 10% hurdle. The counts at
+8-12% stay, and so do the four names that hold at every hurdle (NRG, Micron,
+Constellation, Vertiv). On our path, only Micron moves by more than 0.01 point,
+at the narrow end: by 0.07 points with no rent after the path and by 0.04
+points with the rent kept. The larger moves are in the returns weighted over
+the four worlds: 0.10 points at most.
+
+**3. Broadcom sits on the hurdle, and the links decide its side [E]**
+
+At the price of 24 December ($398.38), Broadcom's return weighted over the four
+worlds, with the rent kept, is 9.98% at our links, 10.08% at the narrow end and
+9.92% at the wide end. In the record of 21 December, at the price of 18
+December ($391.05), it was above 10% everywhere: 10.12% at our links, and
+10.22% and 10.05% at the ends. Reading [I]: this measure is "about 10%", on
+neither side of the hurdle. The group does not rest on it. The book sets the
+group on our path, where Broadcom earns 6.5% with no rent after the path and
+9.7% with the rent kept, and those two do not move at either end. Nvidia's same
+measure stays below 10% at both ends.
+
+**4. What moved against the record of 21 December [E]**
+
+Outside the book, the new record equals the old one leaf by leaf: the call, the
+gap's spread, credit, rent and the guide reading (the turns, reading B and its
+2027 rows). The exception is the parts at on-time base rates (the on-time rows,
+and the idle-chip cost at on-time base rates), which carry the on-time record
+of 29 December. No range shown in the doc moves: Method, Model item 11 of the
+main tab keeps its numbers. In the book, the commit side has the prices of 30
+December; the largest move of a return at the wide end is 0.06 points (0.07
+before) and stays 0.10 at the narrow end.
+
+**5. The three failed lines, and the change to two tests [E]**
+
+The report's generator stops on its guard for the guide reading at both ends,
+as on 21 December and as it should: reading B turns 2027 there. The two other
+lines are new in this check: `recon/one_sided_run.py` (the items not in the
+call, run together; WP129) and `recon/two_sided_run.py` (both sides together;
+WP130). The stored error lines are those of the first run's test on the 2026
+shares (step `small_sites_fiber`; blend `inside_view` at the narrow end and
+`outside_view` at the wide end) and of the second run's compare with the first
+(`('inside_view', '2026')` at both ends).
+
+A one-off run of each script at each end, with its tests switched to warnings
+and its outputs written to scratch, showed which tests fail (these runs are not
+stored). At both ends the first run fails its test that the 2026 shares do not
+move in any step: the test compared floats exactly, and the weighted sum of the
+fiber cases differs from the stored share in the last binary digit. At the
+narrow end one more test fails: that small sites and fiber raise the 2027 and
+2028 shares in every blend. There, fiber lowers the 2028 share at the model's
+own weights, which is 98% at that end in the pair-links record. No other test
+of the first run fails at either end. The second run fails only where it
+compares its no-shock case with the first run's output, which the first run did
+not write.
+
+The change, in `recon/one_sided_run.py`: the 2026 test allows a difference of
+1e-12, and the two flags `small_sites_and_fiber_raise_2027_and_2028` and
+`tool_slip_raises_2028` are computed and stored in place of a stop (both are
+true at our links); the script prints each step that lowers a share. The
+report's generator stops if a flag is false at our links. With the change,
+run-block lines 109 and 110 at our links give the same outputs byte for byte
+(`git status` showed no changed output), and both runs finish at both ends (run
+once by hand in the worktrees, with the outputs written to scratch; not
+stored). The record is of the scripts before the change. A change to a test is
+not a change to the gap model's draws, inputs or code, or to the run block, so
+it does not call for the check again (row 138 (a)). No number of credit, rent
+or the book reads the two runs.
+
+**6. The report and the doc**
+
+`docgen/gen_summary_report.py`: the guard on the record allows two states of
+the failed lines (the generator alone, or the two side runs and the generator);
+the wording for the second state is tied to this record by a test on its commit
+and date. The paragraph on the links' ends names the two side runs. A sentence
+on Broadcom's weighted return at the ends appears there, and one in Broadcom's
+note, only when an end puts that return on the other side of the hurdle. A new
+guard reads the two flags of the first side run. The report has 90 pages (89
+before). Doc: main tab (Method, Model item 11; Broadcom's note; the 148th
+change log) and database tab (the check's row, its note on limits, a dated
+paragraph). `catalog/registry.json`: the entry's date and limits text.
+
+**7. Not done, and limits**
+
+No search was made in this run, so that the check ran on one fixed state of the
+book. The closings of the two site-note issues (row 159 (k)) and the stale
+prices of Vertiv, Vistra and Talen, with a second source for GE Vernova's price
+(row 160 (j)), wait for the next run. DOE's page on its proposed rule, read at
+about 23:45 UTC on 30 December, still gives 29 December as the intended day of
+publication; the Federal Register date is not confirmed [F].
+
+Limits [I]: two ends of the links' ranges and one seed; the check shows how far
+the links move credit, rent and the book, not which links are right. The
+check's compare does not read the two side runs' own outputs (a possible item
+for its next run). The end runs of the changed scripts are not stored. One
+rebuild at a time takes about four hours for the two ends.
+
+**8. Checks**
+
+The record: both rebuilds ended with exit 0 at a fixed point, and the compare
+stage wrote the record with no error. The two side runs at our links after the
+change: exit 0, no changed output. The report: three sentences are new and
+nothing else changed (a token compare of the HTML before and after); 90 pages,
+no overflow at phone width, no console errors. The doc: the call table has 0
+bad lines; the doc's tables and book sentences equal the report's; the database
+tab differs from its generator only in the 19 known rows; the rent tab's
+numbers give the same compare record as before; the totals scan finds 0
+hand-typed totals; the chart scan read 69 charts, with 0 hits and 0 values
+outside their sources; the check of the four book charts reports 0 differences;
+the chart edge scan has 0 findings; the edge scan counts 1,276 edge shares in
+80 files and 234 candidate lines (the same counts as before); the share-move
+scan found no moved share. The past-date scan's new candidates are dated texts,
+and the signpost line on DOE's notice, which says that the day is not
+confirmed. Catalog: 73 assets in 431 files, 58 ledger rows, 0 problems; the
+audit ended with exit 0. The staged scan found no banned text.
+
+**9. Files**
+
+- `rebuild/out/book_links_check.json`, `rebuild/out/book_links_check.md` (the record)
+- `recon/one_sided_run.py` (two tests)
+- `docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`, `.pdf`
+- `catalog/registry.json`, `catalog/out/`, `rebuild/out/edge_scan.*`
+- `README.md`, `WORKPLAN.md`
+
 ### Four prices of the book are refreshed: Nvidia rose 19% and now misses 10% a year even with its rent kept; the pair Nvidia over Broadcom no longer holds in every world (WP148; 2026-12-30)
 
 A run of the scheduled task took WORKPLAN row 159 (k) and row 160 (j). Row 159

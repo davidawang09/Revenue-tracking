@@ -3361,10 +3361,10 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-31",
    "label": "F",
    "feeds": "the note on the links' ends (main tab, Method, Model item 11; the credit odds and cost; the reconciliation tab's guide test; the summary report's section 8 and its guide paragraph)",
-   "gap": "Two ends of the pair-links grid, on the model's own seed (the end-seed check runs ten other seeds there, for the gap model and the reconciliation only); the four other links stay as set. At both ends the summary report's generator stops on its guard for the guide reading, as it should: reading B turns 2027 there. At the narrow end the guide book's order check fails: its 2028 turn ($1,359B) is above the ample signpost ($1,225B). The check shows how far the links move credit, rent and the book, not which links are right: the links stay set by judgment.",
+   "gap": "Two ends of the pair-links grid, on the model's own seed (the end-seed check runs ten other seeds there, for the gap model and the reconciliation only); the four other links stay as set. At both ends the summary report's generator stops on its guard for the guide reading, as it should: reading B turns 2027 there. In the record of 2026-12-31 two side runs of the reconciliation (the items not in the call together, and both sides together) also stopped at both ends, on two tests of the first run that hold at our links; the tests are changed since (WP149) and both runs then finish at both ends (run once by hand, not stored). No number of credit, rent or the book reads the two runs, and the check does not compare their outputs. At the narrow end the guide book's order check fails: its 2028 turn ($1,359B) is above the ample signpost ($1,225B). The check shows how far the links move credit, rent and the book, not which links are right: the links stay set by judgment.",
    "files": [
     {
      "path": "rebuild/book_links_check.py",
@@ -3380,11 +3380,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 280686,
+   "bytes": 293041,
    "record_counts": {
     "rebuild/out/book_links_check.json::runs": 2
    },
-   "last_commit": "2026-12-21",
+   "last_commit": "2026-12-31",
    "access_check": null
   },
   {
@@ -3637,7 +3637,7 @@
     }
    ],
    "n_files": 20,
-   "bytes": 836612,
+   "bytes": 837191,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 62,
@@ -3646,7 +3646,7 @@
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
    },
-   "last_commit": "2026-12-25",
+   "last_commit": "2026-12-31",
    "access_check": null
   },
   {
