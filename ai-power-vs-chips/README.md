@@ -4877,6 +4877,10 @@ before). Doc: main tab (Method, Model item 11; Broadcom's note; the 148th
 change log) and database tab (the check's row, its note on limits, a dated
 paragraph). `catalog/registry.json`: the entry's date and limits text.
 
+The run-order text of this README for the check now says one job, alone, and
+about four hours. It said two jobs and about 87 minutes, which is the state
+of before the one-at-a-time rule of WP147.
+
 **7. Not done, and limits**
 
 No search was made in this run, so that the check ran on one fixed state of the
@@ -20229,8 +20233,10 @@ and no share of the call table to cross one half:
 python3 -I rebuild/pair_links_check.py <work_dir> --jobs 2
 ```
 
-The book-links check (WP120; about 87 minutes with two jobs, as each end
-runs the whole block; a scratch folder outside the repo) runs every line of
+The book-links check (WP120; about four hours with one job, as each end
+runs the whole block; run it alone and with `--jobs 1`, because two
+rebuilds at once can pass the container's memory limit (WP147, WP149); a
+scratch folder outside the repo) runs every line of
 this run block again, in git worktrees of the last commit, at the two ends
 of the links' ranges in the pair-links check. It takes the data folder
 maps of the rebuild check. Expect each end's call to equal the pair-links
@@ -20240,7 +20246,7 @@ report's generator to stop at both ends on its guard for the guide reading
 worktrees:
 
 ```
-python3 -I rebuild/book_links_check.py <work_dir> --jobs 2 <data folder maps>
+python3 -I rebuild/book_links_check.py <work_dir> --jobs 1 <data folder maps>
 ```
 
 The end-seed check (WP121; about 16 minutes with two jobs; a scratch
