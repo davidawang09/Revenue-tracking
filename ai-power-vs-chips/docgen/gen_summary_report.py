@@ -161,10 +161,29 @@ GB_AMPLE = J("supply/power_street/out/guide_book.json")["display"]["points"]["am
 _BL = J("rebuild/out/book_links_check.json")   # every line of the run order at the two ends: credit, rent and the book (rebuild/book_links_check.py; WP120)
 _BLE = {e["name"]: e for e in _BL["summary"]["ends"].values()}
 _BLR = {r["name"]: r["result"] for r in _BL["runs"]}
+_BL_GEN, _BL_SIDE = "docgen/gen_summary_report.py", ["recon/one_sided_run.py", "recon/two_sided_run.py"]   # this report; the two side runs of the reconciliation (WP149)
 assert set(_BLE) == {"narrow", "wide"} and not _BL["summary"]["any_group_change"] and all(
     e["call_equal_to_pair_links"][0] == e["call_equal_to_pair_links"][1] and not e["band_changes"]
-    and e["failed_lines"] == ["docgen/gen_summary_report.py"] for e in _BLE.values()), \
-    "the book-links check changed the call, a group or the band, or a line other than this report failed: read rebuild/out/book_links_check.md"
+    and e["failed_lines"] in ([_BL_GEN], _BL_SIDE + [_BL_GEN]) for e in _BLE.values()), \
+    "the book-links check changed the call, a group or the band, or a line failed that the text does not name: read rebuild/out/book_links_check.md"
+# WP149: the ends at which the two side runs stopped, on tests of their own that hold at our links (the tests are changed
+# since, so that both run at the ends). The text says why they stopped, so the stored error lines are checked. Each state
+# has its own wording: no end (the record of 2026-12-21), one end, both ends
+_BL_STOP = [n for n in ("narrow", "wide") if _BLE[n]["failed_lines"] != [_BL_GEN]]
+for _n in _BL_STOP:
+    _f = {x["script"]: x["run_again"]["last_error_line"] for x in _BLR[_n]["rebuild"]["failed_lines"]}
+    assert _f[_BL_SIDE[0]].startswith("AssertionError: ('small_sites_fiber', '") \
+        and _f[_BL_SIDE[1]] == "AssertionError: ('inside_view', '2026')", "the WP149 text names the tests at which the two side runs stop"
+_BL_END_T = {"narrow": "the end with a strong chip\u2013power link", "wide": "the end with no chip\u2013power link"}
+# the wording below is for one record only: both ends, on the commit before the change to the tests
+assert not _BL_STOP or (len(_BL_STOP) == 2 and _BL["commit"].startswith("3ca01c9") and _BL["date_utc"] == "2026-12-31"), \
+    "the two side runs stopped again in a later record of the book-links check: the WP149 text does not cover it"
+_BL_STOP_T = "" if not _BL_STOP else (
+    " At %s, two side runs stopped on tests of their own that hold at our links: the items not in the call, run together, "
+    "and both sides together (the test against outside reports, above). No number of credit, rent or the book reads them. "
+    "The record is of the scripts before a change to two tests of the first run; with the change, both runs finish at both ends "
+    "(run once by hand, not stored)."
+    % "both ends")
 _LAB = {"base": "Chips are the limit: base model", "reconciled": "Chips are the limit: outside views weighted in"}
 
 
@@ -252,6 +271,38 @@ def _bl_oc(year):
 
 _BL_RET = max(e["largest_return_move"]["points"] for e in _BLE.values())       # points of a return, base path or weighted
 _BL_RENT = max(e["rent_pool_largest_move_b"] for e in _BLE.values())            # $B, the rent pool's P50
+# WP149: Broadcom's return weighted over the four worlds, with the rent kept, at our links and at the ends. A sentence
+# only when an end puts it on the other side of the hurdle (two decimals: the stored 4-decimal fractions as percents)
+_BL_AV = {n: _BLR[n]["book"]["names"]["avgo"]["weighted_kept"] for n in ("narrow", "wide")}
+_BL_AVK = {n: _BLR[n]["book"]["shown"]["avgo"]["kept_pct"] for n in ("narrow", "wide")}   # our path, rent kept: [commit, run], as shown
+assert _BL_AV["narrow"]["commit"] == _BL_AV["wide"]["commit"] == BOOK["names"]["avgo"]["weighted"]["kept"] \
+    and BOOK["names"]["avgo"]["group"] == "does_not_clear" and all(v[0] == v[1] for v in _BL_AVK.values())
+_BL_AV_OVER = [n for n in ("narrow", "wide") if (_BL_AV[n]["run"] >= BOOK["hurdle"]) != (_BL_AV[n]["commit"] >= BOOK["hurdle"])]
+
+
+def _bl_av_t():
+    """The sentence on Broadcom's weighted return at the ends (empty when no end crosses the hurdle)."""
+    if not _BL_AV_OVER:
+        return ""
+    assert _BL_AV["narrow"]["commit"] < BOOK["hurdle"], "the WP149 sentence is written for a return below the hurdle at our links"
+    p2 = lambda x: f"{Decimal(str(x)) * 100:.2f}%"
+    at = " and ".join("%s at %s" % (p2(_BL_AV[n]["run"]), _BL_END_T[n]) for n in _BL_AV_OVER)
+    return (f" Broadcom{RSQ}s return weighted over the four worlds, with the rent kept, is {p2(_BL_AV['narrow']['commit'])} at our links and {at}: "
+            f"the links decide on which side of the {pc(BOOK['hurdle'])} hurdle it falls. Its group is set on our path "
+            f"({hu(_BL_AVK['narrow'][0], 1)}% with the rent kept) and does not change.")
+
+
+def _bl_av_note():
+    """One sentence for Broadcom's note (empty when no end crosses the hurdle): the weighted return at the two ends."""
+    if not _BL_AV_OVER:
+        return ""
+    p2 = lambda x: f"{Decimal(str(x)) * 100:.2f}%"
+    lo, hi = sorted(_BL_AV[n]["run"] for n in ("narrow", "wide"))
+    assert lo < BOOK["hurdle"] <= hi, "the WP149 note is written for ends on both sides of the hurdle"
+    return (f" At the two ends of the links{RSQ} ranges the k = 1 return is {p2(lo)} and {p2(hi)}: the links decide on which "
+            f"side of the {pc(BOOK['hurdle'])} hurdle it falls (section 8).")
+
+
 _BL_C8 = ["credit", "sets_expected_cost_b", "reconciled", "2028", "total_mean_from_groups_b"]   # idle cost, outside views weighted in
 _BL_O8 = ["idle_odds_reconciled", "end_2028 chips above 20 GW"]
 _BL_T = {k: (_BLE["narrow"]["guide_turns"][k], _BLE["wide"]["guide_turns"][k]) for k in ("turn_2027_central", "turn_2028_central")}
@@ -321,6 +372,8 @@ _CGW = {r["guide_sum_b"]: r for r in CGR["rows"]}
 assert _CGT["2027"] == CGR["turn_2027_central"] and _CGT["2028"] == CGR["turn_2028_central"]
 assert all(_CGB[k]["2027"]["turn"] is None for k in _CGB) and _CGB8 and max(_CGB7) < 0.5, "WP98 text assumes reading B turns 2028 but never 2027"
 assert _CGT["2027"] < 1055 < 1100 < _CGT["2028"], "WP98 text assumes the $1,055B signpost and the consensus sit between the turns"
+assert OSR["check"]["small_sites_and_fiber_raise_2027_and_2028"] is True and OSR["check"]["tool_slip_raises_2028"] is True, \
+    "an item not in the call lowers a share at our links (the two flags are findings since WP149): read recon/out/one_sided_run.md"
 assert CGR["rows"][0]["guide_sum_b"] == 800 and CGR["rows"][-1]["guide_sum_b"] == 1500
 GB = J("supply/power_street/out/guide_book.json")  # what the January capex guides do to the book (supply/power_street/guide_book.py; WP99)
 assert not GB["checks_failed"] and sorted(GB["movers"]) == ["avgo", "mu", "nvda"] and "micron_inside_worlds" in GB, "WP99/WP100 text assumes three moving names (in any order: the book ranks them; WP148), the WP100 Micron block and no failed check"
@@ -2305,7 +2358,7 @@ def avgo_street_block():
 <p class="note pre">Conviction: low to medium. Broadcom{RSQ}s results, guides and outlooks, the share price and the Street{RSQ}s estimates come from search results {lb('Fs')}; the paths, values and k are ours {lb('E')}. Source: <code>supply/power_street/out/avgo_check.json</code>.</p>
 <p><b>Broadcom{RSQ}s share price pays for our custom-chip path only if about all of the 2030 AI rent is kept for good. At ${hu(d['price'], 2)} a buyer earns less than the cost of equity on our P50: {hu(i['money']['k0'], 1)}% a year if the AI margin goes back to normal after 2030, and {hu(i['money']['k1'], 1)}% if the 2030 AI rent is kept for good.</b> We valued Broadcom on its AI revenue by path, with the rent model{RSQ}s custom-chip margin: an AI operating margin of {hu(m['margin_2027_pct'])}% in 2027 and {hu(m['margin_2030_pct'])}% in 2030 on our P50. Then we asked how much of the 2030 AI rent the price keeps after 2030. k = 0 means the AI margin goes back to normal ({pc(rm['normal'][1])}); k = 1 means the 2030 AI margin is kept for good.</p>
 {keep(t)}
-<p class="note aft">Calendar years; Broadcom{RSQ}s fiscal year ends in early November. Weighted over the four worlds, a buyer earns {hu(ww['k0'], 1)}% (k = 0) to {edge_ret(ww['k1'], AV['worlds_weighted_irr']['irr_k1'])}% (k = 1). Other chips (${hu(co['other_semis_b'], 1)}B a year) and software (${hu(co['software_b']['2027'], 1)}B in 2027, +{pc(ci['software']['growth_to_2030'])} a year) are valued at their own margins ({pc(co['other_semis_margin'])} and {pc(co['software_margin'])}) on every path.</p>
+<p class="note aft">Calendar years; Broadcom{RSQ}s fiscal year ends in early November. Weighted over the four worlds, a buyer earns {hu(ww['k0'], 1)}% (k = 0) to {edge_ret(ww['k1'], AV['worlds_weighted_irr']['irr_k1'])}% (k = 1).{_bl_av_note()} Other chips (${hu(co['other_semis_b'], 1)}B a year) and software (${hu(co['software_b']['2027'], 1)}B in 2027, +{pc(ci['software']['growth_to_2030'])} a year) are valued at their own margins ({pc(co['other_semis_margin'])} and {pc(co['software_margin'])}) on every path.</p>
 <ul>
 <li><b>Parts of the price</b> {lb('E')}. On our money path at {pc(va['hurdle'])}, the normal business (a {pc(rm['normal'][1])} AI margin in every year, with other chips and software at their own margins) is worth ${hu(pp['normal_business_b'])}B, {hu(pq['normal_business_b'])}% of the ${hu(d['market_value_b'])}B market value. The AI rent of 2027{NDASH}2030 adds ${hu(pp['rent_2027_2030_b'])}B ({hu(pq['rent_2027_2030_b'])}%). The other ${hu(pp['rent_after_2030_priced_b'])}B ({hu(pq['rent_after_2030_priced_b'])}%) is AI rent after 2030: the price needs a steady AI operating margin of {hu(d['steady_ai_margin_pct']['money'])}% after 2030, against {hu(m['margin_2030_pct'])}% in 2030 on our path.</li>
 <li><b>Earnings: we are a little below the Street.</b> Our calendar-2027 EPS is ${hu(e['money'], 2)} on the money path (${hu(e['money_p10'], 2)} at P10, ${hu(e['money_p90'], 2)} at P90) {lb('E')}. The Street{RSQ}s FY2027 EPS after the results is ${hu(se[0], 2)}{NDASH}{hu(se[1], 2)} {lb('Fs')}. Put on a calendar basis (${hu(sc[0], 2)}{NDASH}{hu(sc[1], 2)}), ours is {hu(-g[1])}{NDASH}{hu(-g[0])}% below it. At ${hu(d['price'], 2)} the stock trades at {hu(pe['money_2027'], 1)}{TIMES} our 2027 EPS and {hu(pe['street_fy2027'][0], 1)}{NDASH}{hu(pe['street_fy2027'][1], 1)}{TIMES} the Street{RSQ}s FY2027 EPS. On 2028 it trades at {hu(pe['money_2028'], 1)}{TIMES} our EPS (${hu(d['eps_2028']['money'], 2)}) and {hu(pe['broadcom_fy2028_view'], 1)}{TIMES} Broadcom{RSQ}s September view of FY2028 EPS (above ${hu(ci['fy28_ai_view_b']['eps_above'])}) {lb('E')}.</li>
@@ -4509,7 +4562,7 @@ def sec_solid():
 <p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time and then three links together, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
 {own_t}
 <p><b>Rows at on-time base rates.</b> They come from the site scripts, which run on the same draws. On all {_OC['runs']} runs of the first two tests (ours, ten seeds and twelve link settings), power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances at on-time base rates move more with the links: chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>ontime_check.md</code>).</p>
-<p><b>Credit, rent and the book at the links{RSQ} ends.</b> At the two mixes of the end-seed row we ran every line of the run order again (<code>book_links_check.md</code>). The book does not change: no name changes its group at a 10% hurdle, the counts at 8{NDASH}12% and the names that hold at every hurdle stay, and no return moves by more than {hu(_BL_RET, 2)} points. The rent pool moves by ${hu(_BL_RENT, 1)}B or less. Power at on-time base rates moves by {hu(_BL_OCGW, 1)} GW or less; chips are the limit at on-time base rates in {_bl_oc('2027')} of runs in 2027 and {_bl_oc('2028')} in 2028 (mid case), a wider range than above, but each share stays on its side of one half. Credit moves with the spread of the gap: with outside views weighted in, idle capacity costs ${hu(_bl(_BL_C8, 'commit'))}B a year in 2028 at our links and ${hu(min(_bl(_BL_C8)))}{NDASH}{hu(max(_bl(_BL_C8)))}B at the ends (section 6), and the chance of more than 20 GW of idle chips at the end of 2028 is {pc(_bl(_BL_O8, 'commit'))}, against {pc(min(_bl(_BL_O8))).rstrip('%')}{NDASH}{pc(max(_bl(_BL_O8)))}. The January guides turn 2027 to chips at ${hu(min(_BL_T['turn_2027_central']))}{NDASH}{hu(max(_BL_T['turn_2027_central']))}B or less at the ends (${hu(CGR['turn_2027_central'])}B at our links), but 2028 to power at ${hu(min(_BL_T['turn_2028_central']))}{NDASH}{hu(max(_BL_T['turn_2028_central']))}B or more (${hu(CGR['turn_2028_central'])}B): the 2028 turn rests on the links, and with a strong chip{NDASH}power link a sum at the ample signpost (${hu(GB_AMPLE)}B) no longer turns 2028. If a weak guide also slows the power build, 2027 turns at both ends, with a strong link only in a narrow band of sums (section 9).</p>
+<p><b>Credit, rent and the book at the links{RSQ} ends.</b> At the two mixes of the end-seed row we ran every line of the run order again (<code>book_links_check.md</code>).{_BL_STOP_T} The book does not change: no name changes its group at a 10% hurdle, the counts at 8{NDASH}12% and the names that hold at every hurdle stay, and no return moves by more than {hu(_BL_RET, 2)} points.{_bl_av_t()} The rent pool moves by ${hu(_BL_RENT, 1)}B or less. Power at on-time base rates moves by {hu(_BL_OCGW, 1)} GW or less; chips are the limit at on-time base rates in {_bl_oc('2027')} of runs in 2027 and {_bl_oc('2028')} in 2028 (mid case), a wider range than above, but each share stays on its side of one half. Credit moves with the spread of the gap: with outside views weighted in, idle capacity costs ${hu(_bl(_BL_C8, 'commit'))}B a year in 2028 at our links and ${hu(min(_bl(_BL_C8)))}{NDASH}{hu(max(_bl(_BL_C8)))}B at the ends (section 6), and the chance of more than 20 GW of idle chips at the end of 2028 is {pc(_bl(_BL_O8, 'commit'))}, against {pc(min(_bl(_BL_O8))).rstrip('%')}{NDASH}{pc(max(_bl(_BL_O8)))}. The January guides turn 2027 to chips at ${hu(min(_BL_T['turn_2027_central']))}{NDASH}{hu(max(_BL_T['turn_2027_central']))}B or less at the ends (${hu(CGR['turn_2027_central'])}B at our links), but 2028 to power at ${hu(min(_BL_T['turn_2028_central']))}{NDASH}{hu(max(_BL_T['turn_2028_central']))}B or more (${hu(CGR['turn_2028_central'])}B): the 2028 turn rests on the links, and with a strong chip{NDASH}power link a sum at the ample signpost (${hu(GB_AMPLE)}B) no longer turns 2028. If a weak guide also slows the power build, 2027 turns at both ends, with a strong link only in a narrow band of sums (section 9).</p>
 <p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. Moved together, they move the model{RSQ}s shares (the base model and its own weights) by up to {hu(_PL_SHARE, 1)} points, and the shares with outside views by {hu(_PL_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
 <div class="two">
 <div class="box">

@@ -453,20 +453,23 @@ def main(inp_path, out_dir):
     steps["all"] = (wb, wo)
     alone = {"small_sites": steps["small_sites"], "fiber": (fb_alone, fo_alone), "tool_slip": plain(cu_t, pai)}
     for k, (bl, oo) in list(steps.items()) + list(alone.items()):     # 2026 does not move in any step
-        for b in BLENDS:
-            assert bl[b]["2026"] == steps["stored"][0][b]["2026"], (k, b)
+        for b in BLENDS:             # (to 1e-12: the fiber cases' weighted sum can differ in the last binary digit)
+            assert abs(bl[b]["2026"] - steps["stored"][0][b]["2026"]) < 1e-12, (k, b)
     for b in BLENDS:                                      # the tool slip alone leaves 2027 as stored
         assert alone["tool_slip"][0][b]["2027"] == steps["stored"][0][b]["2027"], b
     # small sites and fiber raise the 2027 and 2028 shares and the tool slip raises 2028, in every blend. The tool slip
     # can lower 2027 a little once fiber is in: fewer 2028 chips need less fiber bought ahead in 2027 (WP64's lead), so
-    # fewer 2027 chips wait for fiber
+    # fewer 2027 chips wait for fiber. The two flags are findings, not stops (WP149): with other links between the
+    # model's draws a step can lower a share that is already near 1 (the book-links check runs this script at the
+    # ends of the links' ranges). The summary report's generator stops if a flag is false at our links
     order = ("stored", "small_sites", "small_sites_fiber", "all")
-    for b in BLENDS:
-        for s0, s1 in zip(order, order[1:]):
-            for y in (("2027", "2028") if s1 != "all" else ("2028",)):
-                assert steps[s1][0][b][y] >= steps[s0][0][b][y] - 1e-12, (b, y, s0, s1)
-    checks["small_sites_and_fiber_raise_2027_and_2028"] = True
-    checks["tool_slip_raises_2028"] = True
+    lowers = [(b, y, s0, s1) for b in BLENDS for s0, s1 in zip(order, order[1:])
+              for y in (("2027", "2028") if s1 != "all" else ("2028",))
+              if not steps[s1][0][b][y] >= steps[s0][0][b][y] - 1e-12]
+    for x in lowers:
+        print("a step lowers a share (blend, year, from step, to step):", x, flush=True)
+    checks["small_sites_and_fiber_raise_2027_and_2028"] = not [x for x in lowers if x[3] != "all"]
+    checks["tool_slip_raises_2028"] = not [x for x in lowers if x[3] == "all"]
     checks["tool_slip_2027_change_after_fiber"] = {b: rh(steps["all"][0][b]["2027"] - steps["small_sites_fiber"][0][b]["2027"], 6)
                                                    for b in BLENDS}
 

@@ -1,46 +1,48 @@
-# Book-links check (WP120), 2026-12-21
+# Book-links check (WP120), 2026-12-31
 
-The gap model's chip-power, year-to-year and grid-on-site links at the two ends of the pair-links grid, with every line of the README run block run again at those links (`rebuild/book_links_check.py`). Commit 5965123.
+The gap model's chip-power, year-to-year and grid-on-site links at the two ends of the pair-links grid, with every line of the README run block run again at those links (`rebuild/book_links_check.py`). Commit 3ca01c9.
 
 ## Result
 
-cp0.7_year0.5: no name changes its group at 10%; the largest move of a return is 0.10 points (Broadcom, weighted kept). cp0_go0.6: no name changes its group at 10%; the largest move of a return is 0.07 points (Broadcom, weighted kept).
+cp0.7_year0.5: no name changes its group at 10%; the largest move of a return is 0.10 points (Broadcom, weighted kept). cp0_go0.6: no name changes its group at 10%; the largest move of a return is 0.06 points (Broadcom, weighted kept).
 
 ## narrow: cp0.7_year0.5
 
 Chip-power link 0.7, year-to-year link 0.5, grid-on-site link 0.09 (k = -0.784314): the base model's highest 2028 share in the pair-links grid and the narrowest spread of the gap.
 
-- Rebuild: 101 lines run, failed [114], 3 passes, fixed point yes, 82 files changed, 86.4 minutes; the gap model ran twice.
-- Failed line 114 (`docgen/gen_summary_report.py`, pass 1): run again alone: exit 1, AssertionError: WP98 text assumes reading B turns 2028 but never 2027
+- Rebuild: 112 lines run, failed [109, 110, 127], 3 passes, fixed point yes, 94 files changed, 118.0 minutes; the gap model ran twice.
+- Failed line 109 (`recon/one_sided_run.py`, pass 1): run again alone: exit 1, AssertionError: ('small_sites_fiber', 'inside_view')
+- Failed line 110 (`recon/two_sided_run.py`, pass 1): run again alone: exit 1, AssertionError: ('inside_view', '2026')
+- Failed line 127 (`docgen/gen_summary_report.py`, pass 1): run again alone: exit 1, AssertionError: WP98 text assumes reading B turns 2028 but never 2027
 - The call: 107 of 107 numbers equal the pair-links run.
-- On-time rows of the call table, as the doc shows them (commit → run): Power switched on at on-time base rates (low–high case; back-test) | 2027: 21.2 (17.7–23.8; 19.7) → 21.2 (17.7–23.8; 19.7); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027: 15% (8%) → 9% (4%); Break-even power switched on: simple; chips the limit in half of runs | 2027: 25.1; 25.9 → 25.1; 25.9; Power switched on at on-time base rates (low–high case; back-test) | 2028: 34.0 (28.5–36.6; 33.1) → 34.0 (28.5–36.6; 33.1); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028: 70% (68%) → 77% (74.5%); Break-even power switched on: simple; chips the limit in half of runs | 2028: 26.8; 27.9 → 26.9; 28.0; each share at on-time base rates stays on its side of one half.
+- On-time rows of the call table, as the doc shows them (commit → run): Power switched on at on-time base rates (low–high case; back-test) | 2027: 21.1 (17.6–23.7; 19.6) → 21.1 (17.6–23.7; 19.6); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027: 15% (8%) → 9% (4%); Break-even power switched on: simple; chips the limit in half of runs | 2027: 25.1; 25.9 → 25.1; 25.9; Power switched on at on-time base rates (low–high case; back-test) | 2028: 34.0 (28.5–36.7; 33.2) → 34.0 (28.5–36.7; 33.2); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028: 70% (68%) → 77% (75%); Break-even power switched on: simple; chips the limit in half of runs | 2028: 26.8; 27.9 → 26.9; 28.0; each share at on-time base rates stays on its side of one half.
 
 | Name | Group (commit → run) | k0 commit | k0 run | move | kept commit | kept run | move |
 |---|---|---|---|---|---|---|---|
-| NRG | clears | 16.09% | 16.09% | 0.00 | 17.41% | 17.41% | 0.00 |
-| Talen | clears | 11.43% | 11.43% | 0.00 | 13.88% | 13.88% | 0.00 |
-| Siemens Energy | clears | 10.94% | 10.94% | 0.00 | 12.26% | 12.26% | 0.00 |
-| Vistra | clears | 10.15% | 10.15% | 0.00 | 11.42% | 11.42% | 0.00 |
-| Nvidia | only if the rent lasts | 8.92% | 8.92% | 0.00 | 10.77% | 10.77% | 0.00 |
-| Micron | only if the rent lasts | 4.58% | 4.51% | −0.07 | 46.83% | 46.78% | −0.05 |
-| GE Vernova | does not clear | 7.04% | 7.04% | 0.00 | 9.12% | 9.12% | 0.00 |
-| Constellation | does not clear | 6.81% | 6.81% | 0.00 | 7.83% | 7.83% | 0.00 |
-| Broadcom | does not clear | 6.61% | 6.61% | 0.00 | 9.79% | 9.79% | 0.00 |
+| NRG | clears | 14.22% | 14.22% | 0.00 | 15.44% | 15.44% | 0.00 |
+| Siemens Energy | clears | 10.10% | 10.10% | 0.00 | 11.34% | 11.34% | 0.00 |
+| Talen | clears | 10.09% | 10.09% | 0.00 | 12.31% | 12.31% | 0.00 |
+| Vistra | only if the rent lasts | 9.37% | 9.37% | 0.00 | 10.56% | 10.56% | 0.00 |
+| Micron | only if the rent lasts | -0.74% | -0.81% | −0.07 | 40.64% | 40.60% | −0.04 |
+| Nvidia | does not clear | 7.67% | 7.67% | 0.00 | 9.27% | 9.27% | 0.00 |
+| GE Vernova | does not clear | 6.75% | 6.75% | 0.00 | 8.71% | 8.71% | 0.00 |
+| Broadcom | does not clear | 6.53% | 6.53% | 0.00 | 9.65% | 9.65% | 0.00 |
+| Constellation | does not clear | 6.11% | 6.11% | 0.00 | 7.03% | 7.03% | 0.00 |
 | Vertiv | does not clear | 4.93% | 4.93% | 0.00 | 6.97% | 6.97% | 0.00 |
 
 Weighted over the four worlds (k0 / kept, %):
 
 | Name | k0 commit | k0 run | kept commit | kept run |
 |---|---|---|---|---|
-| NRG | 16.09 | 16.09 | 17.41 | 17.41 |
-| Talen | 11.43 | 11.43 | 13.88 | 13.88 |
-| Siemens Energy | 10.94 | 10.94 | 12.26 | 12.26 |
-| Vistra | 10.15 | 10.15 | 11.42 | 11.42 |
-| Nvidia | 9.26 | 9.33 | 11.48 | 11.56 |
-| Micron | 10.09 | 10.03 | 55.77 | 55.75 |
-| GE Vernova | 7.04 | 7.04 | 9.12 | 9.12 |
-| Constellation | 6.81 | 6.81 | 7.83 | 7.83 |
-| Broadcom | 6.64 | 6.69 | 10.12 | 10.22 |
+| NRG | 14.22 | 14.22 | 15.44 | 15.44 |
+| Siemens Energy | 10.10 | 10.10 | 11.34 | 11.34 |
+| Talen | 10.09 | 10.09 | 12.31 | 12.31 |
+| Vistra | 9.37 | 9.37 | 10.56 | 10.56 |
+| Micron | 4.46 | 4.41 | 49.24 | 49.23 |
+| Nvidia | 7.93 | 7.99 | 9.85 | 9.92 |
+| GE Vernova | 6.75 | 6.75 | 8.71 | 8.71 |
+| Broadcom | 6.55 | 6.60 | 9.98 | 10.08 |
+| Constellation | 6.11 | 6.11 | 7.03 | 7.03 |
 | Vertiv | 4.60 | 4.60 | 6.72 | 6.72 |
 
 | Number | 2026 | 2027 | 2028 | 2029 | 2030 |
@@ -57,7 +59,7 @@ Weighted over the four worlds (k0 / kept, %):
 
 Idle-chip cost in 2028 by world ($B, mean): caps_arrives 26.55 → 19.33; ample_arrives 42.21 → 35.41; ample_slow 130.96 → 129.61; caps_slow 101.44 → 98.92.
 
-At on-time base rates (mean idle-chip cost 2027 and 2028, $B; idle chips at the end of 2027, P50, GW): mid 61.37 → 60.68, 76.65 → 71.52, 12.4 → 12.4; low 77.59 → 77.56, 116.24 → 114.96, 17.1 → 17.1; high 50.90 → 49.43, 55.95 → 48.98, 9.0 → 9.0.
+At on-time base rates (mean idle-chip cost 2027 and 2028, $B; idle chips at the end of 2027, P50, GW): mid 61.66 → 61.05, 77.03 → 71.84, 12.5 → 12.4; low 77.94 → 77.85, 116.64 → 115.39, 17.2 → 17.2; high 51.11 → 49.71, 56.15 → 49.30, 9.1 → 9.1.
 
 Odds of more than 20 GW idle, outside views weighted in: end_2028 chips above 20 GW 0.242 → 0.208; end_2028 power above 20 GW 0.159 → 0.119; end_2030 chips above 20 GW 0.335 → 0.303; end_2030 power above 20 GW 0.365 → 0.364.
 
@@ -88,37 +90,39 @@ The guide book's failed checks (commit → run): none → the turns and our poin
 
 Chip-power link 0, year-to-year link 0.7, grid-on-site link 0.6 (k = 0.6): the base model's lowest 2028 share in the pair-links grid and one of the widest spreads of the gap.
 
-- Rebuild: 101 lines run, failed [114], 3 passes, fixed point yes, 84 files changed, 86.6 minutes; the gap model ran twice.
-- Failed line 114 (`docgen/gen_summary_report.py`, pass 1): run again alone: exit 1, AssertionError: WP98 text assumes reading B turns 2028 but never 2027
+- Rebuild: 112 lines run, failed [109, 110, 127], 3 passes, fixed point yes, 94 files changed, 115.9 minutes; the gap model ran twice.
+- Failed line 109 (`recon/one_sided_run.py`, pass 1): run again alone: exit 1, AssertionError: ('small_sites_fiber', 'outside_view')
+- Failed line 110 (`recon/two_sided_run.py`, pass 1): run again alone: exit 1, AssertionError: ('inside_view', '2026')
+- Failed line 127 (`docgen/gen_summary_report.py`, pass 1): run again alone: exit 1, AssertionError: WP98 text assumes reading B turns 2028 but never 2027
 - The call: 107 of 107 numbers equal the pair-links run.
-- On-time rows of the call table, as the doc shows them (commit → run): Power switched on at on-time base rates (low–high case; back-test) | 2027: 21.2 (17.7–23.8; 19.7) → 21.1 (17.6–23.7; 19.6); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027: 15% (8%) → 21% (14%); Break-even power switched on: simple; chips the limit in half of runs | 2027: 25.1; 25.9 → 25.1; 25.9; Power switched on at on-time base rates (low–high case; back-test) | 2028: 34.0 (28.5–36.6; 33.1) → 33.8 (28.4–36.3; 33.0); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028: 70% (68%) → 65% (64%); Break-even power switched on: simple; chips the limit in half of runs | 2028: 26.8; 27.9 → 26.8; 27.9; each share at on-time base rates stays on its side of one half.
+- On-time rows of the call table, as the doc shows them (commit → run): Power switched on at on-time base rates (low–high case; back-test) | 2027: 21.1 (17.6–23.7; 19.6) → 21.0 (17.5–23.6; 19.55); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027: 15% (8%) → 21% (14%); Break-even power switched on: simple; chips the limit in half of runs | 2027: 25.1; 25.9 → 25.1; 25.9; Power switched on at on-time base rates (low–high case; back-test) | 2028: 34.0 (28.5–36.7; 33.2) → 33.8 (28.4–36.4; 33.0); Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028: 70% (68%) → 65% (64%); Break-even power switched on: simple; chips the limit in half of runs | 2028: 26.8; 27.9 → 26.8; 27.9; each share at on-time base rates stays on its side of one half.
 
 | Name | Group (commit → run) | k0 commit | k0 run | move | kept commit | kept run | move |
 |---|---|---|---|---|---|---|---|
-| NRG | clears | 16.09% | 16.09% | 0.00 | 17.41% | 17.41% | 0.00 |
-| Talen | clears | 11.43% | 11.43% | 0.00 | 13.88% | 13.88% | 0.00 |
-| Siemens Energy | clears | 10.94% | 10.94% | 0.00 | 12.26% | 12.26% | 0.00 |
-| Vistra | clears | 10.15% | 10.15% | 0.00 | 11.42% | 11.42% | 0.00 |
-| Nvidia | only if the rent lasts | 8.92% | 8.92% | 0.00 | 10.77% | 10.77% | 0.00 |
-| Micron | only if the rent lasts | 4.58% | 4.58% | 0.00 | 46.83% | 46.83% | 0.00 |
-| GE Vernova | does not clear | 7.04% | 7.04% | 0.00 | 9.12% | 9.12% | 0.00 |
-| Constellation | does not clear | 6.81% | 6.81% | 0.00 | 7.83% | 7.83% | 0.00 |
-| Broadcom | does not clear | 6.61% | 6.61% | 0.00 | 9.79% | 9.79% | 0.00 |
+| NRG | clears | 14.22% | 14.22% | 0.00 | 15.44% | 15.44% | 0.00 |
+| Siemens Energy | clears | 10.10% | 10.10% | 0.00 | 11.34% | 11.34% | 0.00 |
+| Talen | clears | 10.09% | 10.09% | 0.00 | 12.31% | 12.31% | 0.00 |
+| Vistra | only if the rent lasts | 9.37% | 9.37% | 0.00 | 10.56% | 10.56% | 0.00 |
+| Micron | only if the rent lasts | -0.74% | -0.74% | 0.00 | 40.64% | 40.64% | 0.00 |
+| Nvidia | does not clear | 7.67% | 7.67% | 0.00 | 9.27% | 9.27% | 0.00 |
+| GE Vernova | does not clear | 6.75% | 6.75% | 0.00 | 8.71% | 8.71% | 0.00 |
+| Broadcom | does not clear | 6.53% | 6.53% | 0.00 | 9.65% | 9.65% | 0.00 |
+| Constellation | does not clear | 6.11% | 6.11% | 0.00 | 7.03% | 7.03% | 0.00 |
 | Vertiv | does not clear | 4.93% | 4.93% | 0.00 | 6.97% | 6.98% | +0.01 |
 
 Weighted over the four worlds (k0 / kept, %):
 
 | Name | k0 commit | k0 run | kept commit | kept run |
 |---|---|---|---|---|
-| NRG | 16.09 | 16.09 | 17.41 | 17.41 |
-| Talen | 11.43 | 11.43 | 13.88 | 13.88 |
-| Siemens Energy | 10.94 | 10.94 | 12.26 | 12.26 |
-| Vistra | 10.15 | 10.15 | 11.42 | 11.42 |
-| Nvidia | 9.26 | 9.22 | 11.48 | 11.42 |
-| Micron | 10.09 | 10.09 | 55.77 | 55.77 |
-| GE Vernova | 7.04 | 7.04 | 9.12 | 9.12 |
-| Constellation | 6.81 | 6.81 | 7.83 | 7.83 |
-| Broadcom | 6.64 | 6.60 | 10.12 | 10.05 |
+| NRG | 14.22 | 14.22 | 15.44 | 15.44 |
+| Siemens Energy | 10.10 | 10.10 | 11.34 | 11.34 |
+| Talen | 10.09 | 10.09 | 12.31 | 12.31 |
+| Vistra | 9.37 | 9.37 | 10.56 | 10.56 |
+| Micron | 4.46 | 4.46 | 49.24 | 49.24 |
+| Nvidia | 7.93 | 7.90 | 9.85 | 9.81 |
+| GE Vernova | 6.75 | 6.75 | 8.71 | 8.71 |
+| Broadcom | 6.55 | 6.51 | 9.98 | 9.92 |
+| Constellation | 6.11 | 6.11 | 7.03 | 7.03 |
 | Vertiv | 4.60 | 4.60 | 6.72 | 6.72 |
 
 | Number | 2026 | 2027 | 2028 | 2029 | 2030 |
@@ -135,7 +139,7 @@ Weighted over the four worlds (k0 / kept, %):
 
 Idle-chip cost in 2028 by world ($B, mean): caps_arrives 26.55 → 34.69; ample_arrives 42.21 → 50.56; ample_slow 130.96 → 132.08; caps_slow 101.44 → 104.01.
 
-At on-time base rates (mean idle-chip cost 2027 and 2028, $B; idle chips at the end of 2027, P50, GW): mid 61.37 → 62.43, 76.65 → 82.15, 12.4 → 12.5; low 77.59 → 77.78, 116.24 → 118.17, 17.1 → 17.2; high 50.90 → 52.87, 55.95 → 63.37, 9.0 → 9.1.
+At on-time base rates (mean idle-chip cost 2027 and 2028, $B; idle chips at the end of 2027, P50, GW): mid 61.66 → 62.68, 77.03 → 82.46, 12.5 → 12.6; low 77.94 → 78.19, 116.64 → 118.60, 17.2 → 17.3; high 51.11 → 53.27, 56.15 → 63.60, 9.1 → 9.2.
 
 Odds of more than 20 GW idle, outside views weighted in: end_2028 chips above 20 GW 0.242 → 0.276; end_2028 power above 20 GW 0.159 → 0.193; end_2030 chips above 20 GW 0.335 → 0.358; end_2030 power above 20 GW 0.365 → 0.372.
 
