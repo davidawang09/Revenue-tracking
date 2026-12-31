@@ -2984,7 +2984,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 56157,
+   "bytes": 56155,
    "record_counts": {
     "docgen/charts_manifest.json::charts": 69
    },
@@ -3107,12 +3107,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 441907,
+   "bytes": 502834,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 83,
     "rebuild/out/raw_check.json::doc_candidates": 93,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 234
+    "rebuild/out/edge_scan.json::candidates": 233
    },
    "last_commit": "2026-12-31",
    "access_check": null

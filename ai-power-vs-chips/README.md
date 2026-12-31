@@ -4754,6 +4754,249 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### All ten prices of the book are closes of 30 December: two names clear, three clear only if the rent lasts and five miss; Siemens Energy leaves the names that clear (WP150; 2026-12-31)
+
+A run of the scheduled task took the two rows of the work plan that were due:
+the closings of the two priced site-note issues (row 159 (k)) and the stale
+prices of the book (row 160 (j)). The run started at 11:39 UTC on 31 December.
+It made 19 searches at about 11:41-11:50 UTC and opened no page [F2]. The
+closings: the search found no closing statement for either issue (the sixth
+check with no result), so the debt map does not change. The prices: the search
+text gave a close of 30 December for every name of the book, so we refreshed
+all ten, not only the stale ones [I]. The six market checks, the book and the
+guide book ran again on these prices, with the valuation date at 30 December.
+No number of the call moved: the call does not read share prices.
+
+**1. The searches and the prices [F2, search text; no page was opened]**
+
+| Name | Price before | Close of 30 December | Move | Return a year, no rent / rent kept: before | Now | k that 10% needs: before | Now | Group now |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NRG | $109.45 (24 Dec) | $106.74 | -2.5% | 14.2% / 15.4% | 14.7% / 15.9% | -2.68\* | -2.86\* | clears |
+| Talen | $433.97 (23 Dec) | $437.03 | +0.7% | 10.1% / 12.3% | 10.1% / 12.3% | -0.04\* | -0.02\* | clears |
+| Siemens Energy | EUR 136.84 (23 Dec) | EUR 139.96 | +2.3% | 10.1% / 11.3% | 9.9% / 11.2% | -0.08 | 0.04 | needs the rent (cleared before) |
+| Vistra | $148.84 (21 Dec) | $142.48 | -4.3% | 9.4% / 10.6% | 9.8% / 11.0% | 0.47\* | 0.14\* | needs the rent |
+| Micron | $760.19 (24 Dec) | $698.22 | -8.2% | -0.7% / 40.6% | 3.2% / 45.8% | 0.16 | 0.09 | needs the rent |
+| Nvidia | $141.83 (24 Dec) | $136.67 | -3.6% | 7.7% / 9.3% | 7.9% / 9.6% | 1.50 | 1.27 | misses |
+| GE Vernova | $796.57 (28 Dec) | $807.05 | +1.3% | 6.7% / 8.7% | 6.7% / 8.7% | 1.77 | 1.81 | misses |
+| Broadcom | $398.38 (24 Dec) | $393.69 | -1.2% | 6.5% / 9.7% | 6.6% / 9.8% | 1.12 | 1.08 | misses |
+| Constellation | $275.06 (28 Dec) | $270.99 | -1.5% | 6.1% / 7.0% | 6.2% / 7.1% | 4.13\* | 3.95\* | misses |
+| Vertiv | about $181 (16 Dec) | $180.58 | -0.2% | 4.9% / 7.0% | 4.9% / 7.0% | 2.75 | 2.72 | misses |
+
+Returns are a year at one decimal, as the book shows them: with no rent after
+our path / with the rent kept. k is the share of the rent that must last for a
+10% return [E]. \* The plant owners' k is a share of the capacity rent at the
+cap (our P50 keeps 0.9 of it); for Constellation and NRG it is not a useful
+reading. The moves are computed from the two shown prices. "Before" is the book
+of 30 December, with prices of 16 to 28 December; Vertiv's price there was an
+estimate.
+
+**2. Siemens Energy now clears 10% only if the rent lasts [E]**
+
+Its price rose 2.3%, to EUR 139.96, and its return with no rent after our path
+fell from 10.10% to 9.95%: under the hurdle by 0.05 points. The price is 1%
+above the buy level of EUR 139, and a 10% return needs k = 0.04. What it means
+[I]: the group changed on a small price move, and the next small move can
+change it back. Read Siemens Energy as on the hurdle, on neither side; Talen,
+at 10.06% with no rent, is 0.06 points above it. The pair Siemens Energy over
+GE Vernova holds: with no rent after our path Siemens Energy earns 3.2 points a
+year more, the same in all four worlds. The book now lists 28 pairs that hold
+in every world (25 before). The three new ones (Talen over Siemens Energy,
+Nvidia over GE Vernova, Constellation over Vertiv) each hold by a small margin
+in at least one of the two returns: read them as results of the arithmetic, not
+as pair ideas [I].
+
+**3. Micron: the fall lifts the return, and the group holds [E]**
+
+The price fell 8.2%, to $698.22 [F2]. With no rent after fiscal 2030 a buyer
+now earns 3.2% a year (-0.7% before); weighted over the four worlds, 8.7% (4.5%
+before), and 9.6% on the weighted value (5.3% before). All are under 10%. The
+price is 1% above the weighted buy level of $693; the buy level on our path
+($611) is 12% below the price. In the guide book, the weighted return now
+clears 10% at a sum of the four 2027 capex guides of about $1,190B or more (a
+32% chance on our weights; about $1,240B and 27% before), and it is 5.5% at
+about the consensus (1.4% before). Under a chip-tool slip that stops or delays
+the 2028 DRAM adds (the two checks in the supply tab, now at this price), the
+return with no rent after fiscal 2030 is 4.4-5.2% on our base path and 5.8-8.2%
+if the 2028 price responds: still under 10%. Weighted over the four worlds it
+passes 10% in each of the four slip cases (11.5-14.0%, from 8.7%), and the
+makers' case gives 68-74% of that rise. If the makers cut the 2028 DRAM adds
+and keep HBM growth, and the 2028 price responds, the buy level on our path is
+$663-674, 3-5% below the price: their plans with the late-January results are
+the test [I].
+
+**4. Vistra: the price again pays for about none of the rent [E]**
+
+The price fell 4.3%, to $142.48: a 10% return needs k = 0.14 (0.47 before),
+against 0.9 at our P50. A buyer earns 9.8% a year with no rent and 11.0% at our
+P50; the price is 2% above the buy level of $140. The sentence on the plant
+owners in the rent tab returns to its form before 29 December: the prices of
+Vistra and Talen pay for the PJM capacity rent to mid-2030 and about none of it
+after.
+
+**5. Nvidia and Broadcom: weighted returns a little above 10% [E]**
+
+With the rent kept, the returns weighted over the four worlds are 10.20% and
+10.10% a year, against 9.85% and 9.98% before. The groups do not change: the
+book sets them on our path, where the two earn 9.6% and 9.8% with the rent
+kept. In the check of the links' ends (the record of 31 December, on the
+earlier prices) the links moved these two returns by up to 0.07 and 0.10
+points. What it means [I]: read both as about 10%. Applying the record to the
+new prices is an inference; the ends were not run again.
+
+**6. Six corrections of our own**
+
+(1) GE Vernova's price of 28 December in the last book ($796.57, flagged then
+as from one page) was not a close: the closes of 28, 29 and 30 December on
+other pages ($816.09, $809.29 and $807.05) agree with one another and not with
+it [F2]. Its returns at one decimal are the same at the new price. (2) Each
+check now values its name at the date of the price. Before, the valuation date
+was 16 or 18 December, up to 10 days before the price; for this reason every
+buy and walk-away level is 0.2-0.4% higher [E]. (3) The book's test for a
+return that sits on a hurdle line compared binary numbers and would have missed
+Siemens Energy's 9.95%; it now tests the stored four-decimal returns exactly,
+and the book lists the names on the 10% hurdle. The test feeds no number. (4)
+One sentence near the top of the main tab of the doc was out of date since the
+update of 30 December: it gave a guide sum of about $1,400B for Nvidia, and on
+the stored guide book Nvidia does not clear 10% with no rent at any sum from
+$800B to $1,500B. It is corrected now. (5) The check of the call table, a
+script of the run order, knew only one wording for the price sentence of the
+equity line at the top and stopped on a book with no old price. It now has the
+same three wordings as the report's generator, and it passes on the book before
+and on the book now. (6) Three texts in the supply tab still gave Micron's
+figures at the price of 24 December ($760.19): the two sections on a chip-tool
+slip and the bullet "Memory equity". No generator writes them; the scan for
+moved shares found them. They are now built from the stored outputs.
+
+**7. Read and not used for a number [F2]**
+
+News pages of 30 December report that NRG has a 15-year power agreement with a
+cloud and AI company that it does not name: about 1 GW of new data-center load
+in Texas from a planned 1.2 GW gas plant (cost $3.2B; the first unit is
+expected in late 2029), and NRG expects about $500M a year of adjusted EBITDA
+at full operation. The shares opened higher and closed 0.8% lower. The
+company's own filing was not read, so no number of ours uses it: we size it by
+script at a later run (cost per kW, EBITDA per kW-year and value a share at
+10%, against PJM's cap). Siemens Energy has announced a new name, Omterra; the
+name of the listing is to confirm.
+
+**8. In the doc and the repo**
+
+Main: the equity line at the top, the positions table, the four book sections
+and the six sections on the checked names, each with its table; Method, Model
+item 11; the signposts line on DOE's rule; the four book charts and their
+captions (the scale of the guide chart now follows the data: Micron's line
+reaches 19.1% at the right edge, above the fixed top of 16% that the chart
+had). Database tab: the rows of the six market checks and the book, their notes
+on limits and a dated paragraph. Rent tab: the sentences on Broadcom, Nvidia
+and the plant owners. Supply tab: Micron's numbers in the two sections on a
+chip-tool slip and in the bullet "Memory equity". The report: generated again,
+90 pages. Scripts: `supply/power_street/book_check.py` (the flag in exact
+decimals; wording for a book with no stale price),
+`supply/dram/street_check.py` (the note on the valuation date follows the
+state), the report's generator (wording by state in about twenty places),
+`docgen/book_charts_check.py` (the charts' subtitle for one price date) and the
+check of the call table (three wordings of the price sentence, by state).
+
+**9. Limits [I]**
+
+All ten closes are search text, and no page was opened; Talen's is from one
+page. We did not research why the prices moved. The check of the links' ends
+was not run again, so its record is of the book before these prices. The
+weights of the four worlds are not estimated again.
+
+**10. Checks**
+
+The six market checks, the book and the guide book ran with 0 failed checks.
+The catalog chain reports 73 assets, 431 files, 58 ledger rows and 0 problems.
+The report has 90 pages, no overflow at phone width and no console errors. The
+doc's tables equal the report's tables cell by cell, except cells with the
+doc's own wording. On the final state of the main tab the call table has 0 bad
+lines, and the compare of its sentences with the report finds 0 differences.
+The database tab differs from its generator only in the 19 known rows. The rent
+tab's numbers give the same compare record as before. The totals scan finds 0
+hand-typed totals. The chart scan read 69 charts, 40 of them with changed
+sources: 0 hits and 0 values outside their sources. The check of the four book
+charts reports 0 differences, and the chart edge scan has 0 findings. The edge
+scan counts 1,285 edge shares and 233 candidate lines (1,276 and 234 before);
+we read the lines that match a share they did not match before, and none shows
+a stored edge share. The share-move scan gave the three supply-tab texts of
+correction (6) above; beside it we searched all five tabs for values that only
+the old outputs hold, and found no other stale share. A search of the registry,
+the hand-kept inputs and the tab generators for the old prices found only notes
+that say what a price was before. The past-date scan lists 147 dates (134
+before); the new ones are the closes of 30 December and lines with new wording,
+and none needs a change. The rebuild check runs after this update, alone; its
+record goes into the database tab and into `rebuild/out/rebuild_check.*` with a
+follow-up commit.
+
+**11. Open**
+
+The closings of the two site-note issues, once a day (the next check is at a
+run on 1 January 2027). NRG's Texas plant, to size by script. The name of
+Siemens Energy's listing. A second page for Talen's close. The rebuild check
+after the changes to three scripts of the run order (it runs after this update,
+alone). The makers' 2028 DRAM and HBM plans in late January, for Micron. The
+Federal Register date of DOE's proposed rule, not confirmed at 31 December. The
+weekly checks are due again from 6 January 2027, one at a time.
+
+**12. Files**
+
+The five Street input files of `supply/power_street/inputs/` and
+`supply/dram/inputs/memory_street.json` (ten price blocks with their source
+entries), `supply/power_street/inputs/book_inputs.json` (stance texts),
+`supply/dram/street_check.py` (the notes on the valuation date follow the
+state; a flag list), `supply/power_street/book_check.py` (the hurdle flag in
+exact decimals; wording for a book with no stale price),
+`supply/power_street/out/` and `supply/dram/out/` (the outputs of the six
+market checks, the book, the guide book and the two chip-tool-slip checks),
+`docgen/gen_summary_report.py` (wording by state), `docgen/check_call_table.py`
+(three wordings of the price sentence), `docgen/book_charts_check.py` (one
+price date), `docgen/charts_manifest.json`, `catalog/registry.json` (eight
+entries), `catalog/out/`, `rebuild/out/edge_scan.*`,
+`rebuild/out/chart_edge.json` (date), `report/ai_power_vs_chips_summary.html`
+and `.pdf`. Doc: main (the line for equity at the top, the positions table, the
+four book sections with their charts and captions, the six sections on the
+checked names, Method, Model item 11, one signpost line, a dated paragraph, a
+sources entry, the 149th change log), supply (Micron's numbers in the two
+sections on a chip-tool slip and in the bullet "Memory equity"), rent (three
+sentences), database (the rows of the six market checks and the book, their
+notes on limits, one count, the WP150 update).
+
+Sources (search text; the pages were not fetched):
+
+- Nvidia (Gotrade): https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-31-2026/
+- Nvidia (Macrotrends): https://www.macrotrends.net/stocks/charts/NVDA/nvidia/stock-price-history
+- Nvidia (Nvidia's investor page): https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx
+- Broadcom (Gotrade): https://www.heygotrade.com/en/news/broadcom-avgo-stock-news-december-31-2026/
+- Broadcom (MarketScreener): https://www.marketscreener.com/quote/stock/BROADCOM-INC-42668543/
+- Micron (Yahoo Finance): https://finance.yahoo.com/quote/MU/history/
+- Micron (Stock Analysis): https://stockanalysis.com/stocks/mu/forecast/
+- Micron (Investing.com): https://www.investing.com/equities/micron-tech-historical-data
+- Micron, the fall (Benzinga): https://www.benzinga.com/trading-ideas/movers/26/12/64516709/micron-stock-slips-for-8th-straight-day-whats-going-on
+- Micron, the fall (GuruFocus): https://www.gurufocus.com/news/9275824/mu-stock-heads-for-eighth-losing-session-on-chip-curbs
+- Vertiv (Stock Analysis): https://stockanalysis.com/stocks/vrt/forecast/
+- Vertiv (Zacks): https://www.zacks.com/stock/quote/VRT?icid=chart-VRT-price-consensus-chart
+- Vertiv (MarketBeat): https://www.marketbeat.com/instant-alerts/price-vertiv-nyse-vrt-stock-price-down-17-whats-next-2026-12-30/
+- GE Vernova (Yahoo Finance): https://au.finance.yahoo.com/quote/GEV/
+- GE Vernova (De Belegger): https://www.debelegger.nl/en/stock/GEV.US
+- GE Vernova, the closes of 28 and 29 December (JournalArta): https://journalarta.com/en/2026/12/29/ge-vernova-stock-sits-30-below-its-peak-despite-a-197-billion-backlog/
+- GE Vernova, the closes of 28 and 29 December (TheStreet): https://www.thestreet.com/investing/stocks/ge-vernova-stock-nearly-doubled-heres-whats-behind-it
+- Siemens Energy (boerse.de): https://www.boerse.de/aktien/Siemens-Energy-Aktie/DE000ENER6Y0
+- Siemens Energy (Depot-Navigator): https://www.depot-navigator.de/aktien/siemens-energy/
+- Siemens Energy (finanzen.net): https://www.finanzen.net/nachricht/aktien/siemens_energy-aktie-kursbewegung-30-12-2026-11201142
+- Constellation (an article on Yahoo Finance): https://finance.yahoo.com/markets/stocks/articles/constellation-energy-corporation-ceg-suffers-214503252.html
+- Constellation (Yahoo Finance's quote page): https://ca.finance.yahoo.com/quote/CEG/
+- Vistra (Macrotrends): https://www.macrotrends.net/stocks/charts/VST/vistra/stock-price-history
+- Vistra (MarketBeat): https://www.marketbeat.com/instant-alerts/price-vistra-nyse-vst-stock-falls-3-whats-next-2026-12-30/
+- Talen (the quote page of its investor site): https://ir.talenenergy.com/stock-information/stock-quote-chart
+- NRG (Stock Analysis): https://stockanalysis.com/stocks/nrg/
+- NRG (Seeking Alpha): https://seekingalpha.com/symbol/NRG
+- NRG's agreement for a new Texas plant, not used for a number (Schaeffer's): https://www.schaeffersresearch.com/content/news/2026/12/30/nrg-shares-climb-on-15-year-data-center-agreement
+- NRG's agreement for a new Texas plant, not used for a number (GuruFocus): https://www.gurufocus.com/news/9275706/nrg-15year-power-deal-for-32b-texas-gas-plant
+- Siemens Energy's new name, not used for a number (the company's release): https://www.siemens-energy.com/global/en/home/press-releases/omterra-brand-announcement.html
+- Siemens Energy's new name, not used for a number (Boersen-Zeitung): https://www.boersen-zeitung.de/unternehmen-branchen/aus-siemens-energy-wird-omterra
+- The closings: the search returned the pricing releases and earlier closings only; no new source
+
 ### The book-links check on the refreshed book: no group changes; Broadcom's weighted return sits on the 10% hurdle; two tests of a side run are changed (WP149; 2026-12-31)
 
 A run of the scheduled task took the next due row of the work plan: the check

@@ -80,7 +80,17 @@ def top_box(root, r, rc, mid, bt, be, rbe):
     days = sorted(int(x['price_date'][8:10]) for x in rows)
     hb = ['%.2f' % h for h in bk['hurdle_band']['hurdles']]
     assert hb == ['0.08', '0.09', '0.10', '0.11', '0.12'] and bk['hurdle'] == 0.10
-    assert all(x['price_date'][:8] == '2026-12-' for x in rows) and 0 < len(holds) < 10 and 0 < stale < 10
+    assert all(x['price_date'][:8] == '2026-12-' for x in rows) and 0 < len(holds) < 10 and 0 <= stale < 10
+    # WP150: one wording for each state of the price dates, the same three as in the report's generator. Before, the
+    # check knew only the third (a span of dates with some old prices) and stopped on a book with no old price.
+    if days[0] == days[-1]:
+        assert stale == 0
+        px_t = 'The prices are the closes of %d December 2026, read from search text' % days[0]
+    elif stale == 0:
+        px_t = 'The prices are from %d to %d December 2026; none is more than seven days old' % (days[0], days[-1])
+    else:
+        px_t = ('The prices are from %d to %d December 2026, and %s are more than seven days old'
+                % (days[0], days[-1], words[stale]))
     return {
         'Top: outside forecasts weighted in':
             'chips are the limit in %s of cases in 2027, %s in 2028 and %s in 2030 \\[E\\] (the model alone: %s, %s and %s)'
@@ -101,10 +111,9 @@ def top_box(root, r, rc, mid, bt, be, rbe):
         'Top: the line for equity (book check)':
             '**For equity, on our map** \\[I\\]: at a 10%% hurdle, %s clear with no rent after our path; %s clear only if the rent '
             'lasts; %s miss even with the rent kept. Only %s keep their group at every hurdle from 8%% to 12%% a year, so for the '
-            'other %s the group says as much about the hurdle as about the stock. The prices are from %d to %d December 2026, '
-            'and %s are more than seven days old'
+            'other %s the group says as much about the hurdle as about the stock. %s'
             % (and_list(grp['clears']), and_list(grp['only_if_rent_lasts']), and_list(grp['does_not_clear']), and_list(holds),
-               words[len(rows) - len(holds)], days[0], days[-1], words[stale]),
+               words[len(rows) - len(holds)], px_t),
     }
 
 

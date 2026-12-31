@@ -251,6 +251,8 @@ def price_dates(B):
     ds = sorted(r["price_date"] for r in B["display"]["rows"])
     (y0, m0, d0), (y1, m1, d1) = [[int(x) for x in d.split("-")] for d in (ds[0], ds[-1])]
     assert (y0, m0) == (y1, m1), "the price dates span two months: write the subtitle rule for that case"
+    if d0 == d1:        # WP150: every price is of one day, so the subtitle names one date and no range
+        return "prices of %d %s %d" % (d1, MONTHS[m1 - 1], y1)
     return "prices of %d%s%d %s %d" % (d0, NDASH, d1, MONTHS[m1 - 1], y1)
 
 
