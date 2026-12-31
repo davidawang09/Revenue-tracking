@@ -1,7 +1,7 @@
 {
  "_about": "WP73: what Broadcom's share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent. Every number here is E (computed); inputs carry their own labels in avgo_street.json.",
- "as_of": "2026-12-30",
- "valuation_date": "2026-12-18",
+ "as_of": "2026-12-31",
+ "valuation_date": "2026-12-30",
  "valuation": {
   "cost_of_equity": [
    0.09,
@@ -25,10 +25,10 @@
   "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then five fade years (2031-2035) in which AI revenue growth falls in a straight line from the path's 2030 growth to g, then a perpetuity that grows at g; less net debt, plus the cash earned from 2 November to 31 December 2026 less the December dividend. Owner cash flow = (AI revenue x AI operating margin + other semiconductor revenue x its margin + software revenue x its margin) x (1 - tax) x cash conversion. AI operating margin = the normal margin + the excess margin of the rent model (rent / revenue) for each year; after 2030 = the normal margin + k x the 2030 excess margin. k = 0: the AI margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. The fade is ours (E): on every path Broadcom's AI revenue still grows about 13-19% in 2030 (custom chips take share), so a perpetuity at g from 2031 would cut the value in an abrupt way; the check also shows the value with no fade. Tax 17%: Q4 FY2026 non-GAAP net income $19.27B against non-GAAP operating income of $23.6B less about $0.34B of net interest (E from F2). Cash conversion 0.72-0.88, central 0.80: FY2026 free cash flow $45.3B against non-GAAP net income $57.9B is 0.78 before stock pay, in a year of large working-capital growth; stock pay is a larger share of profit at Broadcom than at Nvidia (E). Growth after the fade 1-3%, central 2% (E). Cost of equity 9-11% (E). Net interest for EPS: 4% on the $58.8B of debt principal less 3.5% on the cash (E). Price band +/-10% around the close for the grid (E)."
  },
  "company": {
-  "price": 398.38,
-  "price_date": "2026-12-24",
+  "price": 393.69,
+  "price_date": "2026-12-30",
   "shares_m": 4930.0,
-  "market_value_b": 1964.0,
+  "market_value_b": 1940.9,
   "net_debt_b": 28.6,
   "net_interest_b": 1.351,
   "stub_cash_b": 7.74,
@@ -171,18 +171,18 @@
     "2030": 201.2
    },
    "ai_growth_2030": 0.1912,
-   "irr_k0": 0.0653,
-   "irr_k1": 0.0965,
-   "k_at_hurdle": 1.125,
+   "irr_k0": 0.0659,
+   "irr_k1": 0.0976,
+   "k_at_hurdle": 1.085,
    "k_reading": "about the 2030 AI rent kept for good",
-   "value_k0_b": 1137.1,
-   "value_k1_b": 1872.3,
-   "value_normal_b": 989.3,
-   "steady_ai_margin": 0.6371,
+   "value_k0_b": 1140.7,
+   "value_k1_b": 1878.2,
+   "value_normal_b": 992.5,
+   "steady_ai_margin": 0.6234,
    "no_fade": {
-    "k_at_hurdle": 1.7687,
-    "irr_k0": 0.0583,
-    "irr_k1": 0.0833
+    "k_at_hurdle": 1.7151,
+    "irr_k0": 0.0589,
+    "irr_k1": 0.0842
    }
   },
   "money_p10": {
@@ -218,18 +218,18 @@
     "2030": 171.0
    },
    "ai_growth_2030": 0.1912,
-   "irr_k0": 0.0592,
-   "irr_k1": 0.0853,
-   "k_at_hurdle": 1.648,
+   "irr_k0": 0.0597,
+   "irr_k1": 0.0862,
+   "k_at_hurdle": 1.599,
    "k_reading": "more than the 2030 AI rent kept for good",
-   "value_k0_b": 987.1,
-   "value_k1_b": 1579.8,
-   "value_normal_b": 866.3,
-   "steady_ai_margin": 0.8173,
+   "value_k0_b": 990.3,
+   "value_k1_b": 1584.8,
+   "value_normal_b": 869.1,
+   "steady_ai_margin": 0.8003,
    "no_fade": {
-    "k_at_hurdle": 2.4744,
-    "irr_k0": 0.0535,
-    "irr_k1": 0.074
+    "k_at_hurdle": 2.4079,
+    "irr_k0": 0.054,
+    "irr_k1": 0.0748
    }
   },
   "money_p90": {
@@ -265,18 +265,18 @@
     "2030": 235.5
    },
    "ai_growth_2030": 0.1912,
-   "irr_k0": 0.0722,
-   "irr_k1": 0.109,
-   "k_at_hurdle": 0.732,
+   "irr_k0": 0.073,
+   "irr_k1": 0.1103,
+   "k_at_hurdle": 0.699,
    "k_reading": "part of the 2030 AI rent after 2030",
-   "value_k0_b": 1307.5,
-   "value_k1_b": 2204.6,
-   "value_normal_b": 1129.1,
-   "steady_ai_margin": 0.5019,
+   "value_k0_b": 1311.7,
+   "value_k1_b": 2211.6,
+   "value_normal_b": 1132.7,
+   "steady_ai_margin": 0.4907,
    "no_fade": {
-    "k_at_hurdle": 1.2391,
-    "irr_k0": 0.0639,
-    "irr_k1": 0.0937
+    "k_at_hurdle": 1.1951,
+    "irr_k0": 0.0646,
+    "irr_k1": 0.0947
    }
   },
   "rent_link": {
@@ -312,18 +312,18 @@
     "2030": 214.0
    },
    "ai_growth_2030": 0.1912,
-   "irr_k0": 0.0679,
-   "irr_k1": 0.1013,
-   "k_at_hurdle": 0.958,
+   "irr_k0": 0.0686,
+   "irr_k1": 0.1024,
+   "k_at_hurdle": 0.921,
    "k_reading": "about the 2030 AI rent kept for good",
-   "value_k0_b": 1202.6,
-   "value_k1_b": 1997.8,
-   "value_normal_b": 1042.1,
-   "steady_ai_margin": 0.5796,
+   "value_k0_b": 1206.4,
+   "value_k1_b": 2004.1,
+   "value_normal_b": 1045.4,
+   "steady_ai_margin": 0.5669,
    "no_fade": {
-    "k_at_hurdle": 1.5433,
-    "irr_k0": 0.0604,
-    "irr_k1": 0.0872
+    "k_at_hurdle": 1.4937,
+    "irr_k0": 0.061,
+    "irr_k1": 0.0882
    }
   },
   "w_caps_arrives": {
@@ -359,18 +359,18 @@
     "2030": 198.9
    },
    "ai_growth_2030": 0.1805,
-   "irr_k0": 0.0643,
-   "irr_k1": 0.0948,
-   "k_at_hurdle": 1.191,
+   "irr_k0": 0.065,
+   "irr_k1": 0.0959,
+   "k_at_hurdle": 1.15,
    "k_reading": "about the 2030 AI rent kept for good",
-   "value_k0_b": 1117.1,
-   "value_k1_b": 1828.1,
-   "value_normal_b": 971.0,
-   "steady_ai_margin": 0.6597,
+   "value_k0_b": 1120.7,
+   "value_k1_b": 1833.9,
+   "value_normal_b": 974.1,
+   "steady_ai_margin": 0.6456,
    "no_fade": {
-    "k_at_hurdle": 1.8124,
-    "irr_k0": 0.058,
-    "irr_k1": 0.0826
+    "k_at_hurdle": 1.7579,
+    "irr_k0": 0.0585,
+    "irr_k1": 0.0835
    }
   },
   "w_ample_arrives": {
@@ -406,18 +406,18 @@
     "2030": 291.9
    },
    "ai_growth_2030": 0.1659,
-   "irr_k0": 0.0718,
-   "irr_k1": 0.1242,
-   "k_at_hurdle": 0.495,
+   "irr_k0": 0.0726,
+   "irr_k1": 0.1256,
+   "k_at_hurdle": 0.472,
    "k_reading": "part of the 2030 AI rent after 2030",
-   "value_k0_b": 1315.1,
-   "value_k1_b": 2626.8,
-   "value_normal_b": 1087.9,
-   "steady_ai_margin": 0.5147,
+   "value_k0_b": 1319.3,
+   "value_k1_b": 2635.1,
+   "value_normal_b": 1091.4,
+   "steady_ai_margin": 0.5028,
    "no_fade": {
-    "k_at_hurdle": 0.7754,
-    "irr_k0": 0.0648,
-    "irr_k1": 0.1088
+    "k_at_hurdle": 0.7466,
+    "irr_k0": 0.0655,
+    "irr_k1": 0.1102
    }
   },
   "w_ample_slow": {
@@ -453,18 +453,18 @@
     "2030": 206.7
    },
    "ai_growth_2030": 0.1294,
-   "irr_k0": 0.064,
-   "irr_k1": 0.0939,
-   "k_at_hurdle": 1.228,
+   "irr_k0": 0.0646,
+   "irr_k1": 0.095,
+   "k_at_hurdle": 1.185,
    "k_reading": "about the 2030 AI rent kept for good",
-   "value_k0_b": 1122.0,
-   "value_k1_b": 1807.8,
-   "value_normal_b": 961.8,
-   "steady_ai_margin": 0.6731,
+   "value_k0_b": 1125.6,
+   "value_k1_b": 1813.5,
+   "value_normal_b": 964.9,
+   "steady_ai_margin": 0.6584,
    "no_fade": {
-    "k_at_hurdle": 1.6455,
-    "irr_k0": 0.0595,
-    "irr_k1": 0.0854
+    "k_at_hurdle": 1.5937,
+    "irr_k0": 0.0601,
+    "irr_k1": 0.0863
    }
   },
   "w_caps_slow": {
@@ -500,18 +500,18 @@
     "2030": 154.9
    },
    "ai_growth_2030": 0.1447,
-   "irr_k0": 0.0593,
-   "irr_k1": 0.077,
-   "k_at_hurdle": 2.488,
+   "irr_k0": 0.0599,
+   "irr_k1": 0.0778,
+   "k_at_hurdle": 2.413,
    "k_reading": "more than the 2030 AI rent kept for good",
-   "value_k0_b": 992.2,
-   "value_k1_b": 1382.8,
-   "value_normal_b": 881.5,
-   "steady_ai_margin": 0.8099,
+   "value_k0_b": 995.3,
+   "value_k1_b": 1387.2,
+   "value_normal_b": 884.3,
+   "steady_ai_margin": 0.793,
    "no_fade": {
-    "k_at_hurdle": 3.3733,
-    "irr_k0": 0.0549,
-    "irr_k1": 0.0697
+    "k_at_hurdle": 3.2799,
+    "irr_k0": 0.0555,
+    "irr_k1": 0.0704
    }
   },
   "outlook": {
@@ -547,90 +547,90 @@
     "2030": 258.3
    },
    "ai_growth_2030": 0.1912,
-   "irr_k0": 0.0765,
-   "irr_k1": 0.1165,
-   "k_at_hurdle": 0.554,
+   "irr_k0": 0.0774,
+   "irr_k1": 0.1179,
+   "k_at_hurdle": 0.525,
    "k_reading": "part of the 2030 AI rent after 2030",
-   "value_k0_b": 1407.4,
-   "value_k1_b": 2411.9,
-   "value_normal_b": 1216.4,
-   "steady_ai_margin": 0.4407,
+   "value_k0_b": 1411.9,
+   "value_k1_b": 2419.6,
+   "value_normal_b": 1220.2,
+   "steady_ai_margin": 0.4307,
    "no_fade": {
-    "k_at_hurdle": 0.9995,
-    "irr_k0": 0.0674,
-    "irr_k1": 0.1
+    "k_at_hurdle": 0.9603,
+    "irr_k0": 0.0681,
+    "irr_k1": 0.1012
    }
   }
  },
  "worlds_irr": {
   "caps_arrives": {
    "p_world": 0.3575,
-   "irr_k0": 0.0643,
-   "irr_k1": 0.0948
+   "irr_k0": 0.065,
+   "irr_k1": 0.0959
   },
   "ample_arrives": {
    "p_world": 0.2925,
-   "irr_k0": 0.0718,
-   "irr_k1": 0.1242
+   "irr_k0": 0.0726,
+   "irr_k1": 0.1256
   },
   "ample_slow": {
    "p_world": 0.1575,
-   "irr_k0": 0.064,
-   "irr_k1": 0.0939
+   "irr_k0": 0.0646,
+   "irr_k1": 0.095
   },
   "caps_slow": {
    "p_world": 0.1925,
-   "irr_k0": 0.0593,
-   "irr_k1": 0.077
+   "irr_k0": 0.0599,
+   "irr_k1": 0.0778
   }
  },
  "worlds_weighted_irr": {
-  "irr_k0": 0.0655,
-  "irr_k1": 0.0998
+  "irr_k0": 0.0662,
+  "irr_k1": 0.101
  },
  "levels_at_hurdle": {
   "_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
   "per_share": {
    "money": {
-    "k0": 230.6516,
-    "k1": 379.7739
+    "k0": 231.3882,
+    "k1": 380.9783
    },
    "money_p10": {
-    "k0": 200.2228,
-    "k1": 320.4403
+    "k0": 200.864,
+    "k1": 321.4586
    },
    "money_p90": {
-    "k0": 265.2134,
-    "k1": 447.1821
+    "k0": 266.0585,
+    "k1": 448.5978
    },
    "rent_link": {
-    "k0": 243.9306,
-    "k1": 405.2271
+    "k0": 244.7089,
+    "k1": 406.5113
    },
    "w_caps_arrives": {
-    "k0": 226.5962,
-    "k1": 370.8192
+    "k0": 227.3202,
+    "k1": 371.9955
    },
    "w_ample_arrives": {
-    "k0": 266.7539,
-    "k1": 532.8135
+    "k0": 267.6038,
+    "k1": 534.4979
    },
    "w_ample_slow": {
-    "k0": 227.5795,
-    "k1": 366.6843
+    "k0": 228.3065,
+    "k1": 367.8476
    },
    "w_caps_slow": {
-    "k0": 201.2494,
-    "k1": 280.4924
+    "k0": 201.8939,
+    "k1": 281.3854
    },
    "outlook": {
-    "k0": 285.4807,
-    "k1": 489.2393
+    "k0": 286.3893,
+    "k1": 490.7869
    }
   },
   "worlds_weighted": {
-   "k0": 233.618,
-   "k1": 400.1634
+   "k0": 234.3639,
+   "k1": 401.4317
   },
   "worst_world_k0": "caps_slow"
  },
@@ -639,31 +639,31 @@
   "path": "money",
   "per_share": {
    "0.08": {
-    "k0": 303.5809,
-    "k1": 516.7836
+    "k0": 304.3602,
+    "k1": 518.1027
    },
    "0.09": {
-    "k0": 261.9394,
-    "k1": 438.3855
+    "k0": 262.694,
+    "k1": 439.6405
    },
    "0.10": {
-    "k0": 230.6516,
-    "k1": 379.7739
+    "k0": 231.3882,
+    "k1": 380.9783
    },
    "0.11": {
-    "k0": 206.2684,
-    "k1": 334.3437
+    "k0": 206.9914,
+    "k1": 335.5066
    },
    "0.12": {
-    "k0": 186.7201,
-    "k1": 298.1324
+    "k0": 187.4324,
+    "k1": 299.2603
    }
   }
  },
  "parts_of_price_b": {
-  "normal_business_b": 989.3,
-  "rent_2027_2030_b": 147.8,
-  "rent_after_2030_priced_b": 826.9
+  "normal_business_b": 992.5,
+  "rent_2027_2030_b": 148.2,
+  "rent_after_2030_priced_b": 800.1
  },
  "eps_2027": {
   "money": 20.375,
@@ -739,66 +739,66 @@
   -0.0315
  ],
  "pe": {
-  "money_2027": 19.55,
+  "money_2027": 19.32,
   "street_fy2027": [
-   19.96,
-   20.45
+   19.72,
+   20.21
   ],
-  "broadcom_fy2028_view": 13.28,
-  "money_2028": 16.02,
-  "outlook_2028": 12.67
+  "broadcom_fy2028_view": 13.12,
+  "money_2028": 15.83,
+  "outlook_2028": 12.52
  },
  "grid_money": {
   "points": 243,
-  "k_min": -0.0132,
-  "k_p10": 0.5125,
-  "k_median": 1.1159,
-  "k_p90": 1.8612,
-  "k_max": 2.7262,
+  "k_min": -0.0365,
+  "k_p10": 0.484,
+  "k_median": 1.0795,
+  "k_p90": 1.8109,
+  "k_max": 2.6624,
   "share_k_at_or_above_0": 0.9959,
-  "share_k_at_or_above_1": 0.5885,
+  "share_k_at_or_above_1": 0.5391,
   "irr_points": 81,
   "irr_none": 0,
   "irr_k0": [
-   0.0432,
-   0.0905
+   0.0437,
+   0.0914
   ],
   "irr_k1": [
-   0.0713,
-   0.1251
+   0.0722,
+   0.1265
   ]
  },
  "shares_sensitivity": {
   "4880": {
-   "k": 1.0977,
-   "irr_k0": 0.0657
+   "k": 1.0583,
+   "irr_k0": 0.0664
   },
   "4940": {
-   "k": 1.1302,
-   "irr_k0": 0.0652
+   "k": 1.0903,
+   "irr_k0": 0.0658
   }
  },
  "normal_sensitivity": {
   "0.2": {
    "normal": 0.2,
-   "k": 1.2992,
-   "steady_ai_margin": 0.6472,
-   "irr_k0": 0.0596,
-   "irr_k1": 0.0916
+   "k": 1.2594,
+   "steady_ai_margin": 0.6335,
+   "irr_k0": 0.0602,
+   "irr_k1": 0.0926
   },
   "0.25": {
    "normal": 0.25,
-   "k": 1.1248,
-   "steady_ai_margin": 0.6371,
-   "irr_k0": 0.0653,
-   "irr_k1": 0.0965
+   "k": 1.085,
+   "steady_ai_margin": 0.6234,
+   "irr_k0": 0.0659,
+   "irr_k1": 0.0976
   },
   "0.3": {
    "normal": 0.3,
-   "k": 0.9504,
-   "steady_ai_margin": 0.6271,
-   "irr_k0": 0.0708,
-   "irr_k1": 0.1014
+   "k": 0.9106,
+   "steady_ai_margin": 0.6134,
+   "irr_k0": 0.0716,
+   "irr_k1": 0.1025
   }
  },
  "reading_rule": {
@@ -870,10 +870,10 @@
    "caps_b": 72.0,
    "credit_ceiling_b": 87.7,
    "share_of_market_value": {
-    "october_cap": 0.0219,
-    "october_peak": 0.0204,
-    "two_caps": 0.0367,
-    "with_loans": 0.0447
+    "october_cap": 0.0222,
+    "october_peak": 0.0206,
+    "two_caps": 0.0371,
+    "with_loans": 0.0452
    },
    "owed_at_peak_b": 55.17,
    "cost_at_peak_b_by_rack_value": {
@@ -883,9 +883,9 @@
     "0.725": 0.0
    },
    "cost_at_peak_over_market_value": {
-    "0": 0.0204,
-    "0.25": 0.0133,
-    "0.5": 0.0063,
+    "0": 0.0206,
+    "0.25": 0.0135,
+    "0.5": 0.0064,
     "0.725": 0.0
    },
    "basis": "Cost at the estimated peak of the October guarantee = the peak less the rack value, where the rack value is a share of the lease amounts still owed (the peak / 72.5%). It is owed only if the lessee defaults."
@@ -1046,145 +1046,145 @@
   }
  ],
  "display": {
-  "price": 398.38,
-  "market_value_b": 1964.0,
+  "price": 393.69,
+  "market_value_b": 1941.0,
   "net_debt_b": 28.6,
   "stub_cash_b": 7.7,
   "irr_pct": {
    "money": {
-    "k0": 6.5,
-    "k1": 9.7
+    "k0": 6.6,
+    "k1": 9.8
    },
    "money_p10": {
-    "k0": 5.9,
-    "k1": 8.5
+    "k0": 6.0,
+    "k1": 8.6
    },
    "money_p90": {
-    "k0": 7.2,
-    "k1": 10.9
+    "k0": 7.3,
+    "k1": 11.0
    },
    "rent_link": {
-    "k0": 6.8,
-    "k1": 10.1
+    "k0": 6.9,
+    "k1": 10.2
    },
    "w_caps_arrives": {
-    "k0": 6.4,
-    "k1": 9.5
+    "k0": 6.5,
+    "k1": 9.6
    },
    "w_ample_arrives": {
-    "k0": 7.2,
-    "k1": 12.4
+    "k0": 7.3,
+    "k1": 12.6
    },
    "w_ample_slow": {
-    "k0": 6.4,
-    "k1": 9.4
+    "k0": 6.5,
+    "k1": 9.5
    },
    "w_caps_slow": {
-    "k0": 5.9,
-    "k1": 7.7
+    "k0": 6.0,
+    "k1": 7.8
    },
    "outlook": {
     "k0": 7.7,
-    "k1": 11.7
+    "k1": 11.8
    }
   },
   "irr_no_fade_pct": {
    "money": {
-    "k0": 5.8,
-    "k1": 8.3
+    "k0": 5.9,
+    "k1": 8.4
    },
    "outlook": {
-    "k0": 6.7,
-    "k1": 10.0
+    "k0": 6.8,
+    "k1": 10.1
    }
   },
   "k_no_fade": {
-   "money": 1.77,
-   "outlook": 1.0
+   "money": 1.72,
+   "outlook": 0.96
   },
   "worlds_weighted_irr_pct": {
-   "k0": 6.5,
-   "k1": 10.0
+   "k0": 6.6,
+   "k1": 10.1
   },
   "k_at_10pct": {
-   "money": 1.12,
-   "money_p10": 1.65,
-   "money_p90": 0.73,
-   "rent_link": 0.96,
-   "w_caps_arrives": 1.19,
-   "w_ample_arrives": 0.49,
-   "w_ample_slow": 1.23,
-   "w_caps_slow": 2.49,
-   "outlook": 0.55
+   "money": 1.08,
+   "money_p10": 1.6,
+   "money_p90": 0.7,
+   "rent_link": 0.92,
+   "w_caps_arrives": 1.15,
+   "w_ample_arrives": 0.47,
+   "w_ample_slow": 1.19,
+   "w_caps_slow": 2.41,
+   "outlook": 0.52
   },
   "levels": {
    "money": {
     "k0": 231.0,
-    "k1": 380.0
+    "k1": 381.0
    },
    "money_p10": {
-    "k0": 200.0,
-    "k1": 320.0
+    "k0": 201.0,
+    "k1": 321.0
    },
    "money_p90": {
-    "k0": 265.0,
-    "k1": 447.0
+    "k0": 266.0,
+    "k1": 449.0
    },
    "rent_link": {
-    "k0": 244.0,
-    "k1": 405.0
+    "k0": 245.0,
+    "k1": 407.0
    },
    "w_caps_arrives": {
     "k0": 227.0,
-    "k1": 371.0
+    "k1": 372.0
    },
    "w_ample_arrives": {
-    "k0": 267.0,
-    "k1": 533.0
+    "k0": 268.0,
+    "k1": 534.0
    },
    "w_ample_slow": {
     "k0": 228.0,
-    "k1": 367.0
+    "k1": 368.0
    },
    "w_caps_slow": {
-    "k0": 201.0,
-    "k1": 280.0
+    "k0": 202.0,
+    "k1": 281.0
    },
    "outlook": {
-    "k0": 285.0,
-    "k1": 489.0
+    "k0": 286.0,
+    "k1": 491.0
    }
   },
   "levels_worlds_weighted": {
    "k0": 234.0,
-   "k1": 400.0
+   "k1": 401.0
   },
   "levels_by_hurdle": {
    "0.08": {
     "k0": 304.0,
-    "k1": 517.0
+    "k1": 518.0
    },
    "0.09": {
-    "k0": 262.0,
-    "k1": 438.0
+    "k0": 263.0,
+    "k1": 440.0
    },
    "0.10": {
     "k0": 231.0,
-    "k1": 380.0
+    "k1": 381.0
    },
    "0.11": {
-    "k0": 206.0,
-    "k1": 334.0
+    "k0": 207.0,
+    "k1": 336.0
    },
    "0.12": {
     "k0": 187.0,
-    "k1": 298.0
+    "k1": 299.0
    }
   },
   "k_reading_money": "about the 2030 AI rent kept for good",
   "steady_ai_margin_pct": {
-   "money": 64.0,
-   "outlook": 44.0
+   "money": 62.0,
+   "outlook": 43.0
   },
   "ai_margin_pct_money": {
    "2027": 60.0,
@@ -1323,14 +1323,14 @@
    "2030": 90.0
   },
   "parts_b": {
-   "normal_business_b": 989.0,
+   "normal_business_b": 993.0,
    "rent_2027_2030_b": 148.0,
-   "rent_after_2030_priced_b": 827.0
+   "rent_after_2030_priced_b": 800.0
   },
   "parts_pct": {
-   "normal_business_b": 50.0,
+   "normal_business_b": 51.0,
    "rent_2027_2030_b": 8.0,
-   "rent_after_2030_priced_b": 42.0
+   "rent_after_2030_priced_b": 41.0
   },
   "eps_2027": {
    "money": 20.38,
@@ -1356,43 +1356,43 @@
    -3.0
   ],
   "pe": {
-   "money_2027": 19.6,
+   "money_2027": 19.3,
    "street_fy2027": [
-    20.0,
-    20.5
+    19.7,
+    20.2
    ],
-   "broadcom_fy2028_view": 13.3,
-   "money_2028": 16.0,
-   "outlook_2028": 12.7
+   "broadcom_fy2028_view": 13.1,
+   "money_2028": 15.8,
+   "outlook_2028": 12.5
   },
   "company_2027": {
    "revenue_b": 189.0,
    "op_margin_pct": 65.0
   },
   "grid_k": [
-   -0.01,
-   2.73
+   -0.04,
+   2.66
   ],
-  "grid_k_median": 1.12,
+  "grid_k_median": 1.08,
   "grid_share_k_ge_0_pct": 100.0,
-  "grid_share_k_ge_1_pct": 59.0,
+  "grid_share_k_ge_1_pct": 54.0,
   "grid_irr_k0_pct": [
-   4.3,
+   4.4,
    9.1
   ],
   "grid_irr_k1_pct": [
-   7.1,
-   12.5
+   7.2,
+   12.6
   ],
   "normal_k": {
-   "0.2": 1.3,
-   "0.25": 1.12,
-   "0.3": 0.95
+   "0.2": 1.26,
+   "0.25": 1.08,
+   "0.3": 0.91
   },
   "normal_irr_k0_pct": {
    "0.2": 6.0,
-   "0.25": 6.5,
-   "0.3": 7.1
+   "0.25": 6.6,
+   "0.3": 7.2
   },
   "rule_q2_ai_guide_b": {
    "money_p10": 27.5,
@@ -1442,7 +1442,7 @@
    "credit_ceiling_b": 87.7,
    "rvg_share_of_market_value_pct": {
     "october_cap": 2.2,
-    "october_peak": 2.0,
+    "october_peak": 2.1,
     "two_caps": 3.7,
     "with_loans": 4.5
    },
@@ -1454,8 +1454,8 @@
     "0.725": 0.0
    },
    "rvg_cost_at_peak_pct_of_market_value": {
-    "0": 2.0,
-    "0.25": 1.3,
+    "0": 2.1,
+    "0.25": 1.4,
     "0.5": 0.6,
     "0.725": 0.0
    },
@@ -1661,7 +1661,7 @@
   {
    "check": "the parts of the price add up to the market value",
    "ok": true,
-   "detail": 1964.013
+   "detail": 1940.892
   },
   {
    "check": "growth below the cost of equity on the whole grid",
@@ -1704,40 +1704,40 @@
    "ok": true,
    "detail": {
     "money": [
-     230.65,
-     379.77
+     231.39,
+     380.98
     ],
     "money_p10": [
-     200.22,
-     320.44
+     200.86,
+     321.46
     ],
     "money_p90": [
-     265.21,
-     447.18
+     266.06,
+     448.6
     ],
     "rent_link": [
-     243.93,
-     405.23
+     244.71,
+     406.51
     ],
     "w_caps_arrives": [
-     226.6,
-     370.82
+     227.32,
+     372.0
     ],
     "w_ample_arrives": [
-     266.75,
-     532.81
+     267.6,
+     534.5
     ],
     "w_ample_slow": [
-     227.58,
-     366.68
+     228.31,
+     367.85
     ],
     "w_caps_slow": [
-     201.25,
-     280.49
+     201.89,
+     281.39
     ],
     "outlook": [
-     285.48,
-     489.24
+     286.39,
+     490.79
     ]
    }
   },
@@ -1751,24 +1751,24 @@
    "ok": true,
    "detail": {
     "0.08": [
-     303.58,
-     516.78
+     304.36,
+     518.1
     ],
     "0.09": [
-     261.94,
-     438.39
+     262.69,
+     439.64
     ],
     "0.10": [
-     230.65,
-     379.77
+     231.39,
+     380.98
     ],
     "0.11": [
-     206.27,
-     334.34
+     206.99,
+     335.51
     ],
     "0.12": [
-     186.72,
-     298.13
+     187.43,
+     299.26
     ]
    }
   },

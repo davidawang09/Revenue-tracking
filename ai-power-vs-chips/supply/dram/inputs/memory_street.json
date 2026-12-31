@@ -1,7 +1,7 @@
 {
   "_about": "WP24 (2026-12-18): what the Street prices for the memory makers, against our memory path (WS24 memory balance and the rent model). Hand-kept: edit the text, do not re-dump. Every figure here is as reported in search results (F2 = F, secondary); no page was opened, and no primary filing was read. Read by supply/dram/street_check.py.",
-  "as_of": "2026-12-27",
-  "as_of_note": "Updated 27 December 2026 (WP142; WORKPLAN row 46 (e)) for Micron: the share price to the close of 24 December, the facts of the 17 December report from the search text of 27 December, and Bank of America's target. The Street's EPS sets, the Korean consensus and the price views are as they were on 18 December: no compiled consensus dated after the results was found in two search batches.",
+  "as_of": "2026-12-31",
+  "as_of_note": "Updated 31 December 2026 (WP150; WORKPLAN row 160 (j)) for Micron: the share price to the close of 30 December; nothing else. Before that, 27 December 2026 (WP142; WORKPLAN row 46 (e)): the share price to the close of 24 December, the facts of the 17 December report from the search text of 27 December, and Bank of America's target. The Street's EPS sets, the Korean consensus and the price views are as they were on 18 December: no compiled consensus dated after the results was found in two search batches.",
   "fx_krw_per_usd": 1335,
   "fx_note": "The rate that supply/rent/inputs/rent_inputs.json used to turn reported KRW into USD. Using the same rate to turn the model back into KRW keeps the comparison on the model's own basis.",
   "micron": {
@@ -30,13 +30,13 @@
     "share_price": {"close_2026_12_04": 727.0, "move_2026_12_07": -0.0673, "early_low_2026_12_07": 660.85, "range_after_downgrade": [650.0, 680.0],
       "close_2026_12_17": 859.81, "move_2026_12_17": [0.072, 0.076], "after_hours_2026_12_17": [-0.0785, -0.043], "move_2026_12_18": -0.062,
       "fall_17_to_23_dec": 88.78, "close_2026_12_24": 760.19, "move_2026_12_24": -0.0141, "after_hours_2026_12_24": 757.34, "week_to_2026_12_24": -0.1159,
-      "closing_high_2026": 1213.56, "below_closing_high_2026_12_24": -0.374, "gain_2026_to_12_24": 1.66,
-      "valuation_prices": {"central_key": "close_2026_12_24", "central_date": "2026-12-24", "central_text": "the close of 24 December 2026",
+      "closing_high_2026": 1213.56, "below_closing_high_2026_12_24": -0.374, "gain_2026_to_12_24": 1.66, "close_2026_12_29": 712.35, "close_2026_12_30": 698.22, "move_2026_12_30": -0.0198,
+      "valuation_prices": {"central_key": "close_2026_12_30", "central_date": "2026-12-30", "central_text": "the close of 30 December 2026", "central_wp": "WP150",
         "high_key": "close_2026_12_17", "high_text": "the close of 17 December, before the results",
         "low_key": "range_after_downgrade", "low_index": 0, "low_text": "the low of the range after the 7 December downgrade",
         "note": "WP142: street_check.py reads its three prices through these keys: the latest close (central) and the lowest and highest price levels of December 2026 in this file."},
-      "label": "F2", "src": ["fool_mu_dec07", "ibtimes_mu_dec07", "tradersunion_mu", "beinsure_fq1", "stockanalysis_fq1", "cryptobriefing_fq1_fall", "cryptobriefing_fq1_ah", "longbridge_fq1", "financefeeds_dec24", "fwmba_dec24", "investing_mu_hist", "macrotrends_mu"],
-      "note": "Bernstein's downgrade on 7 December: -6.73% at the close, about -9% early. WP142 (search text of 27 December; no page opened): the stock closed at $859.81 on 17 December (up 7.2-7.6% on the day; the results came after the close), fell 4.3-7.85% after hours (the reports differ), closed 6.2% lower on 18 December, and closed at $760.19 on 24 December (a half day; -1.41% on the day), 11.59% below the 17 December close. Three figures of the search text give the same close within $0.50: 859.81 x (1 - 0.1159) = 760.16; (859.81 - 88.78) x (1 - 0.0141) = 760.16; 1,213.56 x (1 - 0.374) = 759.69. One page shows $757.34 at the close: that is the after-hours quote. The 18 December close itself was not found (859.81 x 0.938 = 806.5, E)."},
+      "label": "F2", "src": ["fool_mu_dec07", "ibtimes_mu_dec07", "tradersunion_mu", "beinsure_fq1", "stockanalysis_fq1", "cryptobriefing_fq1_fall", "cryptobriefing_fq1_ah", "longbridge_fq1", "financefeeds_dec24", "fwmba_dec24", "investing_mu_hist", "macrotrends_mu", "yahoo_mu_quote_dec30", "stockanalysis_mu_dec30", "benzinga_mu_dec30", "gurufocus_mu_dec30"],
+      "note": "Bernstein's downgrade on 7 December: -6.73% at the close, about -9% early. WP142 (search text of 27 December; no page opened): the stock closed at $859.81 on 17 December (up 7.2-7.6% on the day; the results came after the close), fell 4.3-7.85% after hours (the reports differ), closed 6.2% lower on 18 December, and closed at $760.19 on 24 December (a half day; -1.41% on the day), 11.59% below the 17 December close. Three figures of the search text give the same close within $0.50: 859.81 x (1 - 0.1159) = 760.16; (859.81 - 88.78) x (1 - 0.0141) = 760.16; 1,213.56 x (1 - 0.374) = 759.69. One page shows $757.34 at the close: that is the after-hours quote. The 18 December close itself was not found (859.81 x 0.938 = 806.5, E). WP150 (search text of 31 December; no page opened): the stock closed at $698.22 on 30 December, down 1.98% from $712.35 on 29 December (Yahoo Finance's quote page, Stock Analysis and Investing.com give this close; a Yahoo Finance history page shows $699.06). Two reports of 30 December call it the eighth losing session in a row and tie the fall to the prospect of stricter US export rules."},
     "targets": [
       {"who": "Bernstein (Mark Li)", "rating": "Market Perform (from Outperform)", "target": 760, "before": 1300, "date": "2026-12-07", "why": "DRAM and NAND prices peak within 6-12 months, then normalize or fall into 2028; Micron's high share of standard DRAM", "src": ["edgex_bernstein", "cryptobriefing_bernstein"]},
       {"who": "Goldman Sachs", "rating": "Buy (upgrade)", "target": 1100, "date": "2026-12-03", "src": ["cryptobriefing_gs_bern"]},
@@ -64,11 +64,11 @@
   ],
   "valuation": {
     "_note": "What the share price implies (E). Value = remaining FY2027 consensus EPS (less FQ1, already earned) + FY2028 consensus EPS, each times a cash conversion (capex above depreciation takes the rest), discounted, + a multiple on normalized EPS from fiscal 2029, discounted from the end of fiscal 2028. Net cash on the balance sheet is left out, which makes the implied fall smaller than it is.",
-    "valuation_date": "2026-12-18",
-    "valuation_date_note": "WP142: the central price is the close of 24 December (share_price.valuation_prices). The valuation date and the three year-settings below stay as of 18 December, six days earlier: the settings are kept at two decimals of a year, and six days are 0.016 of a year. The README section of WP142 gives the measured effect of moving them.",
-    "years_to_fy2027_rest_mid": 0.37,
-    "years_to_fy2028_mid": 1.2,
-    "years_to_fy2028_end": 1.7,
+    "valuation_date": "2026-12-30",
+    "valuation_date_note": "WP150: the central price is the close of 30 December (share_price.valuation_prices), and the valuation date and the three year-settings below are as of that day. Each setting is 0.03 of a year less than its value as of 18 December (12 days are 0.033 of a year; the settings are kept at two decimals): 0.37, 1.2 and 1.7 before. From WP142 to WP150 the settings stayed as of 18 December while the price was the close of 24 December.",
+    "years_to_fy2027_rest_mid": 0.34,
+    "years_to_fy2028_mid": 1.17,
+    "years_to_fy2028_end": 1.67,
     "discount_rate": [0.09, 0.1, 0.12],
     "terminal_pe": [8.0, 10.0, 12.0],
     "cash_conversion": [0.75, 0.875, 1.0],
@@ -114,6 +114,10 @@
     "fwmba_dec24": "https://fourweekmba.com/ai-micron-stock-mu-up-166-percent-in-2026/",
     "investing_mu_hist": "https://www.investing.com/equities/micron-tech-historical-data",
     "macrotrends_mu": "https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-price-history",
-    "cryptobriefing_bofa_1100": "https://cryptobriefing.com/bofa-raises-micron-price-target-1100/"
+    "cryptobriefing_bofa_1100": "https://cryptobriefing.com/bofa-raises-micron-price-target-1100/",
+    "yahoo_mu_quote_dec30": "https://finance.yahoo.com/quote/MU/history/",
+    "stockanalysis_mu_dec30": "https://stockanalysis.com/stocks/mu/forecast/",
+    "benzinga_mu_dec30": "https://www.benzinga.com/trading-ideas/movers/26/12/64516709/micron-stock-slips-for-8th-straight-day-whats-going-on",
+    "gurufocus_mu_dec30": "https://www.gurufocus.com/news/9275824/mu-stock-heads-for-eighth-losing-session-on-chip-curbs"
   }
 }

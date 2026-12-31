@@ -1,7 +1,7 @@
 {
  "_about": "Hand-kept inputs for the Nvidia market check (WP71): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent (the nvidia link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
- "as_of": "2026-12-30",
- "valuation_date": "2026-12-18",
+ "as_of": "2026-12-31",
+ "valuation_date": "2026-12-30",
  "valuation": {
   "cost_of_equity": [
    0.09,
@@ -26,12 +26,12 @@
  "company": {
   "name": "Nvidia",
   "price": {
-   "central": 141.83,
-   "date": "2026-12-24",
+   "central": 136.67,
+   "date": "2026-12-30",
    "label": "F2",
-   "basis": "Close of 24 December 2026: $141.83, up $1.02 (0.72%) in a half-day session (FourWeekMBA, which names Yahoo Finance as its source; Macrotrends lists the same close; search text, no page opened). The shares ended 2025 at $186.50. One report gives about $140.81 for 23 December. No close after 24 December was found on 30 December. Before WP148: the close of 15 December, $119.22, which one report calls the lowest close of 2026 (Gotrade; Wealth Professional; another report gives $119.18); record close $239.24 on 6 October 2026 (Stock Analysis).",
+   "basis": "Close of 30 December 2026: $136.67, down 2.46% on the day (Nvidia's investor page and Macrotrends list the close, and a Gotrade report gives the close and the move; search text, no page opened). Other pages in the search text differ: $136.58, down 2.52% from $140.11 (CoinGlass), $135.96 (Yahoo Finance) and $138.75 (a Korean news page). The reports tie the fall to a wider fall of chip shares. Before WP150: the close of 24 December, $141.83, in a half-day session (FourWeekMBA; Macrotrends). The shares ended 2025 at $186.50. The close of 15 December, $119.22, is the price before WP148; one report calls it the lowest close of 2026 (Gotrade; Wealth Professional; another report gives $119.18); record close $239.24 on 6 October 2026 (Stock Analysis).",
    "previous": {"central": 119.22, "date": "2026-12-15"},
-   "sources": ["px_nvda_fwmba_scorecard", "px_nvda_macrotrends", "px_nvda_financefeeds"]
+   "sources": ["px_nvda_ir_quote_dec30", "px_nvda_macrotrends_dec30", "px_nvda_gotrade_dec30", "px_nvda_coinglass_dec30"]
   },
   "shares_m": {
    "value": 24200.0,
@@ -336,6 +336,34 @@
    "who": "FinanceFeeds",
    "what": "Week-ahead note on Nvidia's shares at $141.83; search text",
    "url": "https://financefeeds.com/nvidia-nvda-stock-141-saturday-week-ahead-chip-bill-deadline-january-1-bull-146-bear-134/",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_ir_quote_dec30",
+   "who": "Nvidia (investor page)",
+   "what": "Stock quote page: the price of 30 December 2026, 4:00 PM ($136.67); the page was not opened; search text",
+   "url": "https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_macrotrends_dec30",
+   "who": "Macrotrends",
+   "what": "Nvidia stock price history: the latest close, as of 30 December 2026, is $136.67; search text",
+   "url": "https://www.macrotrends.net/stocks/charts/NVDA/nvidia/stock-price-history",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_gotrade_dec30",
+   "who": "Gotrade",
+   "what": "Report on Nvidia's shares: the close of 30 December 2026 ($136.67, down 2.46%) in a wider fall of chip shares; search text",
+   "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-31-2026/",
+   "access": "F2"
+  },
+  {
+   "id": "px_nvda_coinglass_dec30",
+   "who": "CoinGlass",
+   "what": "Quote page for Nvidia: $136.58, down 2.52% from $140.11 (30 December 2026); search text",
+   "url": "https://www.coinglass.com/stocks/NVDA",
    "access": "F2"
   }
  ]

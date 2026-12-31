@@ -1,17 +1,17 @@
-# Broadcom: what the share price pays for, against our money path (inputs as of 2026-12-30; price of 2026-12-24)
+# Broadcom: what the share price pays for, against our money path (inputs as of 2026-12-31; price of 2026-12-30)
 
 Inputs: supply/power_street/inputs/avgo_street.json (labels F2, E, S there); every number computed here is E. Source: supply/power_street/avgo_check.py. Numbers here are rounded half-up once, from the raw values.
 
-Price $398.38 (close of 2026-12-24), 4,930 million shares (E): market value $1,964B; net debt $28.6B; the cash from 2 November to 31 December 2026 less the December dividend $7.7B (E). k = the share of the 2030 AI excess margin (the rent) that lasts after 2030; k = 0: the AI margin returns to normal (25%); k = 1: the 2030 AI margin (59%) is kept for good. After 2030 AI growth fades to g over 5 years. Central: cost of equity 10%, growth 2%, tax 17%, cash conversion 0.80.
+Price $393.69 (close of 2026-12-30), 4,930 million shares (E): market value $1,941B; net debt $28.6B; the cash from 2 November to 31 December 2026 less the December dividend $7.7B (E). k = the share of the 2030 AI excess margin (the rent) that lasts after 2030; k = 0: the AI margin returns to normal (25%); k = 1: the 2030 AI margin (59%) is kept for good. After 2030 AI growth fades to g over 5 years. Central: cost of equity 10%, growth 2%, tax 17%, cash conversion 0.80.
 
 ## Result (E)
 
-- What the price pays for at a 10% cost of equity, on our money path: k = 1.12 (about the 2030 AI rent kept for good); a steady AI operating margin after 2030 of 64%, against the normal 25% and 59% in 2030 on our path. On Broadcom's own outlook path: k = 0.55.
-- The return at today's price on our money path: 6.5% if the AI margin returns to normal after 2030; 9.7% if the 2030 AI rent is kept for good. On the outlook path: 7.7% and 11.7%. Weighted over the four worlds: 6.5% and 10.0%. With no fade after 2030 (a perpetuity at g from 2031): 5.8% and 8.3% on our money path.
-- Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price): $231 with no AI rent after 2030 on our money path ($234 weighted over the four worlds; $201 in the worst world) and $380 with the 2030 AI rent kept for good. A buyer at or below a level earns at least 10% a year on it.
-- Entry levels by hurdle (WP79; our money path, k = 0 / k = 1): 8% $304 / $517; 9% $262 / $438; 10% $231 / $380; 11% $206 / $334; 12% $187 / $298.
-- Parts of the $1,964B price on our money path at 10%: the normal business (the normal AI margin in every year; other semiconductors and software at their margins) $989B (50%); the AI rent of 2027-2030 $148B (8%); the AI rent after 2030 that the price pays for $827B (42%).
-- P/E at $398.38: 19.6x our calendar-2027 EPS on the money path ($20.38); 20.0-20.5x the Street's FY2027 EPS ($19.48-19.96); 13.3x Broadcom's FY2028 view of EPS above $30; 16.0x our calendar-2028 EPS ($24.87) and 12.7x on the outlook path ($31.45). Our 2027 EPS is -3% to -5% against the Street's put on a calendar basis ($21.04-21.56).
+- What the price pays for at a 10% cost of equity, on our money path: k = 1.08 (about the 2030 AI rent kept for good); a steady AI operating margin after 2030 of 62%, against the normal 25% and 59% in 2030 on our path. On Broadcom's own outlook path: k = 0.52.
+- The return at today's price on our money path: 6.6% if the AI margin returns to normal after 2030; 9.8% if the 2030 AI rent is kept for good. On the outlook path: 7.7% and 11.8%. Weighted over the four worlds: 6.6% and 10.1%. With no fade after 2030 (a perpetuity at g from 2031): 5.9% and 8.4% on our money path.
+- Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price): $231 with no AI rent after 2030 on our money path ($234 weighted over the four worlds; $202 in the worst world) and $381 with the 2030 AI rent kept for good. A buyer at or below a level earns at least 10% a year on it.
+- Entry levels by hurdle (WP79; our money path, k = 0 / k = 1): 8% $304 / $518; 9% $263 / $440; 10% $231 / $381; 11% $207 / $336; 12% $187 / $299.
+- Parts of the $1,941B price on our money path at 10%: the normal business (the normal AI margin in every year; other semiconductors and software at their margins) $993B (51%); the AI rent of 2027-2030 $148B (8%); the AI rent after 2030 that the price pays for $800B (41%).
+- P/E at $393.69: 19.3x our calendar-2027 EPS on the money path ($20.38); 19.7-20.2x the Street's FY2027 EPS ($19.48-19.96); 13.1x Broadcom's FY2028 view of EPS above $30; 15.8x our calendar-2028 EPS ($24.87) and 12.5x on the outlook path ($31.45). Our 2027 EPS is -3% to -5% against the Street's put on a calendar basis ($21.04-21.56).
 - The AI margin: the rent model's 60% now (P50) lies inside the 57%-63% that the reported 61% segment margin allows for other semiconductors at 50-80%; the other semiconductors then earn 66%.
 - Reading rules: a Q2 FY2027 AI revenue guide (early March 2027) of about $29.3B tracks our 2027 path and Broadcom's own outlook (they agree in 2027); about $27.5B points to our P10 and $31.2B to our P90. For 2028 our money path means about $166B of FY2028 AI revenue, against Broadcom's September view of $230B.
 
@@ -19,29 +19,29 @@ Price $398.38 (close of 2026-12-24), 4,930 million shares (E): market value $1,9
 
 | Path | 2027 | 2028 | 2029 | 2030 | AI growth 2030 | Return k = 0 | Return k = 1 | k at 10% |
 |---|---|---|---|---|---|---|---|---|
-| our money path, served custom spend at P10 | 118 (60%) | 145 (60%) | 177 (59%) | 211 (59%) | 19% | 5.9% | 8.5% | 1.65 |
-| our money path (served custom spend, P50) | 137 (60%) | 179 (60%) | 220 (59%) | 262 (59%) | 19% | 6.5% | 9.7% | 1.12 |
-| our money path, served custom spend at P90 | 158 (60%) | 219 (60%) | 269 (59%) | 320 (59%) | 19% | 7.2% | 10.9% | 0.73 |
-| the rent model's link path (Broadcom keeps its 2026 share of all custom spend) | 151 (60%) | 194 (60%) | 238 (59%) | 284 (59%) | 19% | 6.8% | 10.1% | 0.96 |
-| world: Money caps chips, power is slow | 134 (60%) | 171 (55%) | 201 (51%) | 230 (48%) | 14% | 5.9% | 7.7% | 2.49 |
-| world: Money caps chips, power arrives | 134 (60%) | 179 (59%) | 219 (59%) | 258 (59%) | 18% | 6.4% | 9.5% | 1.19 |
-| world: Money is ample, power is slow | 144 (60%) | 208 (59%) | 240 (59%) | 271 (59%) | 13% | 6.4% | 9.4% | 1.23 |
-| world: Money is ample, power arrives | 144 (60%) | 221 (65%) | 269 (71%) | 314 (79%) | 17% | 7.2% | 12.4% | 0.49 |
-| Broadcom's outlook for 2027-2028, then all buyers' custom spend | 137 (60%) | 245 (60%) | 301 (59%) | 358 (59%) | 19% | 7.7% | 11.7% | 0.55 |
+| our money path, served custom spend at P10 | 118 (60%) | 145 (60%) | 177 (59%) | 211 (59%) | 19% | 6.0% | 8.6% | 1.60 |
+| our money path (served custom spend, P50) | 137 (60%) | 179 (60%) | 220 (59%) | 262 (59%) | 19% | 6.6% | 9.8% | 1.08 |
+| our money path, served custom spend at P90 | 158 (60%) | 219 (60%) | 269 (59%) | 320 (59%) | 19% | 7.3% | 11.0% | 0.70 |
+| the rent model's link path (Broadcom keeps its 2026 share of all custom spend) | 151 (60%) | 194 (60%) | 238 (59%) | 284 (59%) | 19% | 6.9% | 10.2% | 0.92 |
+| world: Money caps chips, power is slow | 134 (60%) | 171 (55%) | 201 (51%) | 230 (48%) | 14% | 6.0% | 7.8% | 2.41 |
+| world: Money caps chips, power arrives | 134 (60%) | 179 (59%) | 219 (59%) | 258 (59%) | 18% | 6.5% | 9.6% | 1.15 |
+| world: Money is ample, power is slow | 144 (60%) | 208 (59%) | 240 (59%) | 271 (59%) | 13% | 6.5% | 9.5% | 1.19 |
+| world: Money is ample, power arrives | 144 (60%) | 221 (65%) | 269 (71%) | 314 (79%) | 17% | 7.3% | 12.6% | 0.47 |
+| Broadcom's outlook for 2027-2028, then all buyers' custom spend | 137 (60%) | 245 (60%) | 301 (59%) | 358 (59%) | 19% | 7.7% | 11.8% | 0.52 |
 
 Rent model (P50): rent now $31.2B; path 2027 $52.3B, 2028 $67.0B, 2029 $82.0B, 2030 $97.6B; excess margin now 35.0%, then 2027 34.7%, 2028 34.5%, 2029 34.4%, 2030 34.4%.
 
 Money view: the XPUs take 59% of the served buyers' custom-chip spend in 2027 (band 45%-70%; P(above) 8.5%); Broadcom's 2028 view needs 80% (P(above) 78.5%). Served spend P50: 2027 $174B, 2028 $227B, 2029 $279B, 2030 $332B.
 
-Worlds (probability; return at k = 0 / k = 1): Money caps chips, power arrives (35.8%): 6.4% / 9.5%; Money is ample, power arrives (29.3%): 7.2% / 12.4%; Money is ample, power is slow (15.8%): 6.4% / 9.4%; Money caps chips, power is slow (19.3%): 5.9% / 7.7%.
+Worlds (probability; return at k = 0 / k = 1): Money caps chips, power arrives (35.8%): 6.5% / 9.6%; Money is ample, power arrives (29.3%): 7.3% / 12.6%; Money is ample, power is slow (15.8%): 6.5% / 9.5%; Money caps chips, power is slow (19.3%): 6.0% / 7.8%.
 
 ## Grid (money path)
 
-243 points (cost of equity 9% / 10% / 11%; growth 1% / 2% / 3%; normal margin 20% / 25% / 30%; cash conversion 0.72 / 0.80 / 0.88; price +/-10%): k from -0.01 to 2.73 (median 1.12); share of points with k >= 0: 100%; with k >= 1: 59%. Returns (81 points, no cost of equity): k = 0 4.3% to 9.1%; k = 1 7.1% to 12.5%.
+243 points (cost of equity 9% / 10% / 11%; growth 1% / 2% / 3%; normal margin 20% / 25% / 30%; cash conversion 0.72 / 0.80 / 0.88; price +/-10%): k from -0.04 to 2.66 (median 1.08); share of points with k >= 0: 100%; with k >= 1: 54%. Returns (81 points, no cost of equity): k = 0 4.4% to 9.1%; k = 1 7.2% to 12.6%.
 
-Normal margin: 20%: k 1.30, steady AI margin 65%, return 6.0% (k = 0) to 9.2% (k = 1); 25%: k 1.12, steady AI margin 64%, return 6.5% (k = 0) to 9.7% (k = 1); 30%: k 0.95, steady AI margin 63%, return 7.1% (k = 0) to 10.1% (k = 1).
+Normal margin: 20%: k 1.26, steady AI margin 63%, return 6.0% (k = 0) to 9.3% (k = 1); 25%: k 1.08, steady AI margin 62%, return 6.6% (k = 0) to 9.8% (k = 1); 30%: k 0.91, steady AI margin 61%, return 7.2% (k = 0) to 10.3% (k = 1).
 
-Share count: 4,880 million: k 1.10, return at k = 0 6.6%; 4,940 million: k 1.13, return at k = 0 6.5%.
+Share count: 4,880 million: k 1.06, return at k = 0 6.6%; 4,940 million: k 1.09, return at k = 0 6.6%.
 
 ## Reading rules
 
@@ -74,7 +74,7 @@ FY2028 AI revenue: money_p10 $134B; money $166B; money_p90 $203B; broadcom_view 
 Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027 (October 2026; Benzinga; InvestTimes; Yahoo Finance). The FY2026 10-K (search text) gives the terms of Broadcom's residual-value guarantees for that vehicle: five-year leases; a maximum potential liability capped at $43B (the press had put the first-lien part at about $43.5B); the contingent liability rises as AI racks are deployed and falls as the lessee pays, with an estimated peak of $40B in the second quarter of fiscal 2028; on a lease default Broadcom owes 72.5% of the amounts still owed on the lease, less the value received from a re-lease or sale of the racks; nothing was owed at 1 November 2026 because no rack had been deployed. Secondary reports of the filings add an earlier arrangement of June 2026 with an undiscounted maximum of about $29B at an 85% threshold, a combined ceiling of $72B, $1.5B of exposure at the fiscal year-end, and up to $15.7B of secured loan commitments for rack purchases, none drawn at 1 November 2026. [F2] Broadcom carries part of the value risk of the racks it sells: it pays only if a lessee defaults and the racks then fetch less than 72.5% of what is still owed (85% in the June arrangement). The caps are small against the market value (the check computes the shares), but vendor credit is now a programme (two guarantees, loan commitments, and the 10-K's words that some customers seek to lease), not one deal. It sits in our money caps chips worlds, not in our P50.
 
 - The October guarantee's cap ($43B) is 2.2% of the market value; the two caps ($72B) are 3.7%; with the loan commitments ($87.7B) 4.5%.
-- At the estimated peak ($40B) the lease amounts still owed are about $55.2B (the peak / 72.5%). On a default Broadcom pays $40.0B if the racks fetch nothing, $26.2B if they fetch 25% of what is owed, $12.4B at 50%, and nothing at 72.5% or more (2.0%, 1.3%, 0.6% and 0% of the market value).
+- At the estimated peak ($40B) the lease amounts still owed are about $55.2B (the peak / 72.5%). On a default Broadcom pays $40.0B if the racks fetch nothing, $26.2B if they fetch 25% of what is owed, $12.4B at 50%, and nothing at 72.5% or more (2.1%, 1.4%, 0.6% and 0% of the market value).
 
 ## Signals
 

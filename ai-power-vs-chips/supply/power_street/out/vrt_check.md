@@ -1,19 +1,19 @@
-# Vertiv: what the share price pays for, against the rent model's cooling-gear link (as of 2026-12-19)
+# Vertiv: what the share price pays for, against the rent model's cooling-gear link (as of 2026-12-31)
 
 Inputs: supply/power_street/inputs/vrt_street.json (labels F2, E there); every number computed here is E. Source: supply/power_street/vrt_check.py. Numbers here are rounded half-up once, from the raw values.
 
-Price $181.00 (2026-12-16), 388 million shares (E): market value $70B; net cash $0.78B at 30 September 2026; the cash of Q4 2026 $0.76B (E). k = the share of the 2030 excess margin (margin less the normal 12%) that lasts after 2030; k = 0: the margin returns to normal; k = 1: the 2030 margin is kept for good. After 2030 sales growth fades to g over 5 years. Central: cost of equity 10%, growth 2%, tax 20%, cash conversion 0.85.
+Price $180.58 (2026-12-30), 388 million shares (E): market value $70B; net cash $0.78B at 30 September 2026; the cash of Q4 2026 $0.76B (E). k = the share of the 2030 excess margin (margin less the normal 12%) that lasts after 2030; k = 0: the margin returns to normal; k = 1: the 2030 margin is kept for good. After 2030 sales growth fades to g over 5 years. Central: cost of equity 10%, growth 2%, tax 20%, cash conversion 0.85.
 
 ## Result (E)
 
-- On the rent model's link path (half-year lead) the price pays for k = 2.75 at a 10% cost of equity (far more than the 2030 excess margin kept for good: the price needs more sales than this path): a steady margin after 2030 of 40%, against 22% in 2030 on the path. The return at today's price: 4.9% if the margin returns to normal after 2030, 7.0% if the 2030 margin is kept for good.
-- On Vertiv's frame (21% a year from 2026, margin to 27% in 2030): k = 0.55; returns 7.3% and 11.9%. On the frame's end point ($26.5B in 2030): k = 1.00; returns 6.1% and 10.0%.
-- The growth the price needs at k = 1 (cost of equity 10%): 15.9% a year from 2026 on Vertiv's margin frame (2030 sales $26.4B), 19.9% on the rent model's margin path (2030 sales $30.3B).
-- Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price): $78 with no rent after 2030 on the link path ($71 weighted over the two power paths; $57 on the lower one) and $116 with the 2030 margin kept for good. A buyer at or below a level earns at least 10% a year on it.
-- Entry levels by hurdle (WP79; the link path, k = 0 / k = 1): 8% $98 / $151; 9% $87 / $131; 10% $78 / $116; 11% $72 / $104; 12% $66 / $94.
-- Parts of the $70B price on the link path at 10%: the normal business (a 12% margin in every year) $25B (35%); the excess margin of 2027-2030 $6B (8%); the excess margin after 2030 that the price pays for $40B (57%).
-- Bridge at k = 1 (a share): the link path $116; with Vertiv's margin frame on the same sales $136; with the frame's end-point sales $181; the price $181.
-- EPS and P/E at $181.00: 25.3x the FY2026 guide's adjusted EPS ($7.15); 18.1x our 2027 EPS on the link path ($10.00) and 16.3x in 2028 ($11.11); 20.0x the frame's 2027 EPS ($9.05).
+- On the rent model's link path (half-year lead) the price pays for k = 2.72 at a 10% cost of equity (far more than the 2030 excess margin kept for good: the price needs more sales than this path): a steady margin after 2030 of 39%, against 22% in 2030 on the path. The return at today's price: 4.9% if the margin returns to normal after 2030, 7.0% if the 2030 margin is kept for good.
+- On Vertiv's frame (21% a year from 2026, margin to 27% in 2030): k = 0.54; returns 7.3% and 11.9%. On the frame's end point ($26.5B in 2030): k = 0.98; returns 6.2% and 10.1%.
+- The growth the price needs at k = 1 (cost of equity 10%): 15.8% a year from 2026 on Vertiv's margin frame (2030 sales $26.3B), 19.8% on the rent model's margin path (2030 sales $30.1B).
+- Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price): $79 with no rent after 2030 on the link path ($72 weighted over the two power paths; $57 on the lower one) and $116 with the 2030 margin kept for good. A buyer at or below a level earns at least 10% a year on it.
+- Entry levels by hurdle (WP79; the link path, k = 0 / k = 1): 8% $99 / $152; 9% $87 / $131; 10% $79 / $116; 11% $72 / $104; 12% $66 / $95.
+- Parts of the $70B price on the link path at 10%: the normal business (a 12% margin in every year) $25B (35%); the excess margin of 2027-2030 $6B (8%); the excess margin after 2030 that the price pays for $40B (56%).
+- Bridge at k = 1 (a share): the link path $116; with Vertiv's margin frame on the same sales $137; with the frame's end-point sales $182; the price $181.
+- EPS and P/E at $180.58: 25.3x the FY2026 guide's adjusted EPS ($7.15); 18.1x our 2027 EPS on the link path ($10.00) and 16.3x in 2028 ($11.11); 20.0x the frame's 2027 EPS ($9.05).
 - Weighted over the worlds (power arrives 65.0%, power is slow 35.0%): 4.6% (k = 0) and 6.7% (k = 1).
 - Reading rule: a 2027 sales guide (February 2027) of about $19.2B tracks the link path (3.5% growth a quarter from Q4 2026); about $17.7B (the Q4 run rate held flat, which is also the frame's 21%) is below it; $23.3B or more points to the same-year path, which WP74 replaced.
 
@@ -21,16 +21,16 @@ Price $181.00 (2026-12-16), 388 million shares (E): market value $70B; net cash 
 
 | Path | 2027 | 2028 | 2029 | 2030 | Growth 2030 | Return k = 0 | Return k = 1 | k at 10% | Value a share, k = 0 / 1 |
 |---|---|---|---|---|---|---|---|---|---|
-| the rent model's link path, AI share 45% | 18.1 (25.2%) | 19.7 (25.2%) | 20.3 (23.5%) | 20.8 (22.0%) | 3% | 4.6% | 6.5% | 3.25 | $72 / $105 |
-| the rent model's link path (half-year lead, AI share 60%) | 19.2 (25.2%) | 21.4 (25.2%) | 22.1 (23.5%) | 22.9 (22.0%) | 3% | 4.9% | 7.0% | 2.75 | $78 / $116 |
-| the rent model's link path, AI share 75% | 20.4 (25.2%) | 23.0 (25.2%) | 24.0 (23.5%) | 24.9 (22.0%) | 4% | 5.2% | 7.5% | 2.34 | $85 / $126 |
-| the link path counted in the same year (the rule before WP74) | 23.3 (25.2%) | 28.3 (25.2%) | 29.6 (23.5%) | 30.7 (22.0%) | 3% | 6.1% | 8.7% | 1.55 | $103 / $153 |
-| world: power is slow (both money worlds) | 14.1 (25.4%) | 14.6 (27.2%) | 15.1 (27.6%) | 15.5 (27.7%) | 3% | 3.9% | 6.1% | 3.15 | $57 / $97 |
-| world: power arrives (both money worlds) | 19.5 (25.3%) | 21.9 (25.1%) | 22.7 (23.4%) | 23.3 (22.1%) | 3% | 5.0% | 7.0% | 2.70 | $79 / $117 |
-| the link path on the global AI chip build (non-China), not US power | 16.7 (25.2%) | 17.7 (25.2%) | 18.7 (23.5%) | 19.8 (22.0%) | 6% | 4.6% | 6.5% | 3.28 | $70 / $104 |
-| the link path's sales at Vertiv's margin frame (to 27% in 2030) | 19.2 (24.8%) | 21.4 (25.5%) | 22.1 (26.3%) | 22.9 (27.0%) | 3% | 5.0% | 8.0% | 1.80 | $81 / $136 |
-| Vertiv's frame, end point: its 2030 level from 2025 at 21% a year | 17.0 (24.8%) | 19.7 (25.5%) | 22.8 (26.3%) | 26.5 (27.0%) | 16% | 6.1% | 10.0% | 1.00 | $100 / $181 |
-| Vertiv's frame, rate: 21% a year from 2026 | 17.7 (24.8%) | 21.4 (25.5%) | 26.0 (26.3%) | 31.4 (27.0%) | 21% | 7.3% | 11.9% | 0.55 | $123 / $228 |
+| the rent model's link path, AI share 45% | 18.1 (25.2%) | 19.7 (25.2%) | 20.3 (23.5%) | 20.8 (22.0%) | 3% | 4.6% | 6.5% | 3.22 | $72 / $106 |
+| the rent model's link path (half-year lead, AI share 60%) | 19.2 (25.2%) | 21.4 (25.2%) | 22.1 (23.5%) | 22.9 (22.0%) | 3% | 4.9% | 7.0% | 2.72 | $79 / $116 |
+| the rent model's link path, AI share 75% | 20.4 (25.2%) | 23.0 (25.2%) | 24.0 (23.5%) | 24.9 (22.0%) | 4% | 5.3% | 7.5% | 2.31 | $85 / $127 |
+| the link path counted in the same year (the rule before WP74) | 23.3 (25.2%) | 28.3 (25.2%) | 29.6 (23.5%) | 30.7 (22.0%) | 3% | 6.1% | 8.7% | 1.53 | $103 / $154 |
+| world: power is slow (both money worlds) | 14.1 (25.4%) | 14.6 (27.2%) | 15.1 (27.6%) | 15.5 (27.7%) | 3% | 4.0% | 6.2% | 3.12 | $57 / $97 |
+| world: power arrives (both money worlds) | 19.5 (25.3%) | 21.9 (25.1%) | 22.7 (23.4%) | 23.3 (22.1%) | 3% | 5.0% | 7.1% | 2.67 | $79 / $117 |
+| the link path on the global AI chip build (non-China), not US power | 16.7 (25.2%) | 17.7 (25.2%) | 18.7 (23.5%) | 19.8 (22.0%) | 6% | 4.6% | 6.5% | 3.24 | $70 / $104 |
+| the link path's sales at Vertiv's margin frame (to 27% in 2030) | 19.2 (24.8%) | 21.4 (25.5%) | 22.1 (26.3%) | 22.9 (27.0%) | 3% | 5.0% | 8.0% | 1.78 | $81 / $137 |
+| Vertiv's frame, end point: its 2030 level from 2025 at 21% a year | 17.0 (24.8%) | 19.7 (25.5%) | 22.8 (26.3%) | 26.5 (27.0%) | 16% | 6.2% | 10.1% | 0.98 | $101 / $182 |
+| Vertiv's frame, rate: 21% a year from 2026 | 17.7 (24.8%) | 21.4 (25.5%) | 26.0 (26.3%) | 31.4 (27.0%) | 21% | 7.3% | 11.9% | 0.54 | $124 / $228 |
 
 Rent model (P50): margin now 25.2%, normal 12% (9%-15%); reported multiplier 2027 1.0, 2028 1.0, 2029 0.87, 2030 0.76; lead 0.5 years; AI share 45% / 60% / 75%.
 
@@ -38,13 +38,13 @@ Worlds: the power build against the base's 2026: w_arrives 2026 1.04, 2027 1.98,
 
 ## Grid (link path)
 
-243 points (cost of equity 9% / 10% / 11%; growth 1% / 2% / 3%; normal margin 9% / 12% / 15%; cash conversion 0.75 / 0.85 / 0.95; price +/-15%): k from 0.69 to 7.03 (median 2.71); share of points with k <= 1: 1%; with k <= 2: 23%. Returns (81 points, no cost of equity): k = 0 2.7% to 7.7%; k = 1 4.8% to 9.6%.
+243 points (cost of equity 9% / 10% / 11%; growth 1% / 2% / 3%; normal margin 9% / 12% / 15%; cash conversion 0.75 / 0.85 / 0.95; price +/-15%): k from 0.67 to 6.97 (median 2.67); share of points with k <= 1: 1%; with k <= 2: 24%. Returns (81 points, no cost of equity): k = 0 2.7% to 7.7%; k = 1 4.8% to 9.6%.
 
-Normal margin: 9%: k 2.49, steady margin 40%, return 4.2% (k = 0) to 6.8% (k = 1); 12%: k 2.75, steady margin 40%, return 4.9% (k = 0) to 7.0% (k = 1); 15%: k 3.16, steady margin 39%, return 5.6% (k = 0) to 7.1% (k = 1).
+Normal margin: 9%: k 2.47, steady margin 39%, return 4.3% (k = 0) to 6.9% (k = 1); 12%: k 2.72, steady margin 39%, return 4.9% (k = 0) to 7.0% (k = 1); 15%: k 3.12, steady margin 39%, return 5.6% (k = 0) to 7.1% (k = 1).
 
-Share count: 380 million: k 2.65, return at k = 1 7.1%; 395 million: k 2.84, return at k = 1 6.9%.
+Share count: 380 million: k 2.62, return at k = 1 7.1%; 395 million: k 2.81, return at k = 1 6.9%.
 
-Growth the price needs at k = 1, by cost of equity: frame margin at 9%: 12.9%; frame margin at 10%: 15.9%; frame margin at 11%: 18.7%; rent margin at 9%: 16.8%; rent margin at 10%: 19.9%; rent margin at 11%: 22.8%.
+Growth the price needs at k = 1, by cost of equity: frame margin at 9%: 12.8%; frame margin at 10%: 15.8%; frame margin at 11%: 18.6%; rent margin at 9%: 16.6%; rent margin at 10%: 19.8%; rent margin at 11%: 22.6%.
 
 ## Reading rule: the 2027 sales guide (February 2027)
 

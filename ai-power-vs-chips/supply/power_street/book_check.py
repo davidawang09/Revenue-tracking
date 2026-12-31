@@ -28,7 +28,8 @@ Method
      names have a company view (Nvidia and Broadcom: their outlooks; Vertiv: its frame's end point; GE Vernova and
      Siemens Energy: their own margins), the pair is also read on the company views, and on the cross case (A on our
      path, B on its own view), which is the way the pair fails.
-  7. Prices older than stale_days at as_of are flagged; a deciding return within near_hurdle of 10% is flagged.
+  7. Prices older than stale_days at as_of are flagged; a deciding return within near_hurdle of 10% is flagged (both
+     ends included, tested in exact decimals on the stored 4-decimal returns: WP150) and listed in on_the_hurdle.
   8. Entry levels (WP78): each check's value per share at the 10% hurdle. The buy level is the value with no rent after
      our path (k = 0) on our P50: at or below it a buyer earns at least 10% a year with no rent after the path. The
      walk-away level is the value with the rent kept: above it the buyer earns less than 10% even if the rent is kept
@@ -77,7 +78,17 @@ def pct1(x):
 
 
 IN = J("supply/power_street/inputs/book_inputs.json")
+VRT_IN = J("supply/power_street/inputs/vrt_street.json")      # WP150: for the label of Vertiv's price
 H = IN["hurdle"]
+
+
+def near_h(v, h):
+    """WP150: is a stored return within near_hurdle of a hurdle? Both ends are included and the test is in exact decimals
+    of the stored 4-decimal values. (A float test called 0.0995 not near 0.10 at near_hurdle 0.0005, because 0.10 - 0.0995
+    is 0.0005000000000000004 in binary floats: the result at the edge was an accident.)"""
+    return abs(Decimal(str(v)) - Decimal(str(h))) <= Decimal(str(IN["near_hurdle"]))
+
+
 AS_OF = date.fromisoformat(IN["as_of"])
 RB = J("supply/rent/out/rent_balance.json")
 WORLDS = list(RB["worlds"]["worlds"])
@@ -125,7 +136,8 @@ def read_vrt():
     checks["vrt_world_groups_cover_the_four_worlds_with_their_weights"] = (
         set(of) == set(WORLDS) and all(abs(d["rent_model"]["world_prob"][g] - sum(P_WORLD[w] for w in ws)) < 1e-9 for g, ws in grp.items()))
     return {
-        "price": d["company"]["price"], "price_date": d["company"]["price_date"], "price_label": "E", "currency": "$",
+        "price": d["company"]["price"], "price_date": d["company"]["price_date"],
+        "price_label": VRT_IN["company"]["price"]["label"], "currency": "$",     # WP150: the input's label (was a typed E)
         "k0": P["lead"]["irr_k0"], "kept": P["lead"]["irr_k1"],
         "k0_pct": D["irr_pct"]["lead"]["k0"], "kept_pct": D["irr_pct"]["lead"]["k1"], "kept_k": 1.0,
         "range": [P["lead_ai_p10"]["irr_k0"], P["lead_ai_p90"]["irr_k0"]],
@@ -294,7 +306,7 @@ for i, x in ROWS.items():
     x["world_spread_k0_pct"] = r(x["worlds_pct"][x["best_world"]]["k0"] - x["worlds_pct"][x["worst_world"]]["k0"], 1)
     x["price_age_days"] = (AS_OF - date.fromisoformat(x["price_date"])).days
     x["price_stale"] = x["price_age_days"] > IN["stale_days"]
-    x["on_the_line"] = min(abs(x["k0"] - H), abs(x["kept"] - H)) < IN["near_hurdle"]
+    x["on_the_line"] = near_h(x["k0"], H) or near_h(x["kept"], H)
 ORDER = sorted(ROWS, key=lambda i: ([g for g, _ in GROUPS].index(ROWS[i]["group"]), -ROWS[i]["k0"], -ROWS[i]["kept"]))
 for n, i in enumerate(ORDER, 1):
     ROWS[i]["rank"] = n
@@ -350,7 +362,9 @@ for i, x in ROWS.items():
     x["hb_move_pct"] = {hk: {k: r(100 * (x["hb"][hk][k] / x["price"] - 1), 0) for k in ("k0", "kept")} for hk in HB_KEYS}
 HB_COUNTS = {hk: {g: sum(1 for x in ROWS.values() if x["hb_group"][hk] == g) for g, _ in GROUPS} for hk in HB_KEYS}
 HB_ON_A_LINE = [[i, hk, k] for i, x in ROWS.items() for hk, h in zip(HB_KEYS, HB) for k in ("k0", "kept")
-                if abs(x[k] - h) < IN["near_hurdle"]]
+                if near_h(x[k], h)]
+# WP150: the names with a deciding return on the 10% hurdle, as [name, return]: a flag on the state of the prices, not a test
+ON_THE_HURDLE = [[i, k] for i, x in ROWS.items() for k in ("k0", "kept") if near_h(x[k], H)]
 
 
 def beats(a, b):
@@ -418,7 +432,11 @@ checks["weighted_mean_inside_the_world_range"] = all(
     for x in ROWS.values() for k in ("k0", "kept"))
 FLAT = {link: world_flat(link) for link in sorted({x["rent_link"] for x in ROWS.values() if "same in all four" in x["world_basis"]})}
 checks["world_flat_links_are_flat_in_the_rent_model"] = all(v <= IN["world_flat_tolerance"] for d in FLAT.values() for v in d.values())
-checks["no_deciding_return_on_the_hurdle"] = not any(x["on_the_line"] for x in ROWS.values())
+# WP150: the state of the prices is not a test (it was: 'no deciding return on the hurdle'). The test is that the two
+# lists of returns on the 10% hurdle agree: the names flagged here and the band's list at 10%
+checks["wp150_names_on_the_hurdle_agree_with_the_band_list"] = (
+    sorted(i for i, x in ROWS.items() if x["on_the_line"]) == sorted({i for i, _ in ON_THE_HURDLE})
+    and sorted(ON_THE_HURDLE) == sorted([i, k] for i, hk, k in HB_ON_A_LINE if hk == HB_10))
 checks["next_tests_not_before_as_of"] = all(x["next_test_month"] >= IN["as_of"][:7] for x in ROWS.values())
 checks["range_brackets_p50_at_k0"] = all(x["range"][0] - 1e-9 <= x["k0"] <= x["range"][1] + 1e-9 for x in ROWS.values())
 checks["pairs_are_strict_in_every_world"] = all(p["min_gap_pct"]["k0"] >= 0 and p["min_gap_pct"]["kept"] >= 0 for p in PAIRS)
@@ -506,7 +524,7 @@ OUT = {
         "worst_world_count": worst_world_count,
         "band_counts": HB_COUNTS,
     },
-    "checks": checks, "checks_failed": failed,
+    "on_the_hurdle": ON_THE_HURDLE, "checks": checks, "checks_failed": failed,
 }
 os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
 with open(os.path.join(ROOT, "supply/power_street/out/book_check.json"), "w", encoding="utf-8") as f:
@@ -571,7 +589,9 @@ L += ["", "Names by group at each hurdle (clears / clears only if the rent lasts
       "Hold their group across the band: %s. Across 9-11%%: %s. Returns within %.2f points of a hurdle of the band: %s." % (
           ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds"]),
           ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds_inner"]), 100 * IN["near_hurdle"],
-          HB_ON_A_LINE if HB_ON_A_LINE else "none")]
+          "; ".join("%s (%s, %s%%, against %.0f%%)" % (
+              ROWS[i]["name"], {"k0": "no rent after the path", "kept": "rent kept"}[k],
+              "{:.2f}".format(Decimal(str(ROWS[i][k])) * 100), 100 * float(hk)) for i, hk, k in HB_ON_A_LINE) if HB_ON_A_LINE else "none")]
 L += ["", "## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, hround(100 * P_WORLD[w], 1)) for w in WORLDS) + " | Weighted | Basis |",
       "|---|" + "---|" * (len(WORLDS) + 2)]
 for i in ORDER:
@@ -601,7 +621,8 @@ for i in ORDER:
     x = ROWS[i]
     L.append("- %s: %s. Construction: %s. Hurt most: %s. Next test: %s (%s)." % (
         x["name"], x["stance"], x["construction"], x["hurt_most"], x["next_test"], x["next_test_when"]))
-L += ["", "Prices older than %d days at %s: %s." % (IN["stale_days"], IN["as_of"], ", ".join("%s (%s)" % (ROWS[i]["name"], ROWS[i]["price_date"]) for i in stale)),
+L += ["", ("Prices older than %d days at %s: %s." % (IN["stale_days"], IN["as_of"], ", ".join("%s (%s)" % (ROWS[i]["name"], ROWS[i]["price_date"]) for i in stale))
+           if stale else "No price is older than %d days at %s." % (IN["stale_days"], IN["as_of"])),
       "Rent by world in the rent model, max / min - 1 (the links taken as the same in all four worlds): %s." % "; ".join(
           "%s %s" % (link, ", ".join("%s %.1f%%" % (y, 100 * v) for y, v in d.items())) for link, d in FLAT.items()),
       "", "Checks failed: %d %s" % (len(failed), failed)]
@@ -623,4 +644,5 @@ print("hurdle band (groups at 8-12%; holds; buy / walk-away levels at 8 / 10 / 1
            [ROWS[i]["hb_disp"][hk]["k0"] for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])],
            [ROWS[i]["hb_disp"][hk]["kept"] for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])]] for i in ORDER})
 print("counts by hurdle:", HB_COUNTS)
+print("returns within %.2f points of a hurdle: at 10%%" % (100 * IN["near_hurdle"]), ON_THE_HURDLE, "| in the band", HB_ON_A_LINE)
 print("checks failed %d" % len(failed), failed)

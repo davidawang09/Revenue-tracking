@@ -1,6 +1,6 @@
 {
  "_about": "WP126 (2026-12-21): the 2028 DRAM price response to the chip-tool slip of WP125, by the signals check's rule (WP48), through the memory balance (WS24/WS25) to Micron's EPS and buyer's return. See supply/dram/tool_price_check.py. Model output (E); a check that feeds no model. P50 = the median of the draws.",
- "as_of": "2026-12-27",
+ "as_of": "2026-12-31",
  "basis": {
   "memory_balance": "supply/dram/build_dram.py on its own seeds (100,000 draws; source changed in memory only: WP125's slip patches and the base path's 2028 fall scaled by F)",
   "memory_check": "supply/dram/street_check.py with the case's whole balance and the stored cost per bit",
@@ -129,30 +129,30 @@
     },
     "buyer_return": {
      "base": {
-      "normal": -0.0074,
-      "hold": 0.4064
+      "normal": 0.0322,
+      "hold": 0.4582
      },
      "bear": {
-      "normal": -0.0847,
-      "hold": 0.1948
+      "normal": -0.0516,
+      "hold": 0.2364
      },
      "makers": {
-      "normal": 0.2215,
-      "hold": 0.8399
+      "normal": 0.2762,
+      "hold": 0.9126
      },
      "half": {
-      "normal": -0.1026,
-      "hold": 0.1885
+      "normal": -0.0716,
+      "hold": 0.2287
      }
     },
     "buyer_return_worlds": {
      "normal": {
-      "weighted_mean": 0.0446,
-      "of_weighted_value": 0.053
+      "weighted_mean": 0.0874,
+      "of_weighted_value": 0.0962
      },
      "hold": {
-      "weighted_mean": 0.4924,
-      "of_weighted_value": 0.5379
+      "weighted_mean": 0.5484,
+      "of_weighted_value": 0.5955
      }
     },
     "world_case": {
@@ -162,34 +162,34 @@
      "caps_slow": "bear"
     },
     "share_of_fy2030_rent_kept_for_10pct": {
-     "base": 0.1612,
-     "bear": 0.566,
-     "makers": -0.0723,
-     "half": 0.6028
+     "base": 0.0928,
+     "bear": 0.4242,
+     "makers": -0.0957,
+     "half": 0.4665
     },
     "value_per_share_at_10pct": {
      "base": {
-      "normal": 609.52,
-      "hold": 1544.0
+      "normal": 611.27,
+      "hold": 1548.42
      },
      "bear": {
-      "normal": 504.92,
-      "hold": 955.94
+      "normal": 506.37,
+      "hold": 958.68
      },
      "makers": {
-      "normal": 957.35,
-      "hold": 3685.84
+      "normal": 960.1,
+      "hold": 3696.39
      },
      "half": {
-      "normal": 477.2,
-      "hold": 946.7
+      "normal": 478.56,
+      "hold": 949.41
      },
      "worlds_weighted": {
-      "normal": 691.13,
-      "hold": 2057.29
+      "normal": 693.11,
+      "hold": 2063.18
      }
     },
-    "price": 760.19,
+    "price": 698.22,
     "group_at_10pct": {
      "base": "only_if_rent_lasts",
      "worlds_weighted": "only_if_rent_lasts"
@@ -299,30 +299,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0274,
-        "hold": 0.4993
+        "normal": 0.0696,
+        "hold": 0.5553
        },
        "bear": {
-        "normal": -0.0707,
-        "hold": 0.2921
+        "normal": -0.0364,
+        "hold": 0.3374
        },
        "makers": {
-        "normal": 0.3092,
-        "hold": 1.0603
+        "normal": 0.3683,
+        "hold": 1.1421
        },
        "half": {
-        "normal": -0.0889,
-        "hold": 0.2854
+        "normal": -0.0566,
+        "hold": 0.3294
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.091,
-        "of_weighted_value": 0.1059
+        "weighted_mean": 0.1366,
+        "of_weighted_value": 0.1523
        },
        "hold": {
-        "weighted_mean": 0.6235,
-        "of_weighted_value": 0.69
+        "weighted_mean": 0.685,
+        "of_weighted_value": 0.7539
        }
       },
       "world_case": {
@@ -332,37 +332,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0839,
-       "bear": 0.3458,
-       "makers": -0.083,
-       "half": 0.3754
+       "base": 0.032,
+       "bear": 0.2522,
+       "makers": -0.0973,
+       "half": 0.2845
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 656.73,
-        "hold": 1890.57
+        "normal": 658.61,
+        "hold": 1895.99
        },
        "bear": {
-        "normal": 523.86,
-        "hold": 1207.26
+        "normal": 525.36,
+        "hold": 1210.71
        },
        "makers": {
-        "normal": 1129.0,
-        "hold": 5574.95
+        "normal": 1132.23,
+        "hold": 5590.91
        },
        "half": {
-        "normal": 495.93,
-        "hold": 1199.9
+        "normal": 497.35,
+        "hold": 1203.34
        },
        "worlds_weighted": {
-        "normal": 769.29,
-        "hold": 2836.71
+        "normal": 771.49,
+        "hold": 2844.84
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.969,
@@ -464,30 +464,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0238,
-        "hold": 0.4938
+        "normal": 0.0657,
+        "hold": 0.5495
        },
        "bear": {
-        "normal": -0.0707,
-        "hold": 0.2921
+        "normal": -0.0364,
+        "hold": 0.3374
        },
        "makers": {
-        "normal": 0.3092,
-        "hold": 1.0603
+        "normal": 0.3683,
+        "hold": 1.1421
        },
        "half": {
-        "normal": -0.0889,
-        "hold": 0.2854
+        "normal": -0.0566,
+        "hold": 0.3294
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0891,
-        "of_weighted_value": 0.1043
+        "weighted_mean": 0.1346,
+        "of_weighted_value": 0.1505
        },
        "hold": {
-        "weighted_mean": 0.6207,
-        "of_weighted_value": 0.6879
+        "weighted_mean": 0.682,
+        "of_weighted_value": 0.7516
        }
       },
       "world_case": {
@@ -497,37 +497,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.089,
-       "bear": 0.3458,
-       "makers": -0.083,
-       "half": 0.3754
+       "base": 0.0365,
+       "bear": 0.2522,
+       "makers": -0.0973,
+       "half": 0.2845
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 651.77,
-        "hold": 1869.81
+        "normal": 653.64,
+        "hold": 1875.17
        },
        "bear": {
-        "normal": 523.86,
-        "hold": 1207.26
+        "normal": 525.36,
+        "hold": 1210.71
        },
        "makers": {
-        "normal": 1129.0,
-        "hold": 5574.95
+        "normal": 1132.23,
+        "hold": 5590.91
        },
        "half": {
-        "normal": 495.93,
-        "hold": 1199.9
+        "normal": 497.35,
+        "hold": 1203.34
        },
        "worlds_weighted": {
-        "normal": 766.74,
-        "hold": 2826.02
+        "normal": 768.93,
+        "hold": 2834.11
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.973,
@@ -629,30 +629,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0201,
-        "hold": 0.4877
+        "normal": 0.0617,
+        "hold": 0.5431
        },
        "bear": {
-        "normal": -0.0707,
-        "hold": 0.2921
+        "normal": -0.0364,
+        "hold": 0.3374
        },
        "makers": {
-        "normal": 0.3092,
-        "hold": 1.0603
+        "normal": 0.3683,
+        "hold": 1.1421
        },
        "half": {
-        "normal": -0.0889,
-        "hold": 0.2854
+        "normal": -0.0566,
+        "hold": 0.3294
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0872,
-        "of_weighted_value": 0.1026
+        "weighted_mean": 0.1325,
+        "of_weighted_value": 0.1486
        },
        "hold": {
-        "weighted_mean": 0.6176,
-        "of_weighted_value": 0.6855
+        "weighted_mean": 0.6787,
+        "of_weighted_value": 0.7492
        }
       },
       "world_case": {
@@ -662,37 +662,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0946,
-       "bear": 0.3458,
-       "makers": -0.083,
-       "half": 0.3754
+       "base": 0.0413,
+       "bear": 0.2522,
+       "makers": -0.0973,
+       "half": 0.2845
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 646.68,
-        "hold": 1846.51
+        "normal": 648.53,
+        "hold": 1851.79
        },
        "bear": {
-        "normal": 523.86,
-        "hold": 1207.26
+        "normal": 525.36,
+        "hold": 1210.71
        },
        "makers": {
-        "normal": 1129.0,
-        "hold": 5574.95
+        "normal": 1132.23,
+        "hold": 5590.91
        },
        "half": {
-        "normal": 495.93,
-        "hold": 1199.9
+        "normal": 497.35,
+        "hold": 1203.34
        },
        "worlds_weighted": {
-        "normal": 764.11,
-        "hold": 2814.02
+        "normal": 766.3,
+        "hold": 2822.08
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.977,
@@ -802,30 +802,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0205,
-        "hold": 0.458
+        "normal": 0.0622,
+        "hold": 0.5125
        },
        "bear": {
-        "normal": -0.0763,
-        "hold": 0.2248
+        "normal": -0.0426,
+        "hold": 0.2677
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0944,
-        "hold": 0.2183
+        "normal": -0.0627,
+        "hold": 0.2598
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0794,
-        "of_weighted_value": 0.0921
+        "weighted_mean": 0.1244,
+        "of_weighted_value": 0.1378
        },
        "hold": {
-        "weighted_mean": 0.5652,
-        "of_weighted_value": 0.6274
+        "weighted_mean": 0.6245,
+        "of_weighted_value": 0.6889
        }
       },
       "world_case": {
@@ -835,37 +835,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.1049,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5135
+       "base": 0.0454,
+       "bear": 0.3529,
+       "makers": -0.1036,
+       "half": 0.3927
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 647.36,
-        "hold": 1722.76
+        "normal": 649.22,
+        "hold": 1727.69
        },
        "bear": {
-        "normal": 516.1,
-        "hold": 1026.51
+        "normal": 517.58,
+        "hold": 1029.45
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 488.25,
-        "hold": 1017.86
+        "normal": 489.64,
+        "hold": 1020.77
        },
        "worlds_weighted": {
-        "normal": 748.33,
-        "hold": 2481.44
+        "normal": 750.47,
+        "hold": 2488.54
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.969,
@@ -967,30 +967,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0169,
-        "hold": 0.4523
+        "normal": 0.0584,
+        "hold": 0.5065
        },
        "bear": {
-        "normal": -0.0763,
-        "hold": 0.2248
+        "normal": -0.0426,
+        "hold": 0.2677
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0944,
-        "hold": 0.2183
+        "normal": -0.0627,
+        "hold": 0.2598
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0776,
-        "of_weighted_value": 0.0905
+        "weighted_mean": 0.1225,
+        "of_weighted_value": 0.136
        },
        "hold": {
-        "weighted_mean": 0.5623,
-        "of_weighted_value": 0.6251
+        "weighted_mean": 0.6214,
+        "of_weighted_value": 0.6865
        }
       },
       "world_case": {
@@ -1000,37 +1000,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.111,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5135
+       "base": 0.0507,
+       "bear": 0.3529,
+       "makers": -0.1036,
+       "half": 0.3927
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 642.46,
-        "hold": 1702.63
+        "normal": 644.3,
+        "hold": 1707.51
        },
        "bear": {
-        "normal": 516.1,
-        "hold": 1026.51
+        "normal": 517.58,
+        "hold": 1029.45
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 488.25,
-        "hold": 1017.86
+        "normal": 489.64,
+        "hold": 1020.77
        },
        "worlds_weighted": {
-        "normal": 745.81,
-        "hold": 2471.08
+        "normal": 747.94,
+        "hold": 2478.15
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.973,
@@ -1132,30 +1132,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0137,
-        "hold": 0.4469
+        "normal": 0.0549,
+        "hold": 0.5008
        },
        "bear": {
-        "normal": -0.0763,
-        "hold": 0.2248
+        "normal": -0.0426,
+        "hold": 0.2677
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0944,
-        "hold": 0.2183
+        "normal": -0.0627,
+        "hold": 0.2598
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0759,
-        "of_weighted_value": 0.089
+        "weighted_mean": 0.1207,
+        "of_weighted_value": 0.1344
        },
        "hold": {
-        "weighted_mean": 0.5595,
-        "of_weighted_value": 0.623
+        "weighted_mean": 0.6185,
+        "of_weighted_value": 0.6842
        }
       },
       "world_case": {
@@ -1165,37 +1165,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.1168,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5135
+       "base": 0.0556,
+       "bear": 0.3529,
+       "makers": -0.1036,
+       "half": 0.3927
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 638.09,
-        "hold": 1683.65
+        "normal": 639.92,
+        "hold": 1688.47
        },
        "bear": {
-        "normal": 516.1,
-        "hold": 1026.51
+        "normal": 517.58,
+        "hold": 1029.45
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 488.25,
-        "hold": 1017.86
+        "normal": 489.64,
+        "hold": 1020.77
        },
        "worlds_weighted": {
-        "normal": 743.56,
-        "hold": 2461.3
+        "normal": 745.69,
+        "hold": 2468.35
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.977,
@@ -1305,30 +1305,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0465,
-        "hold": 0.5312
+        "normal": 0.0901,
+        "hold": 0.5889
        },
        "bear": {
-        "normal": -0.0714,
-        "hold": 0.2933
+        "normal": -0.0372,
+        "hold": 0.3386
        },
        "makers": {
-        "normal": 0.3482,
-        "hold": 1.1456
+        "normal": 0.4091,
+        "hold": 1.2309
        },
        "half": {
-        "normal": -0.0893,
-        "hold": 0.2868
+        "normal": -0.0571,
+        "hold": 0.3308
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.1121,
-        "of_weighted_value": 0.1306
+        "weighted_mean": 0.1589,
+        "of_weighted_value": 0.1783
        },
        "hold": {
-        "weighted_mean": 0.6651,
-        "of_weighted_value": 0.7449
+        "weighted_mean": 0.7285,
+        "of_weighted_value": 0.8111
        }
       },
       "world_case": {
@@ -1338,34 +1338,34 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0577,
-       "bear": 0.3449,
-       "makers": -0.0864,
-       "half": 0.3735
+       "base": 0.0097,
+       "bear": 0.252,
+       "makers": -0.0986,
+       "half": 0.2834
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 683.26,
-        "hold": 2017.62
+        "normal": 685.22,
+        "hold": 2023.4
        },
        "bear": {
-        "normal": 522.7,
-        "hold": 1211.37
+        "normal": 524.19,
+        "hold": 1214.84
        },
        "makers": {
-        "normal": 1215.46,
-        "hold": 6482.04
+        "normal": 1218.94,
+        "hold": 6500.6
        },
        "half": {
-        "normal": 495.21,
-        "hold": 1204.58
+        "normal": 496.63,
+        "hold": 1208.03
        },
        "worlds_weighted": {
-        "normal": 808.02,
-        "hold": 3168.26
+        "normal": 810.34,
+        "hold": 3177.33
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
        "worlds_weighted": "clears"
@@ -1470,30 +1470,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0387,
-        "hold": 0.5194
+        "normal": 0.0817,
+        "hold": 0.5764
        },
        "bear": {
-        "normal": -0.0714,
-        "hold": 0.2933
+        "normal": -0.0372,
+        "hold": 0.3386
        },
        "makers": {
-        "normal": 0.3482,
-        "hold": 1.1456
+        "normal": 0.4091,
+        "hold": 1.2309
        },
        "half": {
-        "normal": -0.0893,
-        "hold": 0.2868
+        "normal": -0.0571,
+        "hold": 0.3308
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.108,
-        "of_weighted_value": 0.127
+        "weighted_mean": 0.1546,
+        "of_weighted_value": 0.1745
        },
        "hold": {
-        "weighted_mean": 0.659,
-        "of_weighted_value": 0.7404
+        "weighted_mean": 0.7221,
+        "of_weighted_value": 0.8064
        }
       },
       "world_case": {
@@ -1503,34 +1503,34 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0677,
-       "bear": 0.3449,
-       "makers": -0.0864,
-       "half": 0.3735
+       "base": 0.0184,
+       "bear": 0.252,
+       "makers": -0.0986,
+       "half": 0.2834
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 672.29,
-        "hold": 1970.73
+        "normal": 674.21,
+        "hold": 1976.37
        },
        "bear": {
-        "normal": 522.7,
-        "hold": 1211.37
+        "normal": 524.19,
+        "hold": 1214.84
        },
        "makers": {
-        "normal": 1215.46,
-        "hold": 6482.04
+        "normal": 1218.94,
+        "hold": 6500.6
        },
        "half": {
-        "normal": 495.21,
-        "hold": 1204.58
+        "normal": 496.63,
+        "hold": 1208.03
        },
        "worlds_weighted": {
-        "normal": 802.37,
-        "hold": 3144.11
+        "normal": 804.67,
+        "hold": 3153.11
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
        "worlds_weighted": "clears"
@@ -1635,30 +1635,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0318,
-        "hold": 0.5085
+        "normal": 0.0743,
+        "hold": 0.5649
        },
        "bear": {
-        "normal": -0.0714,
-        "hold": 0.2933
+        "normal": -0.0372,
+        "hold": 0.3386
        },
        "makers": {
-        "normal": 0.3482,
-        "hold": 1.1456
+        "normal": 0.4091,
+        "hold": 1.2309
        },
        "half": {
-        "normal": -0.0893,
-        "hold": 0.2868
+        "normal": -0.0571,
+        "hold": 0.3308
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.1045,
-        "of_weighted_value": 0.1239
+        "weighted_mean": 0.1507,
+        "of_weighted_value": 0.1711
        },
        "hold": {
-        "weighted_mean": 0.6534,
-        "of_weighted_value": 0.7364
+        "weighted_mean": 0.7161,
+        "of_weighted_value": 0.8021
        }
       },
       "world_case": {
@@ -1668,34 +1668,34 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0771,
-       "bear": 0.3449,
-       "makers": -0.0864,
-       "half": 0.3735
+       "base": 0.0265,
+       "bear": 0.252,
+       "makers": -0.0986,
+       "half": 0.2834
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 662.69,
-        "hold": 1927.79
+        "normal": 664.58,
+        "hold": 1933.31
        },
        "bear": {
-        "normal": 522.7,
-        "hold": 1211.37
+        "normal": 524.19,
+        "hold": 1214.84
        },
        "makers": {
-        "normal": 1215.46,
-        "hold": 6482.04
+        "normal": 1218.94,
+        "hold": 6500.6
        },
        "half": {
-        "normal": 495.21,
-        "hold": 1204.58
+        "normal": 496.63,
+        "hold": 1208.03
        },
        "worlds_weighted": {
-        "normal": 797.43,
-        "hold": 3122.0
+        "normal": 799.71,
+        "hold": 3130.94
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
        "worlds_weighted": "clears"
@@ -1808,30 +1808,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0379,
-        "hold": 0.4879
+        "normal": 0.0809,
+        "hold": 0.5439
        },
        "bear": {
-        "normal": -0.0775,
-        "hold": 0.2253
+        "normal": -0.0439,
+        "hold": 0.2682
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0953,
-        "hold": 0.2191
+        "normal": -0.0636,
+        "hold": 0.2606
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0882,
-        "of_weighted_value": 0.1001
+        "weighted_mean": 0.1338,
+        "of_weighted_value": 0.1464
        },
        "hold": {
-        "weighted_mean": 0.5807,
-        "of_weighted_value": 0.6393
+        "weighted_mean": 0.6408,
+        "of_weighted_value": 0.7015
        }
       },
       "world_case": {
@@ -1841,37 +1841,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0765,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5124
+       "base": 0.0214,
+       "bear": 0.3537,
+       "makers": -0.1036,
+       "half": 0.3924
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 671.39,
-        "hold": 1832.42
+        "normal": 673.31,
+        "hold": 1837.67
        },
        "bear": {
-        "normal": 514.5,
-        "hold": 1028.26
+        "normal": 515.97,
+        "hold": 1031.2
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 487.08,
-        "hold": 1020.11
+        "normal": 488.47,
+        "hold": 1023.03
        },
        "worlds_weighted": {
-        "normal": 760.4,
-        "hold": 2538.25
+        "normal": 762.57,
+        "hold": 2545.52
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.947,
@@ -1973,30 +1973,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0306,
-        "hold": 0.4763
+        "normal": 0.073,
+        "hold": 0.5317
        },
        "bear": {
-        "normal": -0.0775,
-        "hold": 0.2253
+        "normal": -0.0439,
+        "hold": 0.2682
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0953,
-        "hold": 0.2191
+        "normal": -0.0636,
+        "hold": 0.2606
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0844,
-        "of_weighted_value": 0.0967
+        "weighted_mean": 0.1298,
+        "of_weighted_value": 0.1426
        },
        "hold": {
-        "weighted_mean": 0.5747,
-        "of_weighted_value": 0.6346
+        "weighted_mean": 0.6345,
+        "of_weighted_value": 0.6965
        }
       },
       "world_case": {
@@ -2006,37 +2006,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0877,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5124
+       "base": 0.031,
+       "bear": 0.3537,
+       "makers": -0.1036,
+       "half": 0.3924
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 661.2,
-        "hold": 1790.04
+        "normal": 663.1,
+        "hold": 1795.16
        },
        "bear": {
-        "normal": 514.5,
-        "hold": 1028.26
+        "normal": 515.97,
+        "hold": 1031.2
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 487.08,
-        "hold": 1020.11
+        "normal": 488.47,
+        "hold": 1023.03
        },
        "worlds_weighted": {
-        "normal": 755.15,
-        "hold": 2516.43
+        "normal": 757.31,
+        "hold": 2523.63
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.956,
@@ -2138,30 +2138,30 @@
       },
       "buyer_return": {
        "base": {
-        "normal": 0.0234,
-        "hold": 0.4649
+        "normal": 0.0654,
+        "hold": 0.5197
        },
        "bear": {
-        "normal": -0.0775,
-        "hold": 0.2253
+        "normal": -0.0439,
+        "hold": 0.2682
        },
        "makers": {
-        "normal": 0.2857,
-        "hold": 0.978
+        "normal": 0.3439,
+        "hold": 1.0566
        },
        "half": {
-        "normal": -0.0953,
-        "hold": 0.2191
+        "normal": -0.0636,
+        "hold": 0.2606
        }
       },
       "buyer_return_worlds": {
        "normal": {
-        "weighted_mean": 0.0807,
-        "of_weighted_value": 0.0933
+        "weighted_mean": 0.1258,
+        "of_weighted_value": 0.139
        },
        "hold": {
-        "weighted_mean": 0.5689,
-        "of_weighted_value": 0.63
+        "weighted_mean": 0.6283,
+        "of_weighted_value": 0.6917
        }
       },
       "world_case": {
@@ -2171,37 +2171,37 @@
        "caps_slow": "bear"
       },
       "share_of_fy2030_rent_kept_for_10pct": {
-       "base": 0.0992,
-       "bear": 0.4782,
-       "makers": -0.0862,
-       "half": 0.5124
+       "base": 0.0409,
+       "bear": 0.3537,
+       "makers": -0.1036,
+       "half": 0.3924
       },
       "value_per_share_at_10pct": {
        "base": {
-        "normal": 651.37,
-        "hold": 1748.66
+        "normal": 653.24,
+        "hold": 1753.66
        },
        "bear": {
-        "normal": 514.5,
-        "hold": 1028.26
+        "normal": 515.97,
+        "hold": 1031.2
        },
        "makers": {
-        "normal": 1078.94,
-        "hold": 4774.76
+        "normal": 1082.03,
+        "hold": 4788.43
        },
        "half": {
-        "normal": 487.08,
-        "hold": 1020.11
+        "normal": 488.47,
+        "hold": 1023.03
        },
        "worlds_weighted": {
-        "normal": 750.09,
-        "hold": 2495.12
+        "normal": 752.24,
+        "hold": 2502.26
        }
       },
-      "price": 760.19,
+      "price": 698.22,
       "group_at_10pct": {
        "base": "only_if_rent_lasts",
-       "worlds_weighted": "only_if_rent_lasts"
+       "worlds_weighted": "clears"
       }
      },
      "memory_tax_first_order_2028": 0.964,
@@ -2254,30 +2254,30 @@
    },
    "buyer_return": {
     "base": {
-     "normal": 0.0241,
-     "hold": 0.494
+     "normal": 0.0661,
+     "hold": 0.5498
     },
     "bear": {
-     "normal": -0.0707,
-     "hold": 0.2921
+     "normal": -0.0364,
+     "hold": 0.3374
     },
     "makers": {
-     "normal": 0.3092,
-     "hold": 1.0603
+     "normal": 0.3683,
+     "hold": 1.1421
     },
     "half": {
-     "normal": -0.0889,
-     "hold": 0.2854
+     "normal": -0.0566,
+     "hold": 0.3294
     }
    },
    "buyer_return_worlds": {
     "normal": {
-     "weighted_mean": 0.0893,
-     "of_weighted_value": 0.1044
+     "weighted_mean": 0.1348,
+     "of_weighted_value": 0.1507
     },
     "hold": {
-     "weighted_mean": 0.6208,
-     "of_weighted_value": 0.6879
+     "weighted_mean": 0.6821,
+     "of_weighted_value": 0.7517
     }
    },
    "world_case": {
@@ -2287,37 +2287,37 @@
     "caps_slow": "bear"
    },
    "share_of_fy2030_rent_kept_for_10pct": {
-    "base": 0.0886,
-    "bear": 0.3458,
-    "makers": -0.083,
-    "half": 0.3754
+    "base": 0.0361,
+    "bear": 0.2522,
+    "makers": -0.0973,
+    "half": 0.2845
    },
    "value_per_share_at_10pct": {
     "base": {
-     "normal": 652.22,
-     "hold": 1870.26
+     "normal": 654.09,
+     "hold": 1875.62
     },
     "bear": {
-     "normal": 523.86,
-     "hold": 1207.26
+     "normal": 525.36,
+     "hold": 1210.71
     },
     "makers": {
-     "normal": 1129.0,
-     "hold": 5574.95
+     "normal": 1132.23,
+     "hold": 5590.91
     },
     "half": {
-     "normal": 495.93,
-     "hold": 1199.9
+     "normal": 497.35,
+     "hold": 1203.34
     },
     "worlds_weighted": {
-     "normal": 766.97,
-     "hold": 2826.25
+     "normal": 769.17,
+     "hold": 2834.35
     }
    },
-   "price": 760.19,
+   "price": 698.22,
    "group_at_10pct": {
     "base": "only_if_rent_lasts",
-    "worlds_weighted": "only_if_rent_lasts"
+    "worlds_weighted": "clears"
    }
   },
   "hbm_held_delayed": {
@@ -2363,30 +2363,30 @@
    },
    "buyer_return": {
     "base": {
-     "normal": 0.0172,
-     "hold": 0.4525
+     "normal": 0.0587,
+     "hold": 0.5067
     },
     "bear": {
-     "normal": -0.0763,
-     "hold": 0.2248
+     "normal": -0.0426,
+     "hold": 0.2677
     },
     "makers": {
-     "normal": 0.2857,
-     "hold": 0.978
+     "normal": 0.3439,
+     "hold": 1.0566
     },
     "half": {
-     "normal": -0.0944,
-     "hold": 0.2183
+     "normal": -0.0627,
+     "hold": 0.2598
     }
    },
    "buyer_return_worlds": {
     "normal": {
-     "weighted_mean": 0.0777,
-     "of_weighted_value": 0.0906
+     "weighted_mean": 0.1226,
+     "of_weighted_value": 0.1362
     },
     "hold": {
-     "weighted_mean": 0.5624,
-     "of_weighted_value": 0.6252
+     "weighted_mean": 0.6215,
+     "of_weighted_value": 0.6866
     }
    },
    "world_case": {
@@ -2396,37 +2396,37 @@
     "caps_slow": "bear"
    },
    "share_of_fy2030_rent_kept_for_10pct": {
-    "base": 0.1106,
-    "bear": 0.4782,
-    "makers": -0.0862,
-    "half": 0.5135
+    "base": 0.0503,
+    "bear": 0.3529,
+    "makers": -0.1036,
+    "half": 0.3927
    },
    "value_per_share_at_10pct": {
     "base": {
-     "normal": 642.9,
-     "hold": 1703.08
+     "normal": 644.75,
+     "hold": 1707.95
     },
     "bear": {
-     "normal": 516.1,
-     "hold": 1026.51
+     "normal": 517.58,
+     "hold": 1029.45
     },
     "makers": {
-     "normal": 1078.94,
-     "hold": 4774.76
+     "normal": 1082.03,
+     "hold": 4788.43
     },
     "half": {
-     "normal": 488.25,
-     "hold": 1017.86
+     "normal": 489.64,
+     "hold": 1020.77
     },
     "worlds_weighted": {
-     "normal": 746.03,
-     "hold": 2471.3
+     "normal": 748.17,
+     "hold": 2478.38
     }
    },
-   "price": 760.19,
+   "price": 698.22,
    "group_at_10pct": {
     "base": "only_if_rent_lasts",
-    "worlds_weighted": "only_if_rent_lasts"
+    "worlds_weighted": "clears"
    }
   },
   "hbm_first_lost": {
@@ -2472,30 +2472,30 @@
    },
    "buyer_return": {
     "base": {
-     "normal": 0.0404,
-     "hold": 0.5204
+     "normal": 0.0836,
+     "hold": 0.5776
     },
     "bear": {
-     "normal": -0.0703,
-     "hold": 0.294
+     "normal": -0.036,
+     "hold": 0.3395
     },
     "makers": {
-     "normal": 0.3482,
-     "hold": 1.1456
+     "normal": 0.4091,
+     "hold": 1.2309
     },
     "half": {
-     "normal": -0.0885,
-     "hold": 0.2874
+     "normal": -0.0562,
+     "hold": 0.3315
     }
    },
    "buyer_return_worlds": {
     "normal": {
-     "weighted_mean": 0.1091,
-     "of_weighted_value": 0.1281
+     "weighted_mean": 0.1558,
+     "of_weighted_value": 0.1756
     },
     "hold": {
-     "weighted_mean": 0.6597,
-     "of_weighted_value": 0.741
+     "weighted_mean": 0.7228,
+     "of_weighted_value": 0.8071
     }
    },
    "world_case": {
@@ -2505,34 +2505,34 @@
     "caps_slow": "bear"
    },
    "share_of_fy2030_rent_kept_for_10pct": {
-    "base": 0.0658,
-    "bear": 0.3425,
-    "makers": -0.0864,
-    "half": 0.3719
+    "base": 0.0165,
+    "bear": 0.2496,
+    "makers": -0.0986,
+    "half": 0.2817
    },
    "value_per_share_at_10pct": {
     "base": {
-     "normal": 674.76,
-     "hold": 1973.2
+     "normal": 676.69,
+     "hold": 1978.85
     },
     "bear": {
-     "normal": 524.3,
-     "hold": 1212.98
+     "normal": 525.8,
+     "hold": 1216.45
     },
     "makers": {
-     "normal": 1215.46,
-     "hold": 6482.04
+     "normal": 1218.94,
+     "hold": 6500.6
     },
     "half": {
-     "normal": 496.37,
-     "hold": 1205.75
+     "normal": 497.8,
+     "hold": 1209.2
     },
     "worlds_weighted": {
-     "normal": 803.95,
-     "hold": 3145.69
+     "normal": 806.25,
+     "hold": 3154.7
     }
    },
-   "price": 760.19,
+   "price": 698.22,
    "group_at_10pct": {
     "base": "only_if_rent_lasts",
     "worlds_weighted": "clears"
@@ -2581,30 +2581,30 @@
    },
    "buyer_return": {
     "base": {
-     "normal": 0.0323,
-     "hold": 0.4774
+     "normal": 0.0749,
+     "hold": 0.5329
     },
     "bear": {
-     "normal": -0.0764,
-     "hold": 0.2261
+     "normal": -0.0426,
+     "hold": 0.2691
     },
     "makers": {
-     "normal": 0.2857,
-     "hold": 0.978
+     "normal": 0.3439,
+     "hold": 1.0566
     },
     "half": {
-     "normal": -0.0945,
-     "hold": 0.2197
+     "normal": -0.0628,
+     "hold": 0.2612
     }
    },
    "buyer_return_worlds": {
     "normal": {
-     "weighted_mean": 0.0855,
-     "of_weighted_value": 0.0977
+     "weighted_mean": 0.131,
+     "of_weighted_value": 0.1438
     },
     "hold": {
-     "weighted_mean": 0.5755,
-     "of_weighted_value": 0.6352
+     "weighted_mean": 0.6353,
+     "of_weighted_value": 0.6972
     }
    },
    "world_case": {
@@ -2614,37 +2614,37 @@
     "caps_slow": "bear"
    },
    "share_of_fy2030_rent_kept_for_10pct": {
-    "base": 0.0855,
-    "bear": 0.4751,
-    "makers": -0.0862,
-    "half": 0.5102
+    "base": 0.0288,
+    "bear": 0.3506,
+    "makers": -0.1036,
+    "half": 0.3902
    },
    "value_per_share_at_10pct": {
     "base": {
-     "normal": 663.66,
-     "hold": 1792.49
+     "normal": 665.56,
+     "hold": 1797.63
     },
     "bear": {
-     "normal": 516.09,
-     "hold": 1029.85
+     "normal": 517.57,
+     "hold": 1032.8
     },
     "makers": {
-     "normal": 1078.94,
-     "hold": 4774.76
+     "normal": 1082.03,
+     "hold": 4788.43
     },
     "half": {
-     "normal": 488.23,
-     "hold": 1021.27
+     "normal": 489.63,
+     "hold": 1024.19
     },
     "worlds_weighted": {
-     "normal": 756.72,
-     "hold": 2518.0
+     "normal": 758.89,
+     "hold": 2525.21
     }
    },
-   "price": 760.19,
+   "price": 698.22,
    "group_at_10pct": {
     "base": "only_if_rent_lasts",
-    "worlds_weighted": "only_if_rent_lasts"
+    "worlds_weighted": "clears"
    }
   }
  },
@@ -2657,20 +2657,20 @@
     "price_only": 201.53
    },
    "base_k0": {
-    "stored": -0.0074,
-    "wp125": 0.0099,
-    "wp126": 0.0238,
-    "price_only": 0.0241
+    "stored": 0.0322,
+    "wp125": 0.0507,
+    "wp126": 0.0657,
+    "price_only": 0.0661
    },
    "weighted_k0": {
-    "stored": 0.0446,
-    "wp125": 0.0819,
-    "wp126": 0.0891
+    "stored": 0.0874,
+    "wp125": 0.1269,
+    "wp126": 0.1346
    },
    "value_at_10pct_base_k0": {
-    "stored": 609.52,
-    "wp125": 632.72,
-    "wp126": 651.77
+    "stored": 611.27,
+    "wp125": 634.53,
+    "wp126": 653.64
    }
   },
   "hbm_held_delayed": {
@@ -2681,20 +2681,20 @@
     "price_only": 201.53
    },
    "base_k0": {
-    "stored": -0.0074,
-    "wp125": 0.0033,
-    "wp126": 0.0169,
-    "price_only": 0.0172
+    "stored": 0.0322,
+    "wp125": 0.0437,
+    "wp126": 0.0584,
+    "price_only": 0.0587
    },
    "weighted_k0": {
-    "stored": 0.0446,
-    "wp125": 0.0706,
-    "wp126": 0.0776
+    "stored": 0.0874,
+    "wp125": 0.1149,
+    "wp126": 0.1225
    },
    "value_at_10pct_base_k0": {
-    "stored": 609.52,
-    "wp125": 623.99,
-    "wp126": 642.46
+    "stored": 611.27,
+    "wp125": 625.77,
+    "wp126": 644.3
    }
   },
   "hbm_first_lost": {
@@ -2705,20 +2705,20 @@
     "price_only": 206.81
    },
    "base_k0": {
-    "stored": -0.0074,
-    "wp125": 0.0113,
-    "wp126": 0.0387,
-    "price_only": 0.0404
+    "stored": 0.0322,
+    "wp125": 0.0523,
+    "wp126": 0.0817,
+    "price_only": 0.0836
    },
    "weighted_k0": {
-    "stored": 0.0446,
-    "wp125": 0.0941,
-    "wp126": 0.108
+    "stored": 0.0874,
+    "wp125": 0.1397,
+    "wp126": 0.1546
    },
    "value_at_10pct_base_k0": {
-    "stored": 609.52,
-    "wp125": 634.67,
-    "wp126": 672.29
+    "stored": 611.27,
+    "wp125": 636.49,
+    "wp126": 674.21
    }
   },
   "hbm_first_delayed": {
@@ -2729,20 +2729,20 @@
     "price_only": 206.81
    },
    "base_k0": {
-    "stored": -0.0074,
-    "wp125": 0.0036,
-    "wp126": 0.0306,
-    "price_only": 0.0323
+    "stored": 0.0322,
+    "wp125": 0.044,
+    "wp126": 0.073,
+    "price_only": 0.0749
    },
    "weighted_k0": {
-    "stored": 0.0446,
-    "wp125": 0.0707,
-    "wp126": 0.0844
+    "stored": 0.0874,
+    "wp125": 0.1151,
+    "wp126": 0.1298
    },
    "value_at_10pct_base_k0": {
-    "stored": 609.52,
-    "wp125": 624.39,
-    "wp126": 661.2
+    "stored": 611.27,
+    "wp125": 626.18,
+    "wp126": 663.1
    }
   }
  },

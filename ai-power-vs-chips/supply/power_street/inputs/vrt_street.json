@@ -1,7 +1,7 @@
 {
  "_about": "Hand-kept inputs for the Vertiv market check (WP75): what Vertiv's share price pays for, against the rent model's cooling-gear link (cooling_electrical, with the half-year lead of WP74) and Vertiv's own long-range frame. Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
- "as_of": "2026-12-19",
- "valuation_date": "2026-12-16",
+ "as_of": "2026-12-31",
+ "valuation_date": "2026-12-30",
  "valuation": {
   "cost_of_equity": [
    0.09,
@@ -28,10 +28,10 @@
  "company": {
   "name": "Vertiv Holdings Co",
   "price": {
-   "central": 181.0,
-   "date": "2026-12-16",
+   "central": 180.58,
+   "date": "2026-12-30",
    "label": "F2",
-   "basis": "Trefis (17 December 2026): the shares rose 7.7% on 16 December, to about $181; the highest close of the past 12 months was about $376 (May 2026), and the shares were down about 43% over six months. The 17-18 December closes are not in hand (the search budget ran out); the grid covers +/-15%."
+   "basis": "Close of 30 December 2026: $180.58 at 4:00 PM EST, down $2.87 (1.56%) from a previous close of $183.45 (Stock Analysis; Zacks gives the same close and a market value of $70.64B; MarketBeat reports a fall of 1.7% in the session; search text, no page opened). A broker's quote page gives a last trade of $187.58 for 28 December, and a news page a close of $191.53 for 7 December. Before WP150: about $181 for 16 December, from a market note of 17 December (the shares rose 7.7% on 16 December); the highest close of the past 12 months was about $376 (May 2026)."
   },
   "high_close_12m": {
    "value": 376.0,
@@ -279,6 +279,34 @@
    "who": "FourWeekMBA (third-party analysis)",
    "what": "Vertiv lifts its 2026 sales guide by $650M as its orders double",
    "url": "https://fourweekmba.com/ai-vertiv-lifts-2026-sales-guide-by-650m-as-its-orders-double/",
+   "access": "F2"
+  },
+  {
+   "id": "px_vrt_stockanalysis_dec30",
+   "who": "Stock Analysis",
+   "what": "Vertiv page: at the close of 30 December 2026, 4:00 PM EST, $180.58, down $2.87 (1.56%); previous close $183.45; search text",
+   "url": "https://stockanalysis.com/stocks/vrt/forecast/",
+   "access": "F2"
+  },
+  {
+   "id": "px_vrt_zacks_dec30",
+   "who": "Zacks",
+   "what": "Quote page for Vertiv: the same close of 30 December 2026 and a market value of $70.64B; search text",
+   "url": "https://www.zacks.com/stock/quote/VRT?icid=chart-VRT-price-consensus-chart",
+   "access": "F2"
+  },
+  {
+   "id": "px_vrt_marketbeat_dec30",
+   "who": "MarketBeat",
+   "what": "Note of 30 December 2026: Vertiv's share price down 1.7% in the session; search text",
+   "url": "https://www.marketbeat.com/instant-alerts/price-vertiv-nyse-vrt-stock-price-down-17-whats-next-2026-12-30/",
+   "access": "F2"
+  },
+  {
+   "id": "px_vrt_wedbush_dec28",
+   "who": "Wedbush (quote page)",
+   "what": "Quote page for Vertiv: last trade $187.58 at 4:10 PM ET on 28 December 2026; search text",
+   "url": "https://investor.wedbush.com/wedbush/quote?Symbol=NY%3AVRT",
    "access": "F2"
   }
  ]

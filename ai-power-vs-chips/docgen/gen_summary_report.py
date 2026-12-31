@@ -275,13 +275,43 @@ _BL_RENT = max(e["rent_pool_largest_move_b"] for e in _BLE.values())            
 # only when an end puts it on the other side of the hurdle (two decimals: the stored 4-decimal fractions as percents)
 _BL_AV = {n: _BLR[n]["book"]["names"]["avgo"]["weighted_kept"] for n in ("narrow", "wide")}
 _BL_AVK = {n: _BLR[n]["book"]["shown"]["avgo"]["kept_pct"] for n in ("narrow", "wide")}   # our path, rent kept: [commit, run], as shown
-assert _BL_AV["narrow"]["commit"] == _BL_AV["wide"]["commit"] == BOOK["names"]["avgo"]["weighted"]["kept"] \
-    and BOOK["names"]["avgo"]["group"] == "does_not_clear" and all(v[0] == v[1] for v in _BL_AVK.values())
+# WP150: is the record's book the book now? When prices moved after the record, the record's findings are of the earlier
+# book: the text says so, and what it carries over to the book now is marked as an inference. Each state has its wording
+_BL_BN = _BLR["narrow"]["book"]["names"]
+assert all(_BLR["wide"]["book"]["names"][i][m]["commit"] == _BL_BN[i][m]["commit"]
+           for i in _BL_BN for m in ("k0", "kept", "weighted_k0", "weighted_kept"))
+_BL_SAME_BOOK = all(_BL_BN[i]["k0"]["commit"] == BOOK["names"][i]["k0"] and _BL_BN[i]["kept"]["commit"] == BOOK["names"][i]["kept"]
+                    for i in BOOK["names"])
+assert BOOK["names"]["avgo"]["group"] == "does_not_clear" and all(v[0] == v[1] for v in _BL_AVK.values())
+assert not _BL_SAME_BOOK or _BL_AV["narrow"]["commit"] == _BL_AV["wide"]["commit"] == BOOK["names"]["avgo"]["weighted"]["kept"]
 _BL_AV_OVER = [n for n in ("narrow", "wide") if (_BL_AV[n]["run"] >= BOOK["hurdle"]) != (_BL_AV[n]["commit"] >= BOOK["hurdle"])]
+_p2 = lambda x: f"{Decimal(str(x)) * 100:.2f}"            # a stored 4-decimal fraction as a percent with two decimals
+
+
+def _bl_wk(i):
+    """WP150: a name's return weighted over the four worlds with the rent kept: now, in the record, and the record's moves at
+    the two ends in points (from the shown two-decimal percents)."""
+    rec = _BL_BN[i]["weighted_kept"]["commit"]
+    mv = sorted(Decimal(_p2(_BLR[n]["book"]["names"][i]["weighted_kept"]["run"])) - Decimal(_p2(rec)) for n in ("narrow", "wide"))
+    now = Decimal(_p2(BOOK["names"][i]["weighted"]["kept"]))
+    return {"now": now, "rec": Decimal(_p2(rec)), "mv": mv, "low": now + mv[0], "high": now + mv[1]}
+
+
+def _bl_book_lead():
+    """WP150: the lead of the book part of the links paragraph."""
+    if _BL_SAME_BOOK:
+        return " The book does not change:"
+    pds = sorted(set(x["price_date"] for x in BOOK["display"]["rows"]))
+    # the earlier book's price dates are not in the record: the words below are for this record only
+    assert len(pds) == 1 and _BL["commit"].startswith("3ca01c9") and pds[0] == "2026-12-30"
+    return (f" The record is of the book before the closes of {_ts_date(pds[0])} went in (prices of 16 to 28 December), and the "
+            f"ends are not run again on the new prices. In the record the book does not change:")
 
 
 def _bl_av_t():
     """The sentence on Broadcom's weighted return at the ends (empty when no end crosses the hurdle)."""
+    if not _BL_SAME_BOOK:
+        return _bl_new_book_t()
     if not _BL_AV_OVER:
         return ""
     assert _BL_AV["narrow"]["commit"] < BOOK["hurdle"], "the WP149 sentence is written for a return below the hurdle at our links"
@@ -292,8 +322,50 @@ def _bl_av_t():
             f"({hu(_BL_AVK['narrow'][0], 1)}% with the rent kept) and does not change.")
 
 
+def _bl_new_book_t():
+    """WP150: what the record of the links' ends says about the book now, when the prices moved after it. Two parts: the
+    names whose group-deciding return is within the record's largest move of the hurdle, and the two weighted returns
+    with the rent kept that sit near the hurdle. Every number is read from the record and the book; the carry-over to the
+    new prices is called an inference in the text."""
+    h, reach = BOOK["hurdle"], _BL_RET / 100.0
+    order = [x["id"] for x in BOOK["display"]["rows"]]
+    near = [(i, m) for i in order for m in ("k0", "kept") if abs(BOOK["names"][i][m] - h) <= reach + 1e-12]
+    assert near and all(m == "k0" for _, m in near), near          # the wording below: returns with no rent after the path
+    for i, m in near:      # the same in all four worlds now, and unmoved at both ends in the record
+        assert BOOK["names"][i]["weighted"][m] == BOOK["names"][i][m]
+        assert all(_BLR[n]["book"]["names"][i][m]["move"] == 0.0 for n in ("narrow", "wide")), (i, m)
+    nm = lambda i: BOOK["names"][i]["name"]
+    andl = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    words = {1: "one name sits", 2: "two names sit", 3: "three names sit"}[len(near)]
+    t1 = (f" On the new prices {words} within {hu(_BL_RET, 2)} points of the hurdle on the return that sets the group: "
+          f"{andl([f'{nm(i)} ({_p2(BOOK["names"][i][m])}% with no rent after the path)' for i, m in near])}. "
+          f"These returns are the same in all four worlds and did not move at either end in the record, so the prices set "
+          f"these groups, not the links (an inference: the ends are not run on these prices).")
+    nv, av = _bl_wk("nvda"), _bl_wk("avgo")
+    hp = Decimal(str(h)) * 100
+    assert _BL_AV_OVER == ["narrow"] and av["rec"] < hp and nv["rec"] < hp          # the record: Broadcom's crossed at one end
+    assert nv["low"] > hp and av["low"] > hp and nv["now"] > hp and av["now"] > hp   # now: both above at both ends, if moved alike
+    assert all(BOOK["names"][i]["group"] == "does_not_clear" for i in ("nvda", "avgo"))
+    sgd = lambda d: (MINUS if d < 0 else "+") + f"{abs(d):.2f}"
+    row = {x["id"]: x for x in BOOK["display"]["rows"]}
+    t2 = (f" Weighted over the four worlds with the rent kept, Nvidia earns {nv['now']:.2f}% and Broadcom {av['now']:.2f}% at our "
+          f"links on the new prices ({nv['rec']:.2f}% and {av['rec']:.2f}% in the record, where one end put Broadcom{RSQ}s above "
+          f"the hurdle). In the record the links moved the two returns by {sgd(nv['mv'][0])} to {sgd(nv['mv'][1])} and "
+          f"{sgd(av['mv'][0])} to {sgd(av['mv'][1])} points. At that size both stay above the {pc(h)} hurdle at both ends, "
+          f"Broadcom{RSQ}s by {av['low'] - hp:.2f} points (an inference): read both as about {pc(h)}. Neither sets a group: the "
+          f"groups are set on our path ({hu(row['nvda']['kept_pct'], 1)}% and {hu(row['avgo']['kept_pct'], 1)}% with the rent kept).")
+    return t1 + t2
+
+
 def _bl_av_note():
     """One sentence for Broadcom's note (empty when no end crosses the hurdle): the weighted return at the two ends."""
+    if not _BL_SAME_BOOK:
+        av = _bl_wk("avgo")
+        hp = Decimal(str(BOOK["hurdle"])) * 100
+        assert av["low"] > hp
+        sgd = lambda d: (MINUS if d < 0 else "+") + f"{abs(d):.2f}"
+        return (f" The check of the links{RSQ} ends, made before these prices went in, moved this k = 1 return by "
+                f"{sgd(av['mv'][0])} to {sgd(av['mv'][1])} points: read it as about {pc(BOOK['hurdle'])} (section 8).")
     if not _BL_AV_OVER:
         return ""
     p2 = lambda x: f"{Decimal(str(x)) * 100:.2f}%"
@@ -1293,13 +1365,32 @@ def equity_line():
         assert v == [next(r["name"] for r in rows if r["id"] == i) for i in BOOK["groups"][g]["names"]], g
     holds = [r["name"] for r in rows if r["band_holds"]]
     stale = sum(1 for r in rows if r["price_stale"])
-    assert all(r["price_date"][:8] == "2026-12-" for r in rows) and 0 < len(holds) < 10 and 0 < stale < 10
+    assert all(r["price_date"][:8] == "2026-12-" for r in rows) and 0 < len(holds) < 10 and 0 <= stale < 10
     days = sorted(int(r["price_date"][8:10]) for r in rows)
+    # WP150: one wording for each state of the prices' dates (one day for all ten; a span with or without old prices)
+    if days[0] == days[-1]:
+        assert stale == 0
+        px_t = f"The prices are the closes of {days[0]} December 2026, read from search text (below)."
+    elif stale == 0:
+        px_t = f"The prices are from {days[0]} to {days[-1]} December 2026; none is more than seven days old (below)."
+    else:
+        px_t = f"The prices are from {days[0]} to {days[-1]} December 2026, and {WORD[stale]} are more than seven days old (below)."
     return (f"<b>For equity, on our map {lb('I')}:</b> at a {pc(BOOK['hurdle'])} hurdle, {andj(grp['clears'])} clear with no rent "
             f"after our path; {andj(grp['only_if_rent_lasts'])} clear only if the rent lasts; {andj(grp['does_not_clear'])} miss even "
             f"with the rent kept. Only {andj(holds)} keep their group at every hurdle from {pc(HS[0])} to {pc(HS[-1])} a year, so for "
-            f"the other {WORD[len(rows) - len(holds)]} the group says as much about the hurdle as about the stock. The prices are from "
-            f"{days[0]} to {days[-1]} December 2026, and {WORD[stale]} are more than seven days old (below).")
+            f"the other {WORD[len(rows) - len(holds)]} the group says as much about the hurdle as about the stock. {px_t}")
+
+
+def _book_stale_t(st):
+    """WP150: the sentence on the age of the book's prices, for each state (some old; none old and one date; none old)."""
+    WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
+    if st:
+        return f"{WORD[st]} of the ten prices are more than a week old."
+    pds = sorted(set(x["price_date"] for x in BOOK["display"]["rows"]))
+    assert not BOOK["stale_prices"]
+    if len(pds) == 1:
+        return f"All ten prices are closes of {_ts_date(pds[0])}, read from search text."
+    return "No price is more than a week old."
 
 
 def sec_decision():
@@ -2023,8 +2114,34 @@ def ipp_street_block():
                  f"capacity rent at the cap until the price collar ends in May 2030 and about none of it after (k = "
                  f"{hu(tln['k_at_10pct'], 2)}). Vistra’s now pays for part of the rent after the collar (k = {hu(vst['k_at_10pct'], 2)}).")
         vt_title = "Talen: the price still pays for a return to normal. Vistra: the price now pays for part of the rent."
-    assert w6["tln"]["side_k0"] == "at or below the level" and "intraday" in w6["tln"]["price_kind"]
-    if w6["vst"]["side_k0"] == "above the level":
+    # WP150: the state of the four prices. 'closes': all four are closes of one day after the result (30 December);
+    # before that the kinds were mixed (WP146: Talen's an intraday figure, Vistra's from the session before the result)
+    kinds6 = [w6[k]["price_kind"] for k in w6]
+    closes6 = len(set(pds)) == 1 and set(kinds6) <= {"a close, two pages", "a close, one page"} \
+        and all(w6[k]["after_result"] == w6[k]["price"] for k in w6)
+    assert w6["tln"]["side_k0"] == "at or below the level" and (closes6 or "intraday" in w6["tln"]["price_kind"])
+    if closes6:
+        # both readings are 'about none' again, Vistra's price is above its buy level and Talen's just below its own
+        assert w6["vst"]["side_k0"] == "above the level" and kr["vst"].startswith("about none") and vst["k_at_10pct"] > 0
+        assert cs["vst"]["irr_pct"]["ours_p50"] >= 10 > cs["vst"]["irr_pct"]["k0"] and tln["irr_pct"]["k0"] >= 10
+        assert 0 < PM["tln"]["price_to_level_k0"] < 0.03 and -0.03 < PM["vst"]["price_to_level_k0"] < 0
+        one_page = [NM6[k] for k in w6 if w6[k]["price_kind"] == "a close, one page"]
+        assert one_page == ["Talen"]
+        todo_ = (f"<li><b>What to do.</b> The variant is thin in both names. At ${hu(w6['tln']['price'], 2)} a buyer of Talen "
+                 f"earns {hu(tln['irr_pct']['k0'], 1)}% a year with no rent after the collar, and our P50 adds "
+                 f"{hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points; but its buy level ({lv6('tln')}) is only "
+                 f"{hu(PM['tln']['price_to_level_k0'] * 100, 1)}% above the price. Vistra{RSQ}s buy level ({lv6('vst')}) is "
+                 f"{hu(-PM['vst']['price_to_level_k0'] * 100, 1)}% below its price (${hu(w6['vst']['price'], 2)}): a buyer earns "
+                 f"{hu(vst['irr_pct']['k0'], 1)}% a year with no rent after the collar and 10% only if k is "
+                 f"{hu(vst['k_at_10pct'], 2)} or more; our P50 adds {hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} points. So we "
+                 f"add no new long in Vistra above {lv6('vst')}, and Talen is a buy on our map only at or below {lv6('tln')}. k is "
+                 f"set by policy, not by the shortfall, so the signals are FERC’s order on the backstop rules (PJM asked for it by "
+                 f"29 January 2027) and any filing to extend the collar. No change to the call. Conviction is low: prices, guides "
+                 f"and share counts come from search snippets, and Talen’s close is from one page. Around 10%, one point on the "
+                 f"cost of equity moves k by {hu(kb['step_per_point']['vst'][0], 2)}{NDASH}{hu(kb['step_per_point']['vst'][1], 2)} "
+                 f"for Vistra and {hu(kb['step_per_point']['tln'][0], 2)}{NDASH}{hu(kb['step_per_point']['tln'][1], 2)} for Talen, "
+                 f"against a gap of {hu(kb['gap_ours_p10_p90'], 1)} between our P10 and P90 {lb('I')}.</li>")
+    elif w6["vst"]["side_k0"] == "above the level":
         assert "one session before the result" in w6["vst"]["price_kind"] and cs["vst"]["irr_pct"]["ours_p50"] >= 10 > cs["vst"]["irr_pct"]["k0"]
         todo_ = (f"<li><b>What to do.</b> The variant has narrowed. Talen is what is left of it: at ${hu(w6['tln']['price'], 2)} a buyer "
                  f"earns {hu(tln['irr_pct']['k0'], 1)}% a year with no rent after the collar, and our P50 adds "
@@ -2065,12 +2182,34 @@ def ipp_street_block():
               f"{hu(oq[0]['price_to_level_k0_pct'], 1)}% below the buy level, and its return at k = 0 is {hu(oq[0]['irr_k0_pct'], 1)}%."
               if oq else "")
     kinds_txt = "; ".join(f"{NM6[k]} {_ts_date(w6[k]['price_date'])} ({w6[k]['price_kind'].replace(chr(39), RSQ)})" for k in w6)
+    if closes6:
+        # WP150: the 'after' price is some sessions after the result, so the move since the result holds other news too
+        assert not no_after and not oq and len(set(w6[k]["after_result"] is not None for k in w6)) == 1
+        assert len(set(PM[k]["after_result_date"] for k in w6)) == 1 and PM["ceg"]["after_result_date"] == pds[0] > "2026-12-24"
+        nrg_sig = [x for x in IPI["signals"] if x["id"] == "nrg_tx_new_plant_ppa"]
+        assert len(nrg_sig) == 1 and "30 December 2026" in nrg_sig[0]["what"]
+        n2 = sum(1 for k in w6 if w6[k]["price_kind"] == "a close, two pages")
+        assert n2 == 3
+        down = [k for k in w6 if PM[k]["reaction"] < 0]
+        assert len(down) == 3
+        px_bullet_150 = (
+            f"<li><b>The share prices after the result (read on {iso_long(IP['as_of'])[:-5]}).</b> At the closes of "
+            f"{_ts_date(pds[0])} the four prices are {hu(min(mv6), 1)}{NDASH}{hu(max(mv6), 1)}% above the prices of "
+            f"{iso_span(min(pd0), max(pd0))[:-5]} that this check carried at first {lb('Fs')}. Most of the rise came before the "
+            f"result of 22 December: {run_txt} to the last price before it. From that price to the close of {_ts_date(pds[0])} "
+            f"the moves are: {rea_txt} {lb('E')}. Three of the four have given back part of the rise. These sessions hold other "
+            f"news too (NRG{RSQ}s agreement in Texas of {_ts_date(pds[0])} is one), so the moves do not measure the result alone, "
+            f"and we have not established what moved the prices before it {lb('I')}. The move from each price to its buy level "
+            f"(k = 0) is now: {lvl_txt} {lb('E')}. All four figures are closes of {_ts_date(pds[0])} from search text: "
+            f"Talen{RSQ}s from one page, the other three from two pages each {lb('Fs')}.</li>")
     px_bullet = (f"<li><b>The share prices after the result (read on {iso_long(IP['as_of'])[:-5]}).</b> The four prices rose "
                  f"{hu(min(mv6), 1)}{NDASH}{hu(max(mv6), 1)}% from the prices of {iso_span(min(pd0), max(pd0))[:-5]} that this check "
                  f"carried {lb('Fs')}. Most of the rise came before the result of 22 December: {run_txt} to the last price before it. "
                  f"After it the moves were small: {rea_txt} {lb('E')}.{na_txt} So the result itself, a clear at the cap, moved the "
                  f"prices little; we have not established what moved them before it {lb('I')}. The move from each price to its buy "
                  f"level (k = 0) is now: {lvl_txt} {lb('E')}.{oq_txt} The four figures are of mixed kinds: {kinds_txt} {lb('Fs')}.</li>")
+    if closes6:
+        px_bullet = px_bullet_150
     sens = IP["detail_2029_30"]["sensitivity_2029_30_mw"]
     cross = [(k, b) for k in sens for b, v in sens[k]["bases"].items() if not v["side_k0_same"]]
     t4lo_txt = hu(t4lo, 1)
@@ -2080,9 +2219,12 @@ def ipp_street_block():
         assert cross == [("tln", "cleared_plus_agreements")], cross
         # the low end shows as 10.0% at one place but is below the hurdle: show it as stored (two places)
         cpa = sens["tln"]["bases"]["cleared_plus_agreements"]
-        assert cpa["irr_k0"] < 0.10 and hu(cpa["irr_k0"] * 100, 1) == "10.0" and t4lo == w4["sensitivity"]["tln"]["cleared_plus_agreements"]["irr_k0_pct"]
-        t4lo_txt = hu(Decimal(str(cpa["irr_k0"])) * 100, 2)
-        side_ = (f". On the basis that counts Talen’s agreements the return is just below 10%: Talen needs k = "
+        assert cpa["irr_k0"] < 0.10 and t4lo == w4["sensitivity"]["tln"]["cleared_plus_agreements"]["irr_k0_pct"]
+        # WP150: at one place the low end read 10.0% at $433.97 (shown then with two places); at $437.03 it reads 9.9%
+        on_edge = hu(cpa["irr_k0"] * 100, 1) == "10.0"
+        if on_edge:
+            t4lo_txt = hu(Decimal(str(cpa["irr_k0"])) * 100, 2)
+        side_ = (f". On the basis that counts Talen’s agreements the return is {'just ' if on_edge else ''}below 10%: Talen needs k = "
                  f"{hu(w4['sensitivity']['tln']['cleared_plus_agreements']['k_at_10pct'], 2)} to earn 10%. No other name changes side")
     px_when = ("" if not no_after else
                " " + andl([NM6[k] + "’s" for k in no_after]) + " price is from before the result; the other "
@@ -2217,7 +2359,8 @@ def nvda_street_block():
         nine = [x for x in BOOK["display"]["rows"] if x["id"] == "nvda"][0]["band_groups"]["0.09"]
         assert nine == "only_if_rent_lasts" and _lvl_base_ok("nvda", "kept") and px["walk_move"] < 0
         assert caps_hi1 < hd and i["w_ample_slow"]["k1"] < hd and i["w_ample_arrives"]["k0"] < hd < i["w_ample_arrives"]["k1"]
-        assert i["outlook"]["k0"] < hd < i["outlook"]["k1"] and i["money_p90"]["k0"] < hd < i["money_p90"]["k1"]
+        # WP150: at $136.67 our P90 path earns the cost of equity with no rent after 2030 (10.01%; below it at $141.83)
+        assert i["outlook"]["k0"] < hd < i["outlook"]["k1"] and i["money_p90"]["k0"] <= hd < i["money_p90"]["k1"]
         dn = Decimal(str(hd)) - Decimal(str(i["money_p10"]["k0"]))       # from the shown values
         up = Decimal(str(i["money_p90"]["k1"])) - Decimal(str(hd))
         assert dn > up > 0
@@ -2241,6 +2384,15 @@ def nvda_street_block():
                    f"({hu(i['money_p10']['k0'], 1)}% at k = 0) is {hu(dn, 1)} points under the {pc(va['hurdle'])} cost of equity, "
                    f"and our P90 ({hu(i['money_p90']['k1'], 1)}% at k = 1) is {hu(up, 1)} points over it: the skew is now "
                    f"negative, and the edge is small {lb('I')}.")
+        if ww["k1"] >= hd:
+            # WP150: weighted over the four worlds with the rent kept the return is above the hurdle; one world carries it
+            assert i["money"]["k1"] < hd and n_below == 3 and NV["worlds_weighted_irr"]["irr_k1"] > va["hurdle"]
+            todo_li = todo_li.replace(
+                "A long needs a stronger",
+                f"Weighted over the four worlds with the rent kept the return is {hu(ww['k1'], 1)}%, but one world carries it: "
+                f"only the world where money is ample and power arrives is above the {pc(va['hurdle'])} cost of equity. A long "
+                f"needs a stronger")
+            assert "but one world carries it" in todo_li
         buyback = (f"Buybacks at ${hu(d['price'])} add value per share only on a path that is worth more than the price")
         conv = "that the price is above the value of our path"
     return f"""
@@ -2255,7 +2407,7 @@ def nvda_street_block():
 <li>{fall_li}</li>
 <li>{todo_li}</li>
 <li><b>The test in numbers: the Q1 FY2028 revenue guide (late February 2027).</b> Nvidia guides Q4 FY2027 at ${hu(q4['revenue_b'])}B {chr(0xB1)}{pc(q4['band'])} over {q4['weeks']} weeks, with a gross margin of {pcr(q4['gross_margin'][0], q4['gross_margin'][1])} and no China data-center compute {lb('Fs')}. Per week, that guide is {hu(d['q4_weekly_vs_q3_pct'], 1)}% above Q3 {lb('E')}. A Q1 FY2028 guide (13 weeks) of about ${hu(rg['money'])}B tracks our money path (${hu(d['funded_2027_b'][1])}B in calendar 2027). About ${hu(rg['outlook'])}B tracks Nvidia{RSQ}s outlook (${hu(d['outlook_2027_b'])}B), which is also our P90; about ${hu(rg['money_p10'])}B tracks our P10 {lb('E')}. At the ends of the Q4 band the two marks move to ${hu(bd['low']['money'])}{NDASH}{hu(bd['high']['money'])}B and ${hu(bd['low']['outlook'])}{NDASH}{hu(bd['high']['outlook'])}B. A guide of $140B or more says money is above our P50: then test the vendor lens (WP1) and the start of the rent model{RSQ}s Nvidia path {lb('I')}.</li>
-<li><b>Bear and bull</b> {lb('E')}. Bear: on our P10 path (${hu(p10['rev_2027_b'])}B in 2027, ${hu(p10['rev_2030_b'])}B in 2030) a buyer earns {hu(i['money_p10']['k0'], 1)}{NDASH}{hu(i['money_p10']['k1'], 1)}%. The ${hu(sc['value'])}B of supply commitments, mostly multiyear memory with about ${hu(sc['in_fy2028'])}B in FY2028 {lb('Fs')}, would then cut the margin as well as the volume. Bull: on our P90 path (${hu(p90['rev_2027_b'])}B in 2027, ${hu(p90['rev_2030_b'])}B in 2030) a buyer earns {hu(i['money_p90']['k0'], 1)}{NDASH}{hu(i['money_p90']['k1'], 1)}%. {buyback} (Q3 FY2027: ${hu(q3['buybacks_b'], 1)}B, with ${hu(q3['buyback_authorization_left_b'], 1)}B of authorization left {lb('Fs')}).</li>
+<li><b>Bear and bull</b> {lb('E')}. Bear: on our P10 path (${hu(p10['rev_2027_b'])}B in 2027, ${hu(p10['rev_2030_b'])}B in 2030) a buyer earns {hu(i['money_p10']['k0'], 1)}{NDASH}{hu(i['money_p10']['k1'], 1)}%. The ${hu(sc['value'])}B of supply commitments, mostly multiyear memory with about ${hu(sc['in_fy2028'])}B in FY2028 {lb('Fs')}, would then cut the margin as well as the volume. Bull: on our P90 path (${hu(p90['rev_2027_b'])}B in 2027, ${hu(p90['rev_2030_b'])}B in 2030) a buyer earns {edge_ret(i['money_p90']['k0'], NV['paths']['money_p90']['irr_k0'])}{NDASH}{hu(i['money_p90']['k1'], 1)}%{' (the low end is on the hurdle)' if Decimal(str(i['money_p90']['k0'])) == Decimal(str(BOOK['hurdle'])) * 100 else ''}. {buyback} (Q3 FY2027: ${hu(q3['buybacks_b'], 1)}B, with ${hu(q3['buyback_authorization_left_b'], 1)}B of authorization left {lb('Fs')}).</li>
 <li><b>China</b> {lb('Fs')} / {lb('I')}. On 15 December Nvidia halted shipments to Chinese customers of four AI chips that meet US export rules (L20, RTX Pro 5000, RTX Pro 5500 and RTX Pro 6000D); the reason and the length are not known. China is outside our basis, and the Q4 guide already has no China data-center compute, so our path does not move. A lasting halt takes away upside that the price may have counted.</li>
 <li><b>Conviction: low to medium</b> {conv}. The valuation settings move k more than our P10{NDASH}P90 does: across 243 cases (cost of equity {pcr(va['cost_of_equity'][0], va['cost_of_equity'][-1])}, growth {pcr(va['growth'][0], va['growth'][-1])}, normal margin {pcr(rm['normal'][0], rm['normal'][-1])}, cash conversion {hu(va['cash_conversion'][0], 2)}{NDASH}{hu(va['cash_conversion'][-1], 2)}, price {chr(0xB1)}{pc(va['price_band'])}), k runs from {hu(d['grid_k'][0], 2)} to {hu(d['grid_k'][1], 2)} (median {hu(d['grid_k_median'], 2)}), with k {chr(0x2265)} 0 in {hu(d['grid_share_k_ge_0_pct'])}% and k {chr(0x2265)} 1 in {hu(d['grid_share_k_ge_1_pct'])}% {lb('E')}. At a {pc(rm['normal'][0])} normal margin k is {hu(nk['0.34'], 2)}; at {pc(rm['normal'][-1])} it is {hu(nk['0.47'], 2)}. What would change it: the Q1 FY2028 guide against ${hu(rg['money'])}B and ${hu(rg['outlook'])}B; the Q4 gross margin against the {pcr(q4['gross_margin'][0], q4['gross_margin'][1])} guide; and the supply commitments (a cut says Nvidia sees less demand).</li>
 </ul>
@@ -2501,7 +2653,7 @@ def book_block():
 <h3 id="book">One view across the checked names (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked (PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
 {keep(t)}
-<p class="note aft">* The plant owners{RSQ} k is a share of the capacity rent at the cap. Our P50 keeps 0.9 of it, so {LDQ}rent kept{RDQ} for them is our P50 held. For Constellation and NRG, k is not a useful reading: their prices rest on other businesses. Micron{RSQ}s {LDQ}rent kept{RDQ} is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level, about eight times its EPS at normal margins: an upper bound, not a case. {WORD[st]} of the ten prices are more than a week old. Source: <code>supply/power_street/out/book_check.json</code>.</p>
+<p class="note aft">* The plant owners{RSQ} k is a share of the capacity rent at the cap. Our P50 keeps 0.9 of it, so {LDQ}rent kept{RDQ} for them is our P50 held. For Constellation and NRG, k is not a useful reading: their prices rest on other businesses. Micron{RSQ}s {LDQ}rent kept{RDQ} is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level, about eight times its EPS at normal margins: an upper bound, not a case. {_book_stale_t(st)} Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
 <li><b>The world view sits on the chip side</b> {lb('I')}. At k = 0 the three chip names (Nvidia, Broadcom, Micron) average {p1(side['chips']['ample_arrives'])} a year when money is ample and power arrives, and {p1(side['chips']['caps_slow'])} when money caps chips and power is slow. The seven power-side names average {hu(min(pw), 1)}{NDASH}{p1(max(pw))} in every world: the rent model gives the turbine and capacity rent the same in all four worlds, and Vertiv moves {hu(R['vrt']['world_spread_k0_pct'], 1)} points.</li>
 {pairs_li}
@@ -2562,7 +2714,7 @@ def levels_block():
     nv, mu, vs, av = R["nvda"], R["mu"], R["vst"], R["avgo"]
     # WP148: Nvidia may sit between its levels ($119.22) or above its walk-away level ($141.83)
     nv_above = nv["group"] == "does_not_clear"
-    assert av["group"] == "does_not_clear" and {"mu"} <= set(G["only_if_rent_lasts"]) <= {"nvda", "mu", "vst"}
+    assert av["group"] == "does_not_clear" and {"mu"} <= set(G["only_if_rent_lasts"]) <= {"nvda", "mu", "vst", "sie"}
     assert nv_above != ("nvda" in G["only_if_rent_lasts"])
     # WP146: the plant owner near its buy level is read from the data (Vistra at $137.04; Talen at $433.97)
     near = min((i for i in G["clears"] if i in ("vst", "tln")), key=lambda i: R[i]["move_pct"]["k0"])
@@ -2571,10 +2723,14 @@ def levels_block():
     near_buy = [i for i in G["clears"] if 0 <= R[i]["move_pct"]["k0"] <= NEAR_]
     near_walk = [i for i in G["does_not_clear"] if 0 < -R[i]["move_pct"]["kept"] <= NEAR_]
     assert near in near_buy and _lvl_base_ok(near, "k0") and _lvl_base_ok("avgo", "kept")   # WP146: 'N% below its buy level', 'N% above its walk-away level'
-    old_near = near_buy == [near] and near_walk == ["avgo"]          # the state of WP146: one plant owner and Broadcom
-    new_near = near_buy == ["sie", near] and near_walk == []         # the state of WP148: Siemens Energy and one plant owner
-    assert old_near or new_near, (near_buy, near_walk)
-    assert old_near != nv_above, "the two wordings below are those of WP146 and of WP148"
+    # WP150: the names between their levels whose buy level is within NEAR_ percent below the price
+    near_above = [i for i in G["only_if_rent_lasts"] if 0 < -R[i]["move_pct"]["k0"] <= NEAR_]
+    old_near = near_buy == [near] and near_walk == ["avgo"] and not nv_above      # the state of WP146: one plant owner and Broadcom
+    new_near = near_buy == ["sie", near] and near_walk == [] and nv_above         # the state of WP148: Siemens Energy and one plant owner
+    # the state of WP150: Talen just below its buy level, Siemens Energy and Vistra just above theirs, Broadcom near its walk-away level
+    st150 = near_buy == [near] == ["tln"] and near_walk == ["avgo"] and nv_above and near_above == ["sie", "vst"]
+    assert [old_near, new_near, st150].count(True) == 1, (near_buy, near_walk, near_above, nv_above)
+    near_title = "Four calls sit near a line" if st150 else "Two calls sit near a line"
     vs_between = vs["group"] == "only_if_rent_lasts"
     assert nv["levels"]["worst_k0"] < nv["levels"]["k0"] < nv["levels"]["weighted_k0"]
     # WP142: the price may sit above the weighted level too (760.19 against 691); the sentence below says where it is
@@ -2648,7 +2804,7 @@ def levels_block():
                   f"{nm([i for i in G['does_not_clear'] if i != 'avgo'])} need falls of {hu(min(far_kept), 0)}{NDASH}"
                   f"{hu(max(far_kept), 0)}% only to reach their walk-away levels.")
         assert len(G["does_not_clear"]) == 4
-    else:
+    elif new_near:
         # WP148: Nvidia above its walk-away level; Siemens Energy and Talen near their buy levels; Broadcom not near a line
         assert vs_between and _lvl_base_ok("sie", "k0") and _lvl_base_ok("nvda", "kept")
         sie_p = TSI["siemens_energy"]["price"]
@@ -2680,13 +2836,54 @@ def levels_block():
                   f"and falls of {hu(min(far_all), 0)}{NDASH}{hu(max(far_all), 0)}% only to reach their walk-away levels "
                   f"(Broadcom {hu(-av['move_pct']['kept'], 0)}%, Nvidia {hu(-nv['move_pct']['kept'], 0)}%).")
         assert min(far_all) == -av["move_pct"]["kept"]
+    else:
+        # WP150: Siemens Energy has crossed its buy level from below and sits between its levels; Talen is the one name just
+        # below its buy level and Vistra is just above its own; Broadcom is near its walk-away level; Nvidia is above its own
+        assert st150 and vs_between and all(_lvl_base_ok(i, "k0") for i in ("sie", "vst", "tln")) and _lvl_base_ok("nvda", "kept")
+        sie_p, tln_p = TSI["siemens_energy"]["price"], ipc["tln"]["price"]
+        assert sie_p["central"] == R["sie"]["price"] and sie_p["date"] == R["sie"]["price_date"] and "close" in sie_p["kind"]
+        assert tln_p["kind"] == "a close, one page" and tln_p["date"] == R["tln"]["price_date"] == R["sie"]["price_date"]
+        assert TSI["as_of"] == BOOK["as_of"]              # 'in this update': the turbine input and the book carry one date
+        up = lambda i, k: hu(-R[i]["move_pct"][k], 0)       # the price is N% above the level (both bases agree, checked above)
+        dn = lambda i, k: hu(R[i]["move_pct"][k], 0)        # the price is N% below the level
+        mx = max(R["tln"]["move_pct"]["k0"], -R["sie"]["move_pct"]["k0"], -R["vst"]["move_pct"]["k0"], -av["move_pct"]["kept"])
+        assert mx <= NEAR_
+        zone_lead = (f"{nm(G['only_if_rent_lasts'])} sit between their two levels: on our map Siemens Energy is a buy at "
+                     f"{lv('sie', 'k0')} or less, Vistra at {lv('vst', 'k0')} or less and Micron at "
+                     f"{lv('mu', 'worst_k0')}{NDASH}{hu(mu['levels']['k0'], 0)}. Siemens Energy has joined this group: its price "
+                     f"({npx('sie')}) is {up('sie', 'k0')}% above its buy level.")
+        near_lead = (f"Four calls sit near a line: Talen{RSQ}s price is {dn('tln', 'k0')}% below its buy level, the prices of "
+                     f"Siemens Energy and Vistra are {up('sie', 'k0')}% and {up('vst', 'k0')}% above theirs, and Broadcom{RSQ}s is "
+                     f"{up('avgo', 'kept')}% above its walk-away level.")
+        near_li = (f"Talen{RSQ}s price ({npx('tln')}, the close of {_ts_date(tln_p['date'])} from one page) is "
+                   f"{dn('tln', 'k0')}% below its buy level ({lv('tln', 'k0')}): a rise of that size puts Talen in "
+                   f"{LDQ}clears 10% only if the rent lasts{RDQ}. Siemens Energy{RSQ}s price ({npx('sie')}, the close of "
+                   f"{_ts_date(sie_p['date'])}) is {up('sie', 'k0')}% above its buy level ({lv('sie', 'k0')}): it crossed the level "
+                   f"in this update, and a fall of that size puts it back below the level. Vistra{RSQ}s price ({npx('vst')}) is "
+                   f"{up('vst', 'k0')}% above its buy level ({lv('vst', 'k0')}): a fall of that size puts Vistra below it. "
+                   f"Broadcom{RSQ}s price ({npx('avgo')}) is {up('avgo', 'kept')}% above its walk-away level ({lv('avgo', 'kept')}): "
+                   f"a fall of that size puts Broadcom in {LDQ}clears 10% only if the rent lasts{RDQ}. Each of these four groups "
+                   f"turns on a price move of {hu(mx, 0)}% or less: read the four names as on a line, not as on one side of it. "
+                   f"Nvidia{RSQ}s price is {up('nvda', 'kept')}% above its walk-away level ({lv('nvda', 'kept')}). Talen{RSQ}s close "
+                   f"is from one page: confirm it first.")
+        zone_title = "Nvidia and Micron have a zone, not one price; Siemens Energy and Vistra have one level each"
+        vst_line = (f" Siemens Energy and Vistra have the same buy level in all four worlds ({lv('sie', 'k0')} and "
+                    f"{lv('vst', 'k0')}); we add no new long above them, and their walk-away levels are {lv('sie', 'kept')} and "
+                    f"{lv('vst', 'kept')}.")
+        nv_at = (f" At {npx('nvda')} Nvidia’s price is above this zone and above its walk-away level ({lv('nvda', 'kept')}).")
+        far_all = [-R[i]["move_pct"]["kept"] for i in G["does_not_clear"]]
+        assert min(far_all) > 0 and min(far_all) == -av["move_pct"]["kept"]
+        far_li = (f"<b>{WORD[len(G['does_not_clear'])]} names are far from their buy levels</b> {lb('I')}. "
+                  f"{nm(G['does_not_clear'])} need falls of {hu(min(far), 0)}{NDASH}{hu(max(far), 0)}% to reach their buy levels, "
+                  f"and falls of {hu(min(far_all), 0)}{NDASH}{hu(max(far_all), 0)}% only to reach their walk-away levels "
+                  f"(Broadcom {hu(-av['move_pct']['kept'], 0)}%, Nvidia {hu(-nv['move_pct']['kept'], 0)}%).")
     return f"""
 <h3 id="levels">Entry levels for the checked names (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>{WORD[len(G['clears'])]} of the ten names trade below their buy level, and {WORD[len(G['does_not_clear'])].lower()} trade above their walk-away level. {zone_lead} {near_lead}</b> The buy level is the most a buyer can pay and still earn {pc(BOOK['hurdle'])} a year with no scarcity rent after our path (k = 0, our P50). The walk-away level is the price above which a buyer earns less than {pc(BOOK['hurdle'])} a year even if the rent is kept for good. Each level is the value per share at {pc(BOOK['hurdle'])} a year from the name{RSQ}s own market check, so it does not depend on the price: the levels stay valid when prices move, but the moves to them do not. The levels give the same three groups as the returns above.</p>
 {keep(t)}
 <p class="note aft">* For the plant owners the walk-away level is our P50 held (0.9 of the capacity rent at the cap kept after the collar), and all their levels rest on the companies{RSQ} own cash-flow guides, which our map does not test. Micron{RSQ}s walk-away level is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level: an upper bound, not a case. Each move is rounded once from the raw level. Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
-<li><b>Two calls sit near a line</b> {lb('I')}. {near_li}</li>
+<li><b>{near_title}</b> {lb('I')}. {near_li}</li>
 <li><b>{zone_title}</b> {lb('I')}. Nvidia: no position above {lv('nvda', 'weighted_k0')}; scale in from {lv('nvda', 'weighted_k0')} (weighted over the four worlds) through {lv('nvda', 'k0')} (our P50) to {lv('nvda', 'worst_k0')} (money caps chips and power is slow).{nv_at} Micron: start at {lv('mu', 'k0')}, not at the weighted {lv('mu', 'weighted_k0')}, because one world carries that level ({cur('mu')}{hu(mu['levels']['worlds_k0']['ample_arrives'], 0)} a share when money is ample and power arrives); full size at {lv('mu', 'worst_k0')}.{mu_at}{vst_line}</li>
 <li>{far_li} A stock can stay above its walk-away level for years when the market asks less than 10% a year; Constellation{RSQ}s nuclear contracts are the clear case. So these are not short signals on their own: the stances above stand.</li>
 <li><b>PJM{RSQ}s result of 22 December leaves the plant owners{RSQ} buy levels in place</b> {lb('E')}. The auction cleared at the ${hu(R30['price'], 2)} cap, so the lock runs to May 2030. The cap is ${hu(R30['price_minus_cap_scale'], 2)} above the ${cap_} that the check carried, which adds ${hu(max(dres, dres_kept), 0)} a share or less to the levels. The buy levels are: Vistra ${hu(ipd['vst']['levels']['k0'], 0)}, Talen ${hu(ipd['tln']['levels']['k0'], 0)}, NRG ${hu(ipd['nrg']['levels']['k0'], 0)} and Constellation ${hu(ipd['ceg']['levels']['k0'], 0)}. Before the result, at the prices of {iso_span(min(prev_d), max(prev_d))[:-5]}, we measured that a clear at the ${flo_} floor would cut them by ${hu(dmax, 0)} a share or less, and that no clearing price from ${flo_} to ${cap_} moved a plant owner into another group.{moved_}</li>
@@ -2758,8 +2955,21 @@ def band_block():
     cl = lambda h: [x["id"] for x in d["rows"] if x["band_groups"][h] == "clears"]
     join = [i for i in cl(lo) if i not in cl(mid)]          # WP146: read from the data (Nvidia; Vistra too at $148.84)
     # WP148: Nvidia clears at 8% at $119.22 and not at $141.83
-    assert cl(hi) == ["nrg"] and set(cl(mid)) < set(cl(lo)) and join and set(join) <= {"nvda", "vst"}
-    assert all(C[h]["clears"] == len(cl(h)) for h in HK) and not HB["on_a_line"]
+    # WP150: Siemens Energy clears at 8% and 9% and not at 10% at EUR 139.96
+    assert cl(hi) == ["nrg"] and set(cl(mid)) < set(cl(lo)) and join and set(join) <= {"nvda", "vst", "sie"}
+    assert all(C[h]["clears"] == len(cl(h)) for h in HK)
+    # WP150: the returns within near_hurdle of a hurdle of the band (none before; Siemens Energy and Vistra at the closes of 30 December)
+    NEARH = J("supply/power_street/inputs/book_inputs.json")["near_hurdle"]
+    if not HB["on_a_line"]:
+        line_t = f"No return is within {hu(Decimal(str(NEARH)) * 100, 2)} points of a band hurdle."
+    else:
+        KT = {"k0": "with no rent after our path", "kept": "with the rent kept"}
+        for i_, h_, k_ in HB["on_a_line"]:          # each listed return is within the distance, in exact decimals
+            assert abs(Decimal(str(BOOK["names"][i_][k_])) - Decimal(h_)) <= Decimal(str(NEARH))
+        pts = [f"{R[i_]['name']}{RSQ}s {KT[k_]} ({_p2(BOOK['names'][i_][k_])}%, against {pc(float(h_))})" for i_, h_, k_ in HB["on_a_line"]]
+        nw = {1: "One return is", 2: "Two returns are", 3: "Three returns are"}[len(pts)]
+        line_t = (f"{nw} within {hu(Decimal(str(NEARH)) * 100, 2)} points of a band hurdle: "
+                  f"{pts[0] if len(pts) == 1 else ', '.join(pts[:-1]) + ' and ' + pts[-1]}. At {'that hurdle the group is' if len(pts) == 1 else 'those hurdles the groups are'} on the line.")
     rows = []
     for title, ids in ((f"Holds its group across {band}", hold), (f"Changes group inside {band}", move)):
         rows.append(title)
@@ -2853,7 +3063,7 @@ def band_block():
 <h3 id="band">The hurdle band: groups and levels at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>{WORD[len(move)]} of the ten groups change between hurdles of {pc(HS[0])} and {pc(HS[-1])} a year. {WORD[len(hold)]} hold: NRG clears, Micron clears only if the rent lasts, and Constellation and Vertiv miss even with the rent kept. {WORD[len(cl(lo))]} names clear at {pc(HS[0])} ({join_txt}); only NRG clears at {pc(HS[-1])}.</b> The groups and levels above use one {pc(BOOK['hurdle'])} hurdle. Here the same ten names are read at {hlist} a year: the range of rates that the six checks use themselves (9{NDASH}11% for Nvidia, Broadcom, Vertiv and the plant owners; 8{NDASH}10% for the turbine makers; 9{NDASH}12% for Micron). A name clears a hurdle when its return with no rent after our path is at or above it, so each return is also the highest hurdle that the name clears.</p>
 {t}
-<p class="note aft">{LDQ}Needs rent{RDQ}: clears the hurdle only if the rent lasts. Each level is the value per share at that hurdle from the name{RSQ}s own market check, rounded once from the raw value. * For the plant owners the walk-away level is our P50 held; Micron{RSQ}s is an upper bound. Count (clears / needs rent / misses): {cnt}. No return is within 0.05 points of a band hurdle. Source: <code>supply/power_street/out/book_check.json</code>.</p>
+<p class="note aft">{LDQ}Needs rent{RDQ}: clears the hurdle only if the rent lasts. Each level is the value per share at that hurdle from the name{RSQ}s own market check, rounded once from the raw value. * For the plant owners the walk-away level is our P50 held; Micron{RSQ}s is an upper bound. Count (clears / needs rent / misses): {cnt}. {line_t} Source: <code>supply/power_street/out/book_check.json</code>.</p>
 <ul>
 <li><b>For {WORD[len(small)].lower()} names the hurdle decides the call more than the price does</b> {lb('I')}. Two points on the hurdle (from {pc(BOOK['hurdle'])} to {pc(HS[0])} or {pc(HS[-1])}) move the buy level of nine names by {sg(min(up), 0)}% to {sg(max(up), 0)}% and {sg(max(dn), 0)}% to {sg(min(dn), 0)}%. For {small_txt}, the move from the price to the buy level at {pc(BOOK['hurdle'])} is smaller than either change. Micron is the exception: its buy level moves only {hu(mch['k0'][0], 0)}% each way, because its check ends in a fixed {hu(MSV['terminal_pe'][1], 0)}{TIMES} multiple on the earnings after fiscal 2030, and about four-fifths of its buy level is cash to fiscal 2030.</li>
 <li>{nv_li}</li>
@@ -4154,7 +4364,20 @@ def memory_street_block():
     tp30 = lambda c: tsc[c]["ws25"]["base"]["dram_price_with_lta_floor_p50"]["2030"]
     p1 = lambda x: pc(x, 2 if (Decimal(str(x)) * 1000) % 1 == Decimal("0.5") else 1)   # one decimal; two on a rounding edge (WP105)
     r1 = lambda v: p1(min(v)) if p1(min(v)) == p1(max(v)) else f"{p1(min(v))[:-1]}{NDASH}{p1(max(v))}"
-    assert max(tk0(c) for c in tsl) < 0.10 and all(tsc[c]["micron"]["group_at_10pct"] == tsc["stored"]["micron"]["group_at_10pct"] for c in tsl)
+    assert max(tk0(c) for c in tsl) < 0.10 and all(
+        tsc[c]["micron"]["group_at_10pct"]["base"] == tsc["stored"]["micron"]["group_at_10pct"]["base"] for c in tsl)
+    # WP150: the group on the four-world return. Below $760.19 it did not change in any slip case; at $698.22 it turns to
+    # 'clears' in all four (the four-world return passes 10%), and the makers' case carries the crossing
+    tw_up = [c for c in tsl if tsc[c]["micron"]["group_at_10pct"]["worlds_weighted"] != tsc["stored"]["micron"]["group_at_10pct"]["worlds_weighted"]]
+    if not tw_up:
+        tw_note = ""
+    else:
+        assert tw_up == tsl and twk("stored") < 0.10 and all(twk(c) >= 0.10 for c in tsl)
+        assert all(tsc[c]["micron"]["group_at_10pct"]["worlds_weighted"] == "clears" for c in tsl)
+        assert max(tmv[c]["weighted_k0_with_makers_case_as_stored"] for c in tsl) < 0.1015
+        tw_note = (f" So in all {['', 'one', 'two', 'three', 'four'][len(tsl)]} cases the four-world return passes the 10% hurdle "
+                   f"at this price, and the makers{RSQ} case decides it: without that case{RSQ}s rise the return stays at about "
+                   f"10% or below. The group on our base path does not change.")
     # WP126: the 2028 DRAM price response to the chip-tool slip (supply/dram/tool_price_check.py)
     pcs, pmv, pbl = TPC["cases"], TPC["moves_e0"], TPC["memory_tax_channel"]["blends"]
     pcl = [c for c in pcs if c != "stored"]
@@ -4233,7 +4456,7 @@ def memory_street_block():
 {ms_after}
 <li><b>New signals, 17{NDASH}18 December (WP48).</b> Micron sees industry DRAM bit shipments grow in the low-20% range in 2027 and 2028 {lb('F')}. That fits our 2027 (+{pc(bg['2027']['ours_total_dram_bit_supply_growth'][1], 1)}) but not our 2028 (+{pc(bg['2028']['ours_total_dram_bit_supply_growth'][1], 1)}; P10 {pc(bg['2028']['ours_total_dram_bit_supply_growth'][0], 1)}) {lb('E')}. At 22% in 2028 the standard DRAM surplus is about +{pc(s22['surplus_2028'])}, not +{pc(sp['base'])}, and the price falls about {pc(1 - Decimal(str(p22)))} on 2027, not {pc(1 - Decimal(str(pbase)))} {lb('E')}. Calendar 2028 standard DRAM operating profit is then about {pc(Decimal(str(op22)) - 1)} above our base {lb('E')}. The other way: 32 GB server module spot fell {pc(sv['fall_from_peak'])}, and Alibaba, ByteDance and Tencent seek to cut their long-term memory contracts (not confirmed) {lb('F')}. Spot is still {hu(sv['spot_over_contract_4q26']['latest'], 1)}× our 4Q26 contract price a GB and meets our 2027 price near ${meet:,} a module {lb('E')}. Our base stays between the two, and no input moves. Phones (WP52): smartphone production fell {pc(-Decimal(str(SG['phones']['q3_2026_yoy'])), 1)} on the year in 3Q26 {lb('F')}; our 2027 mobile DRAM bits already fall {pc(1 - Decimal(str(SG['phones']['sensitivity']['ours_mobile_2027_p10_p50_p90'][1])))} at P50, and a 10% fall moves the 2027 standard DRAM balance only from {spc(SG['phones']['sensitivity']['standard_balance_2027_p50'])} to {spc(SG['phones']['sensitivity']['standard_balance_2027_if_mobile_minus_10pct'])}, still short {lb('E')}. Watch Samsung’s and SK hynix’s 2028 bit-growth guides in late January 2027 and module spot against about ${meet:,}. Source: <code>supply/dram/out/signals_check.json</code>.</li>
 <li><b>NAND (WP49).</b> Near-term NAND is weak: Micron sees high NAND stock at Chinese consumer customers, spot prices for TLC 512Gb NAND wafers fell 20%, and Buffalo cut the prices of 30 Japan-only external SSDs by up to 60% {lb('F')}. That fits our 2027 NAND surplus of about +{pc(Decimal(str(SG['nand']['ours']['ratio_2027_p50'])) - 1)} {lb('E')}. But Micron sees industry NAND bit shipments grow in the low-to-mid-20% range a year, slower in 2027 than in 2028 {lb('F')}. Our 2028 NAND price path (a set TrendForce pace; 2028 average {hu(SG['nand']['ours']['price_avg_2028_over_avg_2027'][1], 2)} of 2027) falls more than our own clearing rule gives: {hu(SG['nand']['price_2028']['avg_2028_over_avg_2027_rule_at_our_surplus'][1], 2)} at our surplus and {hu(SG['nand']['price_2028']['avg_2028_over_avg_2027_rule_at_micron_pace'][1], 2)} at Micron’s pace {lb('E')}. Calendar 2028 NAND revenue is then {pc(Decimal(str(SG['nand']['revenue_2028_nand_vs_base']['rule_at_our_surplus'])) - 1)}{NDASH}{pc(Decimal(str(SG['nand']['revenue_2028_nand_vs_base']['rule_at_micron_pace'])) - 1)} above our base {lb('E')}. November NAND contract prices fell for the first time since late 2024, and TrendForce sees falls from 1Q27 that may deepen through 2027 {lb('F')}: that is the main bear case for this read (WP50). Supply backs the read: Samsung adds little NAND wafer capacity for 18{NDASH}24 months, and no new Korean or Japanese NAND fab makes wafers before 2029 (WP51) {lb('F')}. We flag this as upside risk and move no input until the NAND makers’ 4Q26 results (late January to February 2027). Source: <code>supply/dram/out/signals_check.json</code>.</li>
-<li><b>A chip-tool slip (WP125).</b> If the tool shortage stops every maker’s 2028 DRAM wafer adds, the 2029 base-case DRAM price falls {r1([-tch(c) for c in tsl])} on 2028, not {p1(-tch('stored'))}, and Micron’s return a year at ${hu(tsc['stored']['micron']['price'], 2)} with no rent after fiscal 2030 rises from {p1(tk0('stored'))} to {r1([tk0(c) for c in tsl])}: still below 10%, so the stance does not change {lb('E')}. Its buy level at 10% rises from ${hue(tvl('stored'))} to ${span([tvl(c) for c in tsl])}. A slip of one year is mostly a 2029 event: once the adds arrive, the 2030 price is back near our base ({span([tp30(c) for c in late], lambda x: hu(x, 3))} against {hu(tp30('stored'), 3)}) {lb('E')}. The makers’ case gives {span_pc([tmv[c]['makers_case_share_of_weighted_k0_move'] for c in tsl])} of the rise in the four-world return (from {p1(twk('stored'))} to {r1([twk(c) for c in tsl])}): it prices each year off the year before, so a lasting cut compounds there. With that case as stored, the four-world return is {r1([tmv[c]['weighted_k0_with_makers_case_as_stored'] for c in tsl])} {lb('E')}. Fiscal 2028 EPS does not move, because the 2027{NDASH}2028 prices are inputs here, so this is a low side {lb('I')}. Source: <code>supply/dram/out/tool_slip_check.json</code>.</li>
+<li><b>A chip-tool slip (WP125).</b> If the tool shortage stops every maker’s 2028 DRAM wafer adds, the 2029 base-case DRAM price falls {r1([-tch(c) for c in tsl])} on 2028, not {p1(-tch('stored'))}, and Micron’s return a year at ${hu(tsc['stored']['micron']['price'], 2)} with no rent after fiscal 2030 rises from {p1(tk0('stored'))} to {r1([tk0(c) for c in tsl])}: still below 10%, so the stance does not change {lb('E')}. Its buy level at 10% rises from ${hue(tvl('stored'))} to ${span([tvl(c) for c in tsl])}. A slip of one year is mostly a 2029 event: once the adds arrive, the 2030 price is back near our base ({span([tp30(c) for c in late], lambda x: hu(x, 3))} against {hu(tp30('stored'), 3)}) {lb('E')}. The makers’ case gives {span_pc([tmv[c]['makers_case_share_of_weighted_k0_move'] for c in tsl])} of the rise in the four-world return (from {p1(twk('stored'))} to {r1([twk(c) for c in tsl])}): it prices each year off the year before, so a lasting cut compounds there. With that case as stored, the four-world return is {r1([tmv[c]['weighted_k0_with_makers_case_as_stored'] for c in tsl])} {lb('E')}.{tw_note} Fiscal 2028 EPS does not move, because the 2027{NDASH}2028 prices are inputs here, so this is a low side {lb('I')}. Source: <code>supply/dram/out/tool_slip_check.json</code>.</li>
 <li><b>A 2028 price response to the slip (WP126).</b> If the base 2028 DRAM price responds to the smaller 2028 surplus (the signals check’s rule, at our path’s own elasticity of {hu(pe0, 3)}; we also run {hu(pel[0], 1)} and {hu(pel[1], 1)}), Micron’s fiscal 2028 EPS rises from ${e2(pst['eps']['base']['FY2028'])} to ${span([pep(c, 'FY2028') for c in pcl], e2)} and its fiscal 2029 EPS from ${e2(pst['eps']['base']['FY2029'])} to ${span([pep(c, 'FY2029') for c in pcl], e2)} {lb('E')}. The return a year at ${hu(pst['price'], 2)} with no rent after fiscal 2030 rises from {p1(pst['buyer_return']['base']['normal'])} to {r1([pk0(c, 'e0') for c in pcl])} ({r1([pmv[c]['base_k0']['wp125'] for c in pcl])} with the price as an input), still below 10%, and the buy level at 10% is ${span([pbe(c, 'e0')['value_per_share_at_10pct']['base']['normal'] for c in pcl])} {lb('E')}. {p_clear} Through the memory tax the reconciled 2028 share moves only from {p1(pbl['stored']['reconciled']['2028'])} to {r1([pbl[k]['reconciled']['2028'] for k in pbl if k != 'stored'])} across the three elasticities {lb('E')}. No position; we re-test the long if the makers’ late-January plans cut the 2028 DRAM adds and keep HBM growth {lb('I')}. Source: <code>supply/dram/out/tool_price_check.json</code>.</li>
 </ul>"""
 
@@ -4562,7 +4785,7 @@ def sec_solid():
 <p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time and then three links together, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
 {own_t}
 <p><b>Rows at on-time base rates.</b> They come from the site scripts, which run on the same draws. On all {_OC['runs']} runs of the first two tests (ours, ten seeds and twelve link settings), power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances at on-time base rates move more with the links: chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>ontime_check.md</code>).</p>
-<p><b>Credit, rent and the book at the links{RSQ} ends.</b> At the two mixes of the end-seed row we ran every line of the run order again (<code>book_links_check.md</code>).{_BL_STOP_T} The book does not change: no name changes its group at a 10% hurdle, the counts at 8{NDASH}12% and the names that hold at every hurdle stay, and no return moves by more than {hu(_BL_RET, 2)} points.{_bl_av_t()} The rent pool moves by ${hu(_BL_RENT, 1)}B or less. Power at on-time base rates moves by {hu(_BL_OCGW, 1)} GW or less; chips are the limit at on-time base rates in {_bl_oc('2027')} of runs in 2027 and {_bl_oc('2028')} in 2028 (mid case), a wider range than above, but each share stays on its side of one half. Credit moves with the spread of the gap: with outside views weighted in, idle capacity costs ${hu(_bl(_BL_C8, 'commit'))}B a year in 2028 at our links and ${hu(min(_bl(_BL_C8)))}{NDASH}{hu(max(_bl(_BL_C8)))}B at the ends (section 6), and the chance of more than 20 GW of idle chips at the end of 2028 is {pc(_bl(_BL_O8, 'commit'))}, against {pc(min(_bl(_BL_O8))).rstrip('%')}{NDASH}{pc(max(_bl(_BL_O8)))}. The January guides turn 2027 to chips at ${hu(min(_BL_T['turn_2027_central']))}{NDASH}{hu(max(_BL_T['turn_2027_central']))}B or less at the ends (${hu(CGR['turn_2027_central'])}B at our links), but 2028 to power at ${hu(min(_BL_T['turn_2028_central']))}{NDASH}{hu(max(_BL_T['turn_2028_central']))}B or more (${hu(CGR['turn_2028_central'])}B): the 2028 turn rests on the links, and with a strong chip{NDASH}power link a sum at the ample signpost (${hu(GB_AMPLE)}B) no longer turns 2028. If a weak guide also slows the power build, 2027 turns at both ends, with a strong link only in a narrow band of sums (section 9).</p>
+<p><b>Credit, rent and the book at the links{RSQ} ends.</b> At the two mixes of the end-seed row we ran every line of the run order again (<code>book_links_check.md</code>).{_BL_STOP_T}{_bl_book_lead()} no name changes its group at a 10% hurdle, the counts at 8{NDASH}12% and the names that hold at every hurdle stay, and no return moves by more than {hu(_BL_RET, 2)} points.{_bl_av_t()} The rent pool moves by ${hu(_BL_RENT, 1)}B or less. Power at on-time base rates moves by {hu(_BL_OCGW, 1)} GW or less; chips are the limit at on-time base rates in {_bl_oc('2027')} of runs in 2027 and {_bl_oc('2028')} in 2028 (mid case), a wider range than above, but each share stays on its side of one half. Credit moves with the spread of the gap: with outside views weighted in, idle capacity costs ${hu(_bl(_BL_C8, 'commit'))}B a year in 2028 at our links and ${hu(min(_bl(_BL_C8)))}{NDASH}{hu(max(_bl(_BL_C8)))}B at the ends (section 6), and the chance of more than 20 GW of idle chips at the end of 2028 is {pc(_bl(_BL_O8, 'commit'))}, against {pc(min(_bl(_BL_O8))).rstrip('%')}{NDASH}{pc(max(_bl(_BL_O8)))}. The January guides turn 2027 to chips at ${hu(min(_BL_T['turn_2027_central']))}{NDASH}{hu(max(_BL_T['turn_2027_central']))}B or less at the ends (${hu(CGR['turn_2027_central'])}B at our links), but 2028 to power at ${hu(min(_BL_T['turn_2028_central']))}{NDASH}{hu(max(_BL_T['turn_2028_central']))}B or more (${hu(CGR['turn_2028_central'])}B): the 2028 turn rests on the links, and with a strong chip{NDASH}power link a sum at the ample signpost (${hu(GB_AMPLE)}B) no longer turns 2028. If a weak guide also slows the power build, 2027 turns at both ends, with a strong link only in a narrow band of sums (section 9).</p>
 <p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. Moved together, they move the model{RSQ}s shares (the base model and its own weights) by up to {hu(_PL_SHARE, 1)} points, and the shares with outside views by {hu(_PL_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
 <div class="two">
 <div class="box">

@@ -658,7 +658,7 @@ fiscal_2029_2030["buyer_return_at_price"] = {
     "by_case": {c: {a: r(IRR[c][a], 4) for a in ("normal", "hold")} for c in CASES},
     "at_price_range": {c: {a: [r(x, 4) for x in IRR_RANGE[c][a]] for a in ("normal", "hold")} for c in CASES},
     "price": r(p_after, 2), "price_date": VP["central_date"],
-    "price_basis": "%s (WP142; the check is as of %s)" % (VP["central_text"], S["as_of"]),
+    "price_basis": "%s (%s; the check is as of %s)" % (VP["central_text"], VP.get("central_wp", "WP142"), S["as_of"]),
     "by_world": {w: {"p_world": P_WORLD[w], "case": WORLD_CASE[w], "normal": r(IRR[WORLD_CASE[w]]["normal"], 4),
                      "hold": r(IRR[WORLD_CASE[w]]["hold"], 4)} for w in WORLD_CASE},
     "worlds_weighted": {a: {k: r(v, 4) for k, v in d.items()} for a, d in IRR_W.items()},

@@ -1,7 +1,7 @@
 {
  "_about": "Hand-kept inputs for the Broadcom market check (WP73): what Broadcom's share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (the custom_asic link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
- "as_of": "2026-12-30",
- "valuation_date": "2026-12-18",
+ "as_of": "2026-12-31",
+ "valuation_date": "2026-12-30",
  "valuation": {
   "cost_of_equity": [
    0.09,
@@ -28,12 +28,12 @@
  "company": {
   "name": "Broadcom",
   "price": {
-   "central": 398.38,
-   "date": "2026-12-24",
+   "central": 393.69,
+   "date": "2026-12-30",
    "label": "F2",
-   "basis": "Close of 24 December 2026: $398.38, in a half-day session; the shares ended 2025 at $346.10 (FourWeekMBA; search text, no page opened; one site, two reports). Close of 22 December: $388.94, down 2.7% from $399.79 (FourWeekMBA, which names Yahoo Finance as its source). No close after 24 December was found on 30 December. Before WP148: the close of 18 December, $391.05 (Yahoo Finance history; Stock Analysis); 17 December $389.05, up 7.87% (Chip Dispatch).",
+   "basis": "Close of 30 December 2026: $393.69, down 1.08% on the day (a Gotrade report; MarketScreener and TipRanks list the same close; search text, no page opened). One page differs: Stock Analysis shows $392.30 with a previous close of $397.98. Before WP150: the close of 24 December, $398.38, in a half-day session (FourWeekMBA); the shares ended 2025 at $346.10. Close of 22 December: $388.94 (FourWeekMBA). Before WP148: the close of 18 December, $391.05 (Yahoo Finance history; Stock Analysis); 17 December $389.05, up 7.87% (Chip Dispatch).",
    "previous": {"central": 391.05, "date": "2026-12-18"},
-   "sources": ["px_avgo_fwmba_2026", "px_avgo_fwmba_dec22"]
+   "sources": ["px_avgo_gotrade_dec30", "px_avgo_marketscreener_dec30"]
   },
   "shares_m": {
    "value": 4930.0,
@@ -575,6 +575,20 @@
    "who": "FourWeekMBA",
    "what": "Broadcom's close of 22 December 2026 ($388.94, down 2.7% from $399.79); search text",
    "url": "https://fourweekmba.com/ai-broadcom-stock-avgo-falls-december-22/",
+   "access": "F2"
+  },
+  {
+   "id": "px_avgo_gotrade_dec30",
+   "who": "Gotrade",
+   "what": "Report on Broadcom's shares: the close of 30 December 2026 ($393.69, down 1.08%); search text",
+   "url": "https://www.heygotrade.com/en/news/broadcom-avgo-stock-news-december-31-2026/",
+   "access": "F2"
+  },
+  {
+   "id": "px_avgo_marketscreener_dec30",
+   "who": "MarketScreener",
+   "what": "Quote page for Broadcom: the close of 30 December 2026 ($393.69); search text",
+   "url": "https://www.marketscreener.com/quote/stock/BROADCOM-INC-42668543/",
    "access": "F2"
   }
  ]
