@@ -4754,6 +4754,184 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### No state order holds new large loads in PJM; the risk moves to the state sessions of 2027 (WP151; 2027-01-02)
+
+A run of the scheduled task took a due item of the work plan that had no date:
+state orders on new large loads (row 150 (c)), after PJM's auction of 22
+December cleared 16.3 GW short. The run started at 23:39 UTC on 31 December
+2026. It made 7 searches at about 23:44-23:47 UTC [F2] and read two pages:
+FERC's order of 23 March 2026 in EL26-30-000 on PJM's site [F] and Utility
+Dive's article on the Texas rule [F2]. Then the session paused. The runs of
+11:39 and 23:39 UTC on 1 January did not run; their notices arrived with the
+run of 11:39 UTC on 2 January, which finished the package. No number of the
+call, the book or the site ledger changes.
+
+**1. What the check found [F2, search text, except where marked]**
+
+- PJM: no state order that holds new large loads after the auction, and no
+  answer of PJM or of a state commission to the market monitor.
+- PJM's market monitor called on 22 December 2026 for a halt to new data-center
+  hookups that cannot be served reliably.
+- FERC denied the monitor's complaint on the same question on 23 March 2026
+  [F]: the monitor did not show that PJM breaks its tariff or a rule, and FERC
+  said that the denial is unrelated to the gravity of the issue. The order
+  lists PJM's own steps: a backstop procurement, better load forecasts and a
+  connect-and-manage framework. So a hold needs a PJM filing that FERC accepts,
+  or an order of a state [I].
+- Delaware (September 2025): no new load of 25 MW or more in one utility's area
+  until a large-load tariff is in place. No final order was found, and the site
+  ledger has no Delaware site.
+- A Goldman Sachs note, in secondary reports: about 45% of planned US capacity
+  is in states that are likely to tighten data-center rules; one report gives
+  41% (about 158.6 GW) for states whose incoming governors pledged pauses;
+  Texas alone is about a quarter. The note expects conditional, temporary
+  pauses in Texas, Georgia and Michigan, and it says that most projects with
+  permits are not touched.
+- Texas: most bills filed for the session, which ends on 31 May 2027, would
+  take effect on 1 September 2027. The rule of 18 September 2026 is softer than
+  its proposal: a flat study fee of $100,000, no fee per MW ($50,000 per MW in
+  the proposal) and 24 months of missed schedule (6 in the proposal) before a
+  customer's unused capacity is reported to ERCOT (Utility Dive's page, read).
+- Georgia: the 2026 bill that would have barred local permits until December
+  2028 did not pass; three bills are planned. Michigan: a bill for a one-year
+  moratorium above 20 MW, status unclear. New Mexico: a moratorium bill is to
+  come up.
+
+**2. Against our numbers [E]**
+
+| Where | Our stored exposure |
+|---|---|
+| PJM | Grid line 6.7 GW in 2027 and 7.5 GW in 2028; the PJM hold case cuts 5.2 GW of 2028 power: chips bind in 81% of runs (44% reconciled) |
+| Texas | 22.5% of 2027 power (6.5 GW) and 19-26% of 2028 (7.7-10.3 GW); a permit stop holds 3.9 GW of on-site nameplate: 2028 reconciled from 57% to 51%; ERCOT's pause to the end of 2028: 45%; no new Texas power in 2028: 29-37% |
+| Georgia | Inside the Southeast grid line (2.8 GW in 2027, 3.5 GW in 2028); projects that broke ground are 6,800 of the 7,800 MW that Georgia Power's committed customers draw by the winter of 2028/29 [F2]; after the model's whole 2027 Southeast number that leaves 4.0 GW |
+| Michigan | Inside MISO's grid line (3.0 GW in 2027, 4.0 GW in 2028); no state split |
+| New Mexico | One project: 800 MW of on-site nameplate in 2027 and 1,400 MW in 2028; its slip is a rung of the shock ladder (0.7 GW of 2027 power) |
+
+Reading [I]: the call does not move. Pauses that spare projects with permits do
+not reach 2027, where the room is 2.9 GW. The risk is in 2028 (room 11.9 GW)
+and later, as before. The case that moves 2028 is a stop that reaches projects
+with a permit or a grid approval, and the dated test is the Texas session. A
+Georgia pause that spares projects under construction does not cut our 2028
+number: 4.0 GW is above the model's 3.5 GW. No group of the book changes,
+because no price and no path moved.
+
+**3. A correction of our own**
+
+The closing note of WP150 said that no row would be due at the run of 23:39 UTC
+on 31 December. That was wrong: the work plan still held due items with no
+date, and row 150 (c) was the first of them. The scan looked only at items with
+a "due from" time. The status note of row 169 in `WORKPLAN.md` now lists the
+undated items.
+
+**4. Also checked**
+
+DOE's page on its proposed rule was unchanged on 31 December and on 2 January:
+the Federal Register date is still not confirmed. Utility Dive's feed showed no
+new title at either check. The closings of the two site-note issues were
+checked on 2 January [F2]: TeraWulf's Raylan notes closed on 28 December 2026
+(an 8-K, in search text), and no closing statement was found for the Delta
+Forge 1 notes. The Raylan notes enter the totals in the next package; this one
+changes no credit number.
+
+**5. In the doc and the repo**
+
+- `supply/screen/inputs/screen_inputs.json`: the new hand-kept block
+  `state_orders` (facts, dates, labels and sources).
+  `supply/screen/build_screen.py` does not read it, so
+  `supply/screen/out/screen.json` and the shock ladder do not change.
+- `docgen/gen_summary_report.py`: `wp151_items()` gives two bullets in the
+  section on local moratoriums, and two tracker cells gain a status. Every
+  number is read from the stored files. Asserts guard the sentences that depend
+  on a state of the data: no state hold on record, no Delaware site in the
+  ledger, the Georgia cover, one New Mexico project and the tracker's session
+  row.
+- `catalog/registry.json`: the line of `moratoria_and_minerals_screen` (as_of
+  2026-12-31; record, source, feeds, gap).
+- Doc: main tab (a signposts table, one sentence in the third risk, change log
+  150, the sources list); supply tab (a dated block in the section on local
+  moratoriums); database tab (the screen's row, its gap note and a dated
+  paragraph).
+
+**6. Limits [I]**
+
+All of it is search text except FERC's order and the Texas rule. The Goldman
+Sachs note was not read, and its date is not confirmed. No docket and no bill
+was read. The site ledger has no state line for Georgia or Michigan, and a
+pause in the three states at once is not a case in the shock ladder. No session
+date other than Texas's is stored; the Texas dates are those that the doc's
+signpost table already gave.
+
+**7. Checks**
+
+- The catalog chain: 73 assets, 431 files, 58 ledger rows, 0 problems. The
+  report: 90 pages, no console errors, no overflow at phone width.
+- The texts of the package in the three tabs equal the texts that the build
+  script composed from the stored files (a content compare on fresh exports).
+- Scans on the exports: the call table (bad 0); the doc against the report (bad
+  0; the same 23 sentences in the doc's own wording as before); the database
+  tab against its generator (the 19 known rows, no other difference); the rent
+  tab (identical); the totals (ok 39, rounding 24, explained 38, not a sum 27,
+  by hand 0); the charts (69 read, 0 with values not in their sources); the
+  book charts (0 differences); the share-move scan against bee7ad0 (no stored
+  value moved); the edge scan (233 candidate lines, as before); the chart edge
+  scan (0 findings).
+- The doc-against-report tool used fixed line numbers of the report; the two
+  new bullets moved the plant-owner table by two lines. The tool now finds the
+  table by its header (a scratch tool, not in the repo).
+- The past-date scan (146 candidates at 2027-01-02) shows one line to confirm:
+  "NERC files them with FERC by 31 December 2026" (main signposts table and the
+  supply tab's screen row). It is a new open item.
+- A key scan of the four scripts that read the screen's inputs (the screen, the
+  shock ladder and the two reconciliation runs): none reads the new block or
+  the file's date line, so their outputs stand without a run.
+- No full rebuild check: only the report generator changed among the run-block
+  scripts. The weekly checks are due from 2027-01-06 12:00 UTC, one at a time.
+
+**8. Open**
+
+- Due now: the fold-in of the Raylan notes into the debt map (22 to 23
+  instruments), the next package; the Delta Forge 1 closing, once a day; NERC's
+  filing of its computational-load standards with FERC (due by 31 December
+  2026), to confirm; NRG's Texas plant (row 168 (f)); DOE's Federal Register
+  date (row 154).
+- No date: a state split of the Southeast and MISO grid lines, and a pause in
+  Texas, Georgia and Michigan as a case in the shock ladder; the Goldman Sachs
+  note's date and its split by state; Delaware's docket 25-0826; an answer of
+  PJM or of a state to the market monitor; New Mexico's bill against the one
+  project there.
+- Dated: the Texas session to 31 May 2027.
+
+**9. Files**
+
+- Changed: `supply/screen/inputs/screen_inputs.json`,
+  `docgen/gen_summary_report.py`, `catalog/registry.json`,
+  `catalog/out/CATALOG.md`, `catalog/out/catalog.json`,
+  `report/ai_power_vs_chips_summary.html` and `.pdf`,
+  `rebuild/out/edge_scan.json` and `.md`, `README.md`, `WORKPLAN.md`.
+- Downloads (not in the repo): `data/wp151_state_orders/` (FERC's order as PDF
+  and text, Utility Dive's article and feed, DOE's page on two days).
+
+Sources (pages read):
+- https://www.pjm.com/-/media/DotCom/documents/ferc/orders/2026/20260323-el26-30-000.pdf
+- https://www.utilitydive.com/news/texas-puc-adopts-data-center-interconnection-rules/830899/
+
+Sources (search text, no page opened):
+- https://news.bloomberglaw.com/esg/biggest-us-grid-watchdog-calls-for-halt-to-data-center-hookups
+- https://www.energyconnects.com/news/utilities/2026/december/biggest-us-grid-watchdog-calls-for-halt-to-data-center-hookups/
+- https://oilprice.com/Latest-Energy-News/World-News/PJM-Watchdog-Wants-Data-Center-Hookups-Stopped-Immediately.html
+- https://news.delaware.gov/2025/10/14/delaware-psc-opens-docket-for-large-load-tariff-pauses-interconnections/
+- https://technical.ly/civics/delaware-large-load-tariff-data-center-costs/
+- https://investinglive.com/stocks/goldman-sachs-45-of-planned-us-data-centre-capacity-faces-state-pauses-but-likely-short-lived/
+- https://fourweekmba.com/ai-data-center-limits-lead-40-of-41-votes-goldman-flags-45/
+- https://marketpool.org/story/itm_sj18u5
+- https://longbridge.com/en/news/309269255
+- https://www.govtech.com/artificial-intelligence/texas-lawmakers-will-scrutinize-data-center-permitting-costs
+- https://www.dailysignal.com/2026/12/26/georgia-lawmakers-weigh-data-center-rules-2027/
+- https://www.ncsl.org/news/details/why-states-are-considering-temporary-bans-on-new-data-centers
+- https://www.kob.com/news/proposed-moratorium-on-data-centers-to-come-up-in-2027-legislative-session/
+- https://www.quorum.us/policy-pulse/quorum-tracked-486-data-center-measures-in-2025-2026-only-42-became-law/
+
+
 ### All ten prices of the book are closes of 30 December: two names clear, three clear only if the rent lasts and five miss; Siemens Energy leaves the names that clear (WP150; 2026-12-31)
 
 A run of the scheduled task took the two rows of the work plan that were due:
