@@ -89,6 +89,7 @@ NUMW = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seve
 GS = J("supply/gas/out/gas_balance.json")          # gas burned for US AI power against EIA and outside views (WP32)
 SC = J("supply/screen/out/screen.json")             # local moratoriums on the model's draws, China's mineral deadlines, screen (WP33)
 SK = J("supply/screen/out/shocks.json")             # shock ladder: named power shocks alone and together against the room (WP34)
+SO = J("supply/screen/inputs/screen_inputs.json")["state_orders"]   # state orders on new large loads and the 2027 sessions: hand-kept facts (WP151)
 assert "backtest" in _BRC, "run sites/ontime_backtest.py, then sites/arrival_rates.py and sites/site_ledger.py, before this report"
 _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
@@ -4117,6 +4118,56 @@ def wp32_block():
 <p class="note">Source: <code>supply/standby/build_standby.py</code> and <code>supply/gas/build_gas.py</code> (40,000 draws each) on maker disclosures, EIA{RSQ}s Short-Term Energy Outlook of December 2026 and the model outputs. The PJM rule: <code>supply/standby/pjm_backup_check.py</code> on the same draws, with DOE{RSQ}s orders and PJM{RSQ}s emergency procedure (WP43), PJM{RSQ}s FERC filings of 16 November 2026 and the permit rules (WP44). In the doc: the supply tab{RSQ}s section {LDQ}Standby generators and gas for AI power (WP32){RDQ}; the makers{RSQ} rent: <code>supply/rent/build_rent.py</code> (memo row) and the rent tab{RSQ}s section {LDQ}Generator-set makers, outside the pool (WP36){RDQ}.</p>"""
 
 
+def wp151_items():
+    """State orders on new large loads and the state sessions of 2027 (WP151, work-plan row 150 (c)): two bullets of the
+    moratorium section. Facts come from the block state_orders of the screen inputs; our own exposure comes from the site
+    ledger and the stored Texas cases. Every sentence that depends on a state of the data is guarded by an assert."""
+    pj, gs, ss = SO["pjm_states"], SO["goldman"], SO["sessions_2027"]
+    assert pj["hold_on_record_after_the_auction"] is False, "a state hold is on record: write the sentence for that state"
+    assert pj["monitor_call"]["date"] == R30["date"], "the monitor's call is no longer of the auction's day: check the sentence"
+    de = pj["delaware"]
+    assert de["status"].startswith("no final order found"), "Delaware's docket has an order: write the sentence for that state"
+    _led = json.dumps([EV27["onsite_rows"], EV28["onsite_rows"], SL["lines"]])
+    assert "Delaware" not in _led and '"DE"' not in _led, "the ledger has a Delaware row: the sentence is wrong"
+    a = (f"<li><b>State orders in PJM (check of {iso_long(SO['as_of'])}).</b> Our searches found no state order that holds new large loads "
+         f"after PJM{RSQ}s auction cleared {hu(R30['short_gw'], 1)} GW short {lb('Fs')}. PJM{RSQ}s market monitor called on {iso_long(pj['monitor_call']['date'])} "
+         f"for a halt to new data-center hookups that cannot be served reliably {lb('Fs')}. The call has no force alone: FERC denied the monitor{RSQ}s "
+         f"complaint on the same question on {iso_long(pj['ferc_order']['date'])}, because it did not show that PJM breaks its tariff or a rule, and "
+         f"FERC said that the denial is unrelated to the gravity of the issue {lb('F')}. So a hold needs a PJM filing that FERC accepts, or an order "
+         f"of a state {lb('I')}. The one state pause that the searches found in PJM is Delaware{RSQ}s of {MONTHS[int(de['order_date'][5:7]) - 1]} "
+         f"{de['order_date'][:4]}: no new load of {de['threshold_mw']} MW or more in one utility{RSQ}s area until a large-load tariff is in place, and no "
+         f"final order was found {lb('Fs')}; the site ledger has no Delaware site.</li>")
+    tx = ss["texas"]
+    assert gs["states_named"] == ["Texas", "Georgia", "Michigan"] and gs["texas_share_text"] == "about a quarter"
+    assert any(r[0] == iso_long(tx["session"]["to"]) and r[1].startswith("Texas legislative session ends") for r in CATALYSTS), "the tracker's session row moved"
+    serc = EV28["grid_by_region"]["SERC"]
+    m = re.search(r"quarterly large-load report of (\d{4}-\d{2}-\d{2}) expects its committed customers to draw ([\d,]+) MW by the winter of 2028/29; "
+                  r"projects that broke ground are ([\d,]+) MW of it", serc["note"])
+    assert m and serc["note"].startswith("Georgia Power's quarterly large-load report"), "the Southeast note of the site ledger changed: read it again"
+    ga_all, ga_built = int(m.group(2).replace(",", "")), int(m.group(3).replace(",", ""))
+    ga_left = Decimal(ga_built) / 1000 - Decimal(str(serc["model_2027_gw"]))      # after the model's whole 2027 Southeast number (the ledger's bridge)
+    assert ga_built < ga_all and ga_left > Decimal(str(serc["model_gw"][1])), "the Georgia sentence says 'above the model's 2028 number'"
+    nm = {y: [r for r in ev["onsite_rows"] if r.get("state") == "NM"] for y, ev in (("2027", EV27), ("2028", EV28))}
+    assert all(len(v) == 1 and "Jupiter" in v[0]["project"] for v in nm.values()), "the New Mexico rows are no longer one project"
+    assert any(c["id"] == "jupiter" for c in SK["cases"]), "the shock ladder has no rung for that project's slip"
+    b = (f"<li><b>State sessions in 2027: Texas, Georgia and Michigan.</b> Secondary reports of a Goldman Sachs note put about "
+         f"{pc(gs['share_likely_to_tighten'])} of planned US capacity in states that are likely to tighten data-center rules, with Texas alone "
+         f"{gs['texas_share_text']}; the note expects temporary pauses in {gs['states_named'][0]}, {gs['states_named'][1]} and {gs['states_named'][2]} "
+         f"that leave most projects with permits alone {lb('Fs')}. That is close to our Texas weight, {pcr(_TX8['share'], _TX8['share_high'])} of the "
+         f"2028 number (SemiAnalysis: about {pc(_TX8['semianalysis_share'])}), and it puts the risk on projects that file now for 2028 and later {lb('I')}. "
+         f"Texas: most bills filed for the session, which ends on {iso_long(tx['session']['to'])}, would take effect on {iso_long(tx['most_bills_effective'])} "
+         f"{lb('Fs')}; the stored cases bound a stop there: a permit stop takes the reconciled chance that chips are the limit in 2028 from "
+         f"{pce(_txr('base'))} to {pce(_txr('texas_permit_stop'))}, and no new Texas power in 2028 takes it to "
+         f"{pcr(_txr('no_new_texas_power_pro_rata'), _txr('no_new_texas_power_texas_sites'))} {lb('E')}. Georgia: projects that broke ground are "
+         f"{ga_built:,} MW of the {ga_all:,} MW that Georgia Power{RSQ}s committed customers draw by the winter of 2028/29 (its report of {iso_long(m.group(1))}) "
+         f"{lb('Fs')}; after the model{RSQ}s whole 2027 Southeast number ({hu(serc['model_2027_gw'], 1)} GW) that leaves {hu(ga_left, 1)} GW, above the "
+         f"model{RSQ}s {hu(serc['model_gw'][1], 1)} GW for 2028, so a pause that spares projects under construction does not cut our 2028 number {lb('I')}. "
+         f"Michigan has no state line in the ledger, and a pause in all three states at once is not yet a case in the shock ladder (open). "
+         f"New Mexico{RSQ}s session takes up a moratorium bill {lb('Fs')}; our New Mexico rows are one project, {nm['2027'][0]['nameplate_2027_mw']:,} MW of "
+         f"on-site nameplate in 2027 and {nm['2028'][0]['nameplate_2028_mw']:,} MW in 2028, and its slip is already a rung of the ladder {lb('E')}.</li>")
+    return a + "\n" + b
+
+
 def wp33_block():
     """Local moratoriums on the model's draws, China's mineral deadlines and four more links (WP33)."""
     M = SC["moratoria"]; cs = {c["id"]: c for c in M["cases"]}
@@ -4131,6 +4182,7 @@ def wp33_block():
 <ul>
 <li><b>On the model{RSQ}s draws.</b> If all of the count was due in 2027, 2027 power is {hu(s['2027']['total_on'][1], 1)} GW and chips bind in {pc(s['2027']['base_p'])} of runs (was {pc(b['2027']['base_p'])}), {pc(s['2027']['reconciled'])} reconciled (was {pc(b['2027']['reconciled'])}). With the Jupiter slip as well, 2027 power is {hu(j['2027']['total_on'][1], 1)} GW, just above the break-even of {hu(M['bars_gw']['2027']['simple'], 1)} GW {lb('E')}.</li>
 <li><b>Rystad{RSQ}s long case.</b> If moratoriums run into 2028 (about 12 GW delayed), 2028 power is {hu(ry['2028']['total_on'][1], 1)} GW and chips bind in {pc(ry['2028']['base_p'])} of runs (was {pc(b['2028']['base_p'])}), {pc(ry['2028']['reconciled'])} reconciled. 2027 falls to {pc(ry['2027']['base_p'])}, because chips shipped late in 2027 go live on power switched on early in 2028 {lb('E')}.</li>
+{wp151_items()}
 <li><b>China{RSQ}s mineral deadlines.</b> The suspension of the October 2025 rare-earth controls ends on 10 January 2027, and that of the ban on US-bound gallium, germanium and antimony on 27 January 2027 {lb('Fs')}. In November the first US-bound gallium since June 2023 shipped: 505 kg, about 2% of the gallium metal the US imported in 2025 {lb('Fs')}. So licenses can flow, but so far at a small volume {lb('I')}. Yttrium, the base of turbine-blade coatings, is short now. A lapse hits cooling gear, optics, GaN power parts and turbine coatings, mostly for 2028{NDASH}2030 {lb('I')}.</li>
 <li><b>Five more links screened.</b> HBM TC bonders (no shortage found), 800 V DC power gear (Kyber racks slipped to 2028), PCB and laminate (tight until H2 2027), InP lasers (short now; a Chinese substrate maker adds 240,000 wafers a year from 1Q27 and plans 750,000) and high-capacitance MLCCs for AI servers (short in 1Q27{NDASH}2Q27, and Murata sees no new capacity before 2028; Murata, Samsung Electro-Mechanics and Yageo earn the rent; WP50{NDASH}WP51) do not change the 2027 power number {lb('I')}.</li>
 <li><b>Chip tools and the US export package (WP122).</b> Short parts for chip tools, mass flow controllers above all, can slip tool deliveries from January 2027, and ASML says its planned capacity falls short of orders in 2027 and 2028 {lb('F')}. 2027 memory output comes mostly from tools already in, so the risk falls on the 2028 memory adds: {pcr(1 - w28[2], 1 - w28[0])} of 2028 DRAM wafer growth needs tools installed during 2028, and with no 2028 adds standard DRAM is short in {pc(D['sufficiency']['if_no_2028_adds']['p_short'])} of 2028 draws (against {pc(D['sufficiency']['p_short']['2028'])}) {lb('E')}. At 12-high stacks, 2028 HBM still covers {hu(HBB['check_2028']['gw_cap_if_12hi_kept_p10_p50_p90'][1])} GW of chips at the P50, above every global chip path of the reconciliation, and with no 2028 adds the memory model keeps HBM’s wafers and cuts standard DRAM {lb('E')}. So the shortage keeps memory tight for longer, and it cuts the AI GW only if a slip also hits HBM’s own steps, such as TSV etch and stacking {lb('I')}. If it does, and HBM gets no new wafers in 2028, the count falls to {hu(HSC['cases']['no_wafers']['gw_cap_12hi_p10_p50_p90'][1], 1)} GW at the P50 (WP123): still above our 2028 path in {pc(1 - HSC['cases']['no_wafers']['p_cap_below_path']['ours'], 1)} of draws, but below the money {TIMES}1.3 and at-capacity paths in {pc(HSC['cases']['no_wafers']['p_cap_below_path']['money_x1_3'], 1)} and {pc(HSC['cases']['no_wafers']['p_cap_below_path']['at_capacity'], 1)}, which can only move 2028 further toward chips {lb('E')}. In the model{RSQ}s own draws that move is small: the reconciled 2028 share goes from {pc(HGR['model_as_stored']['blends']['reconciled']['2028'], 1)} to {pc(HGR['cases']['no_wafers']['rules']['12hi']['blends']['reconciled']['2028'], 1)}, against a bound of {pc(HGR['wp123_bounds_2028']['reconciled'], 1)} (WP124) {lb('E')}. Through the memory balance the same slip lifts the 2029 DRAM price but leaves Micron below 10% a year on our base path (WP125) {lb('E')}. The Senate passed the export-control package on 20 December and the House on 21 December (331–0). It now goes to the president, and it lapses if it is still unsigned when this Congress ends on 3 January. Our path has no China sales of US AI chips, so the law would not move the call. It makes our China case less likely: if China bought US chips again, chips would be the limit in {pc(cn['p_chips_bind_2027'])} and {pc(cn['p_chips_bind_2028'])} of base runs (against {pc(A['call']['2027']['p_chips_bind_base'])} and {pc(A['call']['2028']['p_chips_bind_base'])}) {lb('E')}. ASML (about 20% of its 2026 sales from China) and Nvidia{RSQ}s China upside carry the risk {lb('F')}.</li>
@@ -4922,7 +4974,7 @@ CATALYSTS = [
     ("21 Dec 2026 (passed), then by 3 Jan 2027", "House vote on the US chip export-control package (AI Overwatch, Chip Security and MATCH Acts): passed 331–0, after the Senate on 20 December. It now goes to the president",
      "A signature, a veto or no action: the bill lapses if it is still unsigned when this Congress ends on 3 January. The package bars Blackwell-class chips to China for at least 18 months, caps H200-class sales to China at 50% of US volume, asks for location checks on chips shipped abroad, and curbs chip-tool sales and servicing in China",
      "No change to the call: our path has no China sales of US AI chips. The law would make our China case (chips the limit in " + pc(_CN["p_chips_bind_2027"]) + " and " + pc(_CN["p_chips_bind_2028"]) + " of base runs) less likely. ASML (about 20% of its 2026 sales from China) and Nvidia’s China upside carry the risk; fewer China tool orders can free slots for memory fabs elsewhere"),
-    ("22 Dec 2026 (at the cap)", "PJM 2029/30 capacity auction: cleared at $" + hu(R30["price"], 2) + "/MW-day, " + hu(R30["short_gw"], 1) + " GW short, " + hu(R30["new_gen_gw"], 1) + " GW of new and uprated plants", "FERC’s order on PJM’s backstop procurement (PJM proposes it for March 2027); PJM’s non-firm service for new large loads; state orders that hold new load",
+    ("22 Dec 2026 (at the cap)", "PJM 2029/30 capacity auction: cleared at $" + hu(R30["price"], 2) + "/MW-day, " + hu(R30["short_gw"], 1) + " GW short, " + hu(R30["new_gen_gw"], 1) + " GW of new and uprated plants", "FERC’s order on PJM’s backstop procurement (PJM proposes it for March 2027); PJM’s non-firm service for new large loads; state orders that hold new load (none found at the check of " + iso_long(SO["as_of"])[:-5] + "; PJM’s market monitor asked for a halt on " + iso_long(SO["pjm_states"]["monitor_call"]["date"])[:-5] + ")",
      "A state or PJM hold on new load: we run the matching hold case (WP46). A filing to extend the collar past May 2030: k moves toward 0 for the plant owners (section 4). PJM’s detailed report (read on 28 December): the shortfall is " + hu(IP["display"]["wp144"]["shortfall"]["counting_the_plans_gw"]["2029/30"], 1) + " GW when the capacity that utilities hold above their obligation is counted, and one seven-year contract prices capacity after the collar at about $" + hu(IP["display"]["wp144"]["agreement"]["price"], 0) + "/MW-day"),
     ("23 Dec 2026 (in), then monthly", "EIA-860M (November list in; the December list on 26 Jan 2027); DOE's rule under EO 14421 (proposed on 23 Dec: a case-by-case review, no ban of an equipment class; comments to about 27 Feb 2027)",
      "On-site plants that switch on each month. Firm MW for the shared grid due by October 2027 and by October 2028: " + hu(_E86M["H1"]["november_list"]["shared_mw"] / 1000, 1) + " GW and " + hu(_E86M["H2"]["november_list"]["shared_mw"] / 1000, 1) + " GW on the November list (" + hu(_EPU["H1"]["firm_listed_mw"] / 1000, 1) + " and " + hu(_EPU["H2"]["firm_listed_mw"] / 1000, 1) + " on the October list), " + pc(_E86M["H1"]["november_list"]["share_building"]) + " and " + pc(_E86M["H2"]["november_list"]["share_building"]) + " under construction, almost none in PJM (WP87, WP135)",
@@ -4970,7 +5022,7 @@ CATALYSTS = [
     ("May 2027 (est.)", "ERCOT’s report on capacity, demand and reserves (CDR), the first since December 2025, on a load forecast built from the Batch Zero list",
      "The 2027 summer margin on the new forecast. On ERCOT’s November 2026 resource list our rebuild gives " + pc(_egm("2027", "ercot_dec2025_forecast"), 1) + " at ERCOT’s December 2025 load forecast and " + pc(_egm("2027", "actuals_path_p50"), 1) + " on actual 2026 load plus our path (net-peak hour)",
      "10% or more for 2027 and above zero for 2028: generation does not hold back Texas approvals. Below zero for 2027: ERCOT can lean on SB6 curtailment, and on-site power becomes the main Texas path (WP85)"),
-    ("31 May 2027", "Texas legislative session ends", "Rules for large loads and on-site gas; any stop on new data-center power", "Decides whether Texas on-site projects are financeable, and whether a stop reaches 2028 power (Texas is " + pcr(_TX8["share"], _TX8["share_high"]) + " of it)"),
+    ("31 May 2027", "Texas legislative session ends", "Rules for large loads and on-site gas; any stop on new data-center power; most bills filed so far would take effect on " + iso_long(SO["sessions_2027"]["texas"]["most_bills_effective"]), "Decides whether Texas on-site projects are financeable, and whether a stop reaches 2028 power (Texas is " + pcr(_TX8["share"], _TX8["share_high"]) + " of it)"),
     ("2H 2027", "The 2028 HBM talks", "Volume and price for 2028", "A cut says that buyers hold stock from the 2027 contracts"),
     ("End of 2027", "On-site power in operation or under construction (Cleanview; EIA-860M)", "About 38 GW or more supports our on-site line; less than about 30 GW does not. The count was " + hu(_CV, 1) + " GW in October 2026", "On-site power is the largest part of our gap to the outside views on power"),
 ]

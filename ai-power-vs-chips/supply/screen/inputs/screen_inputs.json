@@ -1,6 +1,6 @@
 {
-  "_about": "Hand-kept inputs of the WP33 screen (2026-12-18): local moratoriums against the 2027-2028 power number, China's mineral-control deadlines of January 2027 and the links they touch, and four more candidate links (HBM bonders, 800 V DC power gear, PCB and laminate, InP lasers). Edit the text; do not re-dump. Labels: [F] fact from a page read, [F, secondary] fact from search text, [E] estimate, [I] inference, [S] speculation.",
-  "as_of": "2026-12-23",
+  "_about": "Hand-kept inputs of the WP33 screen (2026-12-18): local moratoriums against the 2027-2028 power number, China's mineral-control deadlines of January 2027 and the links they touch, and four more candidate links (HBM bonders, 800 V DC power gear, PCB and laminate, InP lasers). WP151 (2026-12-31) added the block state_orders: state orders on new large loads and the state sessions of 2027, read by the report generator only. Edit the text; do not re-dump. Labels: [F] fact from a page read, [F, secondary] fact from search text, [E] estimate, [I] inference, [S] speculation.",
+  "as_of": "2026-12-31",
   "_sources": {
     "tf_fiber": "TrendForce press release, 2026-10-19 (page opened [F]): world fiber demand 577M fiber-km in 2026, data-center construction 18-20% of it and 30-35% in 2027; shortfall 180M fiber-km; capacity use 92%; inventory one month (four in 2024); some leaders booked into 1Q27; preform lines take 18-24 months; spot 2.8-5x 2025; Verizon-Corning 129M fiber-km for 2027-2032. Tom's Hardware, 2026-05-16 (page opened [F]): lead times 20 weeks for large buyers and up to a year for small ones; Corning's new plants online 2027 or later. Analysis: supply/optics/out/fiber_check.json. https://www.trendforce.com/presscenter/news/20261019-13275.html ; https://www.tomshardware.com/tech-industry/ai-data-centers-are-consuming-fiber-optic-cable-faster-than-suppliers-can-make-it",
     "tf_eml": "TrendForce press release, 2026-12-16 (page opened [F]): EML and CW-DFB laser chip demand 876M and 4.071B units by 2031 (CAGR 42% and 77% from 2025); only a handful of makers, including Lumentum, Broadcom, Source Photonics and Mitsubishi Electric, can supply EMLs; Nvidia, Google and Meta are securing upstream laser capacity; Lumentum is expanding 200G-per-lane EML capacity; Broadcom plans more EML, CW-DFB and VCSEL capacity over the next two years; Source Photonics targets more than 15M EML units a month by 2027; Mitsubishi Electric plans to triple EML capacity by FY2030 against FY2026; it also flags policy risk: after the US midterms (Democrats took both chambers) data centers became an election issue, and several state and local governments have proposed or adopted measures to pause or restrict data centers. https://www.trendforce.com/presscenter/news/20261216-13355.html",
@@ -83,6 +83,142 @@
       {"id": "sa_and_jupiter_2027", "name": "SemiAnalysis count and the Jupiter slip, 2027", "cut": {"2027": ["sa", "jupiter"], "2028": ["jupiter"]}, "label": "[E]", "basis": "The case above plus Project Jupiter's fuel-cell load slipping to 2029 for want of gas pipe (WP32), so 2028 loses its Jupiter load too. Jupiter's load is cut from the grid line: one load number, a simplification"},
       {"id": "rystad_into_2028", "name": "Rystad: moratoriums run into 2028", "cut": {"2027": ["rystad"], "2028": ["rystad"]}, "label": "[E]", "basis": "Rystad's own numbers: 2-3 GW delayed in 2027 and about 12 GW in 2028 if moratoriums run into 2028. Moratoriums freeze new applications, so their weight falls on projects that file in 2026-2027 and switch on in 2028 (294 local moratoriums from January to July 2026 per CRA; opposition groups doubled per Data Center Watch)"}
     ]
+  },
+  "state_orders": {
+   "_about": "WP151 (2026-12-31), work-plan row 150 (c): state orders that hold or put conditions on new large loads, and the state sessions of 2027, after PJM's auction of 22 December 2026 cleared short. Facts, dates and sources only: the cuts stay in the cases above and in the shock ladder, and our own exposure is read from sites/out/site_ledger.json. The report generator reads this block as it is; build_screen.py does not read it, so supply/screen/out/screen.json does not change. Labels: [F] a primary document read on its publisher's page; [F, secondary] a secondary report read on its own page, or search text, as each item says. No page of the Goldman Sachs note, of the Delaware commission or of a bill was opened.",
+   "as_of": "2026-12-31",
+   "check": {
+    "when_utc": "2026-12-31, about 23:44 to 23:50",
+    "searches": 7,
+    "pages_read": [
+     "FERC's order of 23 March 2026 in EL26-30-000, on PJM's site",
+     "Utility Dive's article of 21 September 2026 on the Texas rule",
+     "Utility Dive's news feed (no new item on a state order since 24 December)"
+    ]
+   },
+   "pjm_states": {
+    "hold_on_record_after_the_auction": false,
+    "label": "F, secondary",
+    "text": "Two search batches on 31 December 2026 found no order of a PJM state that holds new large loads after the auction of 22 December 2026, and no answer of PJM or of a state commission to the market monitor's call.",
+    "monitor_call": {
+     "date": "2026-12-22",
+     "label": "F, secondary",
+     "text": "PJM's independent market monitor called for a halt to connecting large data centers when there is no capacity to serve them reliably (Bloomberg, as carried by Bloomberg Law and Energy Connects; Oilprice). Search text; no page opened.",
+     "sources": [
+      "https://news.bloomberglaw.com/esg/biggest-us-grid-watchdog-calls-for-halt-to-data-center-hookups",
+      "https://www.energyconnects.com/news/utilities/2026/december/biggest-us-grid-watchdog-calls-for-halt-to-data-center-hookups/",
+      "https://oilprice.com/Latest-Energy-News/World-News/PJM-Watchdog-Wants-Data-Center-Hookups-Stopped-Immediately.html"
+     ]
+    },
+    "ferc_order": {
+     "date": "2026-03-23",
+     "complaint_date": "2025-11-25",
+     "docket": "EL26-30-000",
+     "label": "F",
+     "text": "FERC denied the market monitor's complaint, which asked it to find that PJM may add large new data-center loads only when they can be served reliably (transmission and capacity) and to order tariff language that says so. The denial is on procedure: the complaint named no tariff provision, law or rule that PJM broke. The order says that the rejection is unrelated to the gravity of the issues, and it lists PJM's own steps: a backstop procurement, better load forecasts and a connect-and-manage framework. Read on PJM's site (plain download).",
+     "sources": [
+      "https://www.pjm.com/-/media/DotCom/documents/ferc/orders/2026/20260323-el26-30-000.pdf"
+     ]
+    },
+    "delaware": {
+     "threshold_mw": 25,
+     "order_date": "2025-09-03",
+     "release_date": "2025-10-14",
+     "docket": "25-0826",
+     "utility": "Delmarva Power",
+     "label": "F, secondary",
+     "status": "no final order found: the pause appears to stand (not confirmed)",
+     "text": "The Delaware commission opened a docket for a large-load tariff and paused the hookup of new large loads in the utility's area: the tariff must be in place before any new customer of 25 MW or more is connected (order 10816; the commission's release of 14 October 2025). The utility filed its tariff on 19 December 2025; a workshop was set for 17 February 2026; in March 2026 the case was at the comment stage. Search text; no page opened.",
+     "sources": [
+      "https://news.delaware.gov/2025/10/14/delaware-psc-opens-docket-for-large-load-tariff-pauses-interconnections/",
+      "https://depsc.delaware.gov/wp-content/uploads/sites/54/2025/09/Regular-Item-5d-Docket-25-0826-Order-10816-09-03-2025.pdf",
+      "https://technical.ly/civics/delaware-large-load-tariff-data-center-costs/"
+     ]
+    }
+   },
+   "texas_rule": {
+    "adopted": "2026-09-18",
+    "article_date": "2026-09-21",
+    "label": "F, secondary",
+    "study_fee_usd": 100000,
+    "dropped_fee_usd_per_mw": 50000,
+    "lapse_months": 24,
+    "lapse_months_proposed": 6,
+    "queue_gw": 474,
+    "queue_share_data_centers": 0.9,
+    "text": "The Texas commission adopted large-load interconnection standards that are softer than its proposal of March 2026: no non-refundable fee (the proposal had $50,000 per MW of contracted peak demand), a flat study fee of $100,000, and 24 months (6 in the proposal) of missed schedule before the utility reports a customer's unused capacity to ERCOT. The financial security goes to amounts owed and the balance goes back to the customer. The rule came during the pause on new data-center hookups while the state audited ERCOT's queue of 474 GW, about 90% of it data centers. Read on Utility Dive's page.",
+    "sources": [
+     "https://www.utilitydive.com/news/texas-puc-adopts-data-center-interconnection-rules/830899/"
+    ]
+   },
+   "goldman": {
+    "label": "F, secondary",
+    "note_date": "not in the search text (coverage after the elections of November 2026)",
+    "share_likely_to_tighten": 0.45,
+    "share_pledged_pause": 0.41,
+    "gw_pledged_pause": 158.6,
+    "states_named": [
+     "Texas",
+     "Georgia",
+     "Michigan"
+    ],
+    "texas_share_text": "about a quarter",
+    "text": "Secondary reports of a Goldman Sachs note: states that are likely to tighten data-center rules hold about 45% of planned US capacity. One report gives 41% (about 158.6 GW) for states whose incoming governors pledged pauses, and another gives more than a third. The note expects conditional, temporary pauses in Texas, Georgia and Michigan while lawmakers set rules on power, water and tax breaks; Texas alone is about a quarter of planned capacity; most projects that already have permits are not touched, and the projects at risk are mainly those not yet under construction. One title puts the Texas decision at the end of May 2027. One report names Ohio and not Michigan among the states with a divided legislature. Search text; no page opened.",
+    "sources": [
+     "https://investinglive.com/stocks/goldman-sachs-45-of-planned-us-data-centre-capacity-faces-state-pauses-but-likely-short-lived/",
+     "https://fourweekmba.com/ai-data-center-limits-lead-40-of-41-votes-goldman-flags-45/",
+     "https://marketpool.org/story/itm_sj18u5",
+     "https://longbridge.com/en/news/309269255",
+     "https://finance.biggo.com/news/1ba6aa41-d75e-4228-96ee-89dad8e5f61f"
+    ]
+   },
+   "sessions_2027": {
+    "label": "F, secondary",
+    "texas": {
+     "session": {"from": "2027-01-12", "to": "2027-05-31", "basis": "The dates that the doc's signpost table already gives for the Texas session (main tab, row 'Texas: legislative session and new governor'); not re-checked at this run."},
+     "most_bills_effective": "2027-09-01",
+     "could_take_effect_at_once": [
+      "SB 33",
+      "SB 296"
+     ],
+     "text": "Bills filed ahead of the 2027 session cover how data centers are approved, grid connections and water use. Most would take effect on 1 September 2027; SB 33 and SB 296 could take effect at once with the required votes. Search text.",
+     "sources": [
+      "https://www.govtech.com/artificial-intelligence/texas-lawmakers-will-scrutinize-data-center-permitting-costs"
+     ]
+    },
+    "georgia": {
+     "text": "HB 1059, which would have barred local permits for data centers until December 2028, did not pass in 2026. Three data-center bills are planned for the 2027 session, and the governor-elect's campaign pledge to pause new construction shapes the debate. Search text.",
+     "sources": [
+      "https://www.dailysignal.com/2026/12/26/georgia-lawmakers-weigh-data-center-rules-2027/"
+     ]
+    },
+    "michigan": {
+     "text": "HB 5594 and HB 5595 would set a one-year moratorium on data centers above 20 MW; their status is not clear in the search text, and another source says that the leading bills in Michigan and Pennsylvania are about local zoning. Search text.",
+     "sources": [
+      "https://www.ncsl.org/news/details/why-states-are-considering-temporary-bans-on-new-data-centers"
+     ]
+    },
+    "new_mexico": {
+     "text": "A proposed moratorium on data centers is to come up in the 2027 session. Search text (a title).",
+     "sources": [
+      "https://www.kob.com/news/proposed-moratorium-on-data-centers-to-come-up-in-2027-legislative-session/"
+     ]
+    }
+   },
+   "counts": {
+    "label": "F, secondary",
+    "text": "Other counts in the search text: moratorium bills appeared in 11 states and none became law; Quorum tracked 486 data-center measures in 2025-2026, of which 42 became law (26 October 2026); Bernstein counts 33 states that restrict or weigh restrictions and 71 GW delayed, canceled or withdrawn. One title says that Maine's lawmakers passed a moratorium; whether it is law is not confirmed here.",
+    "sources": [
+     "https://www.quorum.us/policy-pulse/quorum-tracked-486-data-center-measures-in-2025-2026-only-42-became-law/",
+     "https://finance.biggo.com/news/4696f2c9-d0d2-49e5-a39a-54eda169d5ef",
+     "https://news.bloomberglaw.com/esg/maine-lawmakers-pass-first-in-nation-data-center-moratorium"
+    ]
+   },
+   "open": [
+    "Split the Southeast and MISO grid lines of the site ledger by state, and add a pause on projects with no permit in Texas, Georgia and Michigan to the shock ladder (a model step).",
+    "The Goldman Sachs note's own date and its split by state; the status of Delaware's docket 25-0826; an answer of PJM or of a state to the market monitor's call.",
+    "The Texas session to 31 May 2027: a stop that reaches projects with a permit or a grid approval."
+   ]
   },
   "china_controls": [
     {"id": "re_oct_2025", "item": "Rare earths and battery materials: the six announcements of 2025-10-09 (more elements, rare-earth technology, overseas production with Chinese material or know-how)", "status": "Suspended to 2027-01-10 (second extension, announced 2026-11-09)", "deadline": "2027-01-10", "links": "Cooling fans and pumps (NdFeB magnets), motors, hard drives; lithium-ion cells and graphite for UPS and battery storage", "our_read": "Not in the 2027 GW. If it comes back in full, the overseas-production rule could need Chinese licenses for magnets made outside China; that hits cooling gear (WS6) and drives before it hits chips [I]", "label": "[F, secondary] / [I]", "sources": ["mofcom_re"]},
