@@ -227,10 +227,19 @@ ten_b = TS["size_b"] * TS["tenant_pct"] / 100.0
 rent_b = TS["lease_revenue_b"] / TS["lease_years"]
 
 
+NEW2 = ("apld_computeco4", "wulf_raylan")
+if all(x in PEND for x in NEW2):
+    WHERE = "Both issues are in the pending list of debt_by_site.json until a closing is on record."
+else:                                                  # one issue closed and moved to the totals (WP152)
+    WHERE = " ".join("In debt_by_site.json the issue %s is %s." % (x, "in the pending list until a closing is on record" if x in PEND
+                                                                   else "in the totals (closed on %s)" % INS[x]["closed"]) for x in NEW2)
+
+
 def pend_map(iid):
-    r = PEND[iid]
+    r = PEND[iid] if iid in PEND else INS[iid]       # a pending issue, or one that closed and is in the totals (WP152)
+    st = r["status"] if iid in PEND else "closed on %s; in the totals" % r["closed"]
     due = r["y2027_b"]["total"] + r["y2028_b"]["total"]
-    o = {"id": iid, "size_b": r["size_b"], "status": r["status"], "due_2027_b": r["y2027_b"]["total"], "due_2028_b": r["y2028_b"]["total"],
+    o = {"id": iid, "size_b": r["size_b"], "status": st, "due_2027_b": r["y2027_b"]["total"], "due_2028_b": r["y2028_b"]["total"],
          "grade_1_share_of_2027_2028_due": r3((r["y2027_b"]["grade_1"] + r["y2028_b"]["grade_1"]) / due),
          "late_mid_2027_2028_share_of_due": r3((r["late_b"]["2027"]["mid"] + r["late_b"]["2028"]["mid"]) / due),
          "late_2027_share_at_builder_rate": r.get("builder_rate_case", {}).get("late_share_of_2027_due"),
@@ -248,13 +257,12 @@ new_issues = {
     "wulf_ky_tenant_interest_share_of_avg_lease_revenue": r3(ten_b / rent_b),
     "wulf_coupon_pct": {"2025-10 (Lake Mariner)": INS["wulf_compute"]["coupon_pct"], "2026-12 (Kentucky)": wk["coupon_pct"]},
     "wulf_coupon_change_pt": r2(wk["coupon_pct"] - INS["wulf_compute"]["coupon_pct"]),
-    "map": [pend_map("apld_computeco4"), pend_map("wulf_raylan")] if PEND else [],
+    "map": [pend_map(x) for x in NEW2] if all(x in PEND or x in INS for x in NEW2) else [],
     "basis": ("Yields at the issue price [E]; the settlement dates are the expected closings. The gap compares the two issues at the same "
               "assumed maturity month. The issuer's cost is the yield of the part of the coupon that TeraWulf bears, at the issue price. "
-              "The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. Both issues are "
-              "in the pending list of debt_by_site.json until a closing is on record."),
+              "The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. " + WHERE),
 }
-if PEND:
+if new_issues["map"]:
     g1 = [x["grade_1_share_of_2027_2028_due"] for x in new_issues["map"]]
     checks.append({"check": "the two December site-note issues have the same grade of power evidence in our map", "ok": g1[0] == g1[1], "value": g1})
 checks.append({"check": "TeraWulf's Kentucky issue yields more than Applied Digital's Delta Forge 1 issue at the same maturity", "ok": min(same) > 0,

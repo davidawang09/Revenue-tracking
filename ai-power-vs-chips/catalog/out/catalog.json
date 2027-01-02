@@ -2403,7 +2403,7 @@
    "title": "Named AI debt by site and power evidence (2027-2028)",
    "side": "credit",
    "link": "credit, sites",
-   "record": "instrument (22: size, kind, collateral, holder, price, tenant, backstop, sites, label, sources) x site (18 site keys joined to the site ledger) x year and evidence grade; late debt at the low, mid and high base rates and at the back-test rates; sensitivities (the model's MISO cap, Jupiter's outside date, El Paso Electric's own capacity shortfall, the Dalton site's grade before 2026-12-26); a pending list (2 priced issues with no closing on record, $6.74B: the same map, reported apart and in no total, with the totals as they would be with them)",
+   "record": "instrument (23: size, kind, collateral, holder, price, tenant, backstop, sites, label, sources) x site (19 site keys joined to the site ledger) x year and evidence grade; late debt at the low, mid and high base rates and at the back-test rates; sensitivities (the model's MISO cap, Jupiter's outside date, El Paso Electric's own capacity shortfall, the Dalton site's grade before 2026-12-26); a pending list (1 priced issue with no closing on record, $1.49B: the same map, reported apart and in no total, with the totals as they would be with it); an issue that closes moves to the instruments with the date of its closing and keeps its builder reading and ledger slip view (TeraWulf's Raylan Finance notes, closed on 2026-12-28, moved on 2027-01-02, WP152)",
    "count": [
     "supply/credit/inputs/debt_by_site.json::instruments",
     "supply/credit/inputs/debt_by_site.json::sites",
@@ -2414,13 +2414,13 @@
     "supply/credit/inputs/debt_by_site.json",
     "supply/credit/out/debt_by_site.json"
    ],
-   "source": "Issuer releases (TeraWulf, Applied Digital, Galaxy, CoreWeave, Core Scientific, Apollo, Lambda) and press (Bloomberg, DatacenterDynamics, Data Center Frontier, Fortune, the FT via The Star, Bisnow, Bank of America newsroom, Utility Dive, Baxtel, Blockspace, StorageNewsletter, Kirkland & Ellis, Pulse 2.0, Neoteo; for the pending list GlobeNewswire, Finviz, Paul Weiss, Latham & Watkins, Blackridge Research, Louisiana Economic Development, Construction Review, CommercialSearch) through search snippets; Epoch AI for the cross-check and for the Dalton site (page read); El Paso Electric's application in Texas PUC Docket No. 59690 (filing read) for the El Paso site",
+   "source": "Issuer releases (TeraWulf, Applied Digital, Galaxy, CoreWeave, Core Scientific, Apollo, Lambda) and press (Bloomberg, DatacenterDynamics, Data Center Frontier, Fortune, the FT via The Star, Bisnow, Bank of America newsroom, Utility Dive, Baxtel, Blockspace, StorageNewsletter, Kirkland & Ellis, Pulse 2.0, Neoteo; for the two December 2026 site-note issues GlobeNewswire, Finviz, Paul Weiss, Latham & Watkins, Blackridge Research, Louisiana Economic Development, Construction Review, CommercialSearch, and for the Raylan closing TeraWulf's Form 8-K of 2026-12-28 on SEC EDGAR with a repost on Binance Square) through search snippets; Epoch AI for the cross-check and for the Dalton site (page read); El Paso Electric's application in Texas PUC Docket No. 59690 (filing read) for the El Paso site",
    "source_type": "issuer releases, press, utility filing",
    "host": "search snippets; epoch.ai; interchange.puc.texas.gov",
    "access": "session",
-   "as_of": "2026-12-26",
+   "as_of": "2027-01-02",
    "label": "F / F2 / E / I",
-   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. The Dalton site's grade 1 rests on press reports that place the loan's GPUs at Core Scientific's campus and on the owner's date, both in search text: no CoreWeave or Core Scientific statement names the loan's site, so the earlier grade 3 is kept as a sensitivity. The pending list holds two issues that are priced but have no closing on record at 2026-12-28 (checked on 2026-12-26 and late on 2026-12-28: no closing statement found for either; TeraWulf's Raylan Finance notes were expected to close on 2026-12-28); the Delta Forge 1 site is not in the site ledger, and its grade 1 follows the ledger's rule for a named grid site with an owner's date. The El Paso filing is of April 2026, before the approval of the 366 MW plant, and its text layer is OCR; the order in Docket No. 59076 was not read. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
+   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. The Dalton site's grade 1 rests on press reports that place the loan's GPUs at Core Scientific's campus and on the owner's date, both in search text: no CoreWeave or Core Scientific statement names the loan's site, so the earlier grade 3 is kept as a sensitivity. The pending list holds one issue that is priced but has no closing on record at 2027-01-02 (Applied Digital's Delta Forge 1 notes: seven checks from 2026-12-26 to 2027-01-02 found no closing statement); its site is not in the site ledger, and its grade 1 follows the ledger's rule for a named grid site with an owner's date. The closing of TeraWulf's Raylan Finance notes on 2026-12-28 rests on the search text of the company's Form 8-K: the filing was not opened. The El Paso filing is of April 2026, before the approval of the 366 MW plant, and its text layer is OCR; the order in Docket No. 59076 was not read. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
    "feeds": "reads the site ledger, the on-time base rates and the credit model's idle-chip cost; does not feed the gap model; the twenty-sixth update and the decision page of the main tab; the supply tab's credit section; the summary report",
    "files": [
     {
@@ -2437,11 +2437,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 154908,
+   "bytes": 161520,
    "record_counts": {
-    "supply/credit/inputs/debt_by_site.json::instruments": 22,
-    "supply/credit/inputs/debt_by_site.json::sites": 18,
-    "supply/credit/inputs/debt_by_site.json::sources": 51
+    "supply/credit/inputs/debt_by_site.json::instruments": 23,
+    "supply/credit/inputs/debt_by_site.json::sites": 19,
+    "supply/credit/inputs/debt_by_site.json::sources": 53
    },
    "last_commit": "2026-12-29",
    "access_check": null
@@ -2452,7 +2452,7 @@
    "title": "Market prices of named AI credits and GPU rents against our power map (as of 2026-12-18)",
    "side": "credit",
    "link": "credit, sites",
-   "record": "CDS quote (7: obligor, date, spread; implied 5-year default chance) + bond (8: coupon, price, settlement, maturity; yield to maturity) + reported yields, spreads, prices and contract terms + pair with one payer (3: two instruments of debt_by_site each, with the grade-1 share, the late share at mid rates and the weak or later share) + Oracle stress by case + neocloud idle-chip cost + drift over 2026 + the two site-note issues of December 2026 (yield gap at the same maturity, the issuer's cost, the tenant's part of the coupon; checked again on 2026-12-26) + GPU rent observation (WP58: item, value, date, label, source) with a rented GB300's break-even by funding rate and life, the buyer's room over our cluster price and neocloud money cases on the gap model",
+   "record": "CDS quote (7: obligor, date, spread; implied 5-year default chance) + bond (8: coupon, price, settlement, maturity; yield to maturity) + reported yields, spreads, prices and contract terms + pair with one payer (3: two instruments of debt_by_site each, with the grade-1 share, the late share at mid rates and the weak or later share) + Oracle stress by case + neocloud idle-chip cost + drift over 2026 + the two site-note issues of December 2026 (yield gap at the same maturity, the issuer's cost, the tenant's part of the coupon; checked again on 2026-12-26 and on 2027-01-02) + GPU rent observation (WP58: item, value, date, label, source) with a rented GB300's break-even by funding rate and life, the buyer's room over our cluster price and neocloud money cases on the gap model",
    "count": [
     "supply/credit/inputs/market_prices.json::cds",
     "supply/credit/inputs/market_prices.json::bonds",
@@ -2476,7 +2476,7 @@
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are priced but have no closing on record at 2026-12-28: they are in the pending list of debt_by_site and in none of its totals, and their settlement dates are the expected closings. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate. WP90: nobody has reported how long the customer checks hold back neocloud deliveries; the quarter-late cases are our assumption.",
+   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes are priced but have no closing on record at 2027-01-02: they are in the pending list of debt_by_site and in none of its totals, and their settlement date is the expected closing. TeraWulf's Kentucky notes closed on 2026-12-28 (the company's Form 8-K, in search text) and are in the totals since 2027-01-02. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate. WP90: nobody has reported how long the customer checks hold back neocloud deliveries; the quarter-late cases are our assumption.",
    "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1); WP58 (reads the money and credit inputs, the chip inputs and the gap model, and writes nothing back): a bullet on the decision page's token item, a signposts row and the Nvidia stance; WP90 (two delivery-delay cases on the same run): a bullet in the GPU-rent section and a signposts row",
    "files": [
     {
@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 129007,
+   "bytes": 130060,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 8,

@@ -55,7 +55,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 - CoreWeave 5-year CDS: 2026-06 (early) 452 bp, 2026-07 (late) 855 bp, 2026-11 (late) 1,314 bp.
 - GPU-backed loans, payer gap: 575-675 bp between no investment-grade customer and an investment-grade offtaker.
 
-## The two site-note issues of December 2026 [E] (checked on 2026-12-26)
+## The two site-note issues of December 2026 [E] (checked on 2027-01-02)
 
 - Yield at issue: Applied Digital, Delta Forge 1 9.63-9.82%; TeraWulf, Kentucky 10.91-11.03%; gap at the same maturity 1.20-1.29 points.
 - TeraWulf bears 8.5625 points of the coupon (a cost of 9.20-9.32% at the issue price); the tenant bears 1.6875 points, $89M a year, 9.3% of the lease's average yearly revenue.

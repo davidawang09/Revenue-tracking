@@ -1,7 +1,7 @@
 {
- "_about": "WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 (project loans, site bonds, SPV bonds and GPU-backed loans) mapped to the site ledger's power evidence for 2027 and 2028. Each instrument names its site(s). sites/out/site_ledger.tsv gives each site's new power by year (facility MW; a company-dated phase row in 2027 is taken back in 2028, when the tracked site steps by its full amount). supply/credit/debt_by_site.py gives each site-year a grade with the rules of sites/site_ledger.py: a named grid site with a step in the year is grade 1; an on-site plant takes the grade of its permit class (P1 = 1, P2 = 2, P3 and P4 = 3, P5 and P6 = 4); load with no named site takes the grade of its region's utility evidence. Then it applies the on-time base rates of sites/inputs/arrival_base_rates.json. Labels: F = read on the issuer's own page or filing; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump.",
- "as_of": "2026-12-26",
- "scope": "Named US instruments of $1B or more that finance one site or one contract, closed or priced from January 2025 to December 2026. Not in scope: corporate bonds of the hyperscalers, Oracle and CoreWeave (they are not tied to one site), equity and preferred equity (SB Energy Milam), converts (Nebius, Cipher), and facilities outside the US (Fluidstack's Macquarie facility starts in Iceland). Two issues that are priced but have no closing on record (Applied Digital's $1.49B Delta Forge 1 notes and TeraWulf's $5.25B Raylan Finance notes) are in the pending list below and in no total until a closing is found.",
+ "_about": "WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 (project loans, site bonds, SPV bonds and GPU-backed loans) mapped to the site ledger's power evidence for 2027 and 2028. Each instrument names its site(s). sites/out/site_ledger.tsv gives each site's new power by year (facility MW; a company-dated phase row in 2027 is taken back in 2028, when the tracked site steps by its full amount). supply/credit/debt_by_site.py gives each site-year a grade with the rules of sites/site_ledger.py: a named grid site with a step in the year is grade 1; an on-site plant takes the grade of its permit class (P1 = 1, P2 = 2, P3 and P4 = 3, P5 and P6 = 4); load with no named site takes the grade of its region's utility evidence. Then it applies the on-time base rates of sites/inputs/arrival_base_rates.json. Labels: F = read on the issuer's own page or filing; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump. WP152 (2027-01-02): the Raylan Finance notes moved from `pending` to `instruments` after their closing of 2026-12-28 was found. An instrument with `closed` keeps, in the output, the builder reading and the ledger slip view that the pending list gave it.",
+ "as_of": "2027-01-02",
+ "scope": "Named US instruments of $1B or more that finance one site or one contract, closed or priced from January 2025 to December 2026. Not in scope: corporate bonds of the hyperscalers, Oracle and CoreWeave (they are not tied to one site), equity and preferred equity (SB Energy Milam), converts (Nebius, Cipher), and facilities outside the US (Fluidstack's Macquarie facility starts in Iceland). One issue that is priced but has no closing on record (Applied Digital's $1.49B Delta Forge 1 notes) is in the pending list below and in no total until a closing is found. TeraWulf's $5.25B Raylan Finance notes were in that list until 2027-01-02: they closed on 2026-12-28 and are in the instruments.",
  "facility_kw_per_gpu_b300": [
   2.6,
   2.79,
@@ -327,6 +327,36 @@
     }
    },
    "basis": "No site is named for either facility [F2]."
+  },
+  "hawesville": {
+   "text": "TeraWulf Justified Data Campus, Hawesville KY (Anthropic; Google support from the final hall)",
+   "region": "MISO",
+   "rows": [
+    "Hawesville, KY"
+   ],
+   "basis": "Ledger row 'Hawesville, KY', a company-dated phase: 240 MW in 2027 and 240 MW in 2028 at the former smelter, grade 1 by the ledger's rule for a named grid site [E]. Facts found on 2026-12-26 [F2]: the Kentucky Public Service Commission approved a retail electric service agreement for up to 482 MW; Anthropic leases about 401 MW for 20 years (about $19B of contracted revenue); first capacity is due in late 2027 and delivery runs to Q2 2028; construction has started and most of the first building's steel is on site.",
+   "facts": {
+    "retail_service_agreement_mw": 482,
+    "leased_mw": 401,
+    "lease_b": 19.0,
+    "lease_years": 20,
+    "first_capacity": "late 2027",
+    "last_delivery": "Q2 2028",
+    "label": "F2"
+   },
+   "builder": "miner_neocloud",
+   "builder_phases": [
+    "wulf_core42_2025",
+    "wulf_cb3",
+    "wulf_cb4",
+    "wulf_cb5"
+   ],
+   "builder_basis": "TeraWulf is in the back-test's group of miners and neoclouds [E].",
+   "sources": [
+    "cro_wulf_482",
+    "cs_wulf_401",
+    "dcd_wulf_ky"
+   ]
   }
  },
  "instruments": [
@@ -871,11 +901,41 @@
     "lambda_ddtl"
    ],
    "note": ""
+  },
+  {
+   "id": "wulf_raylan",
+   "name": "Raylan Finance senior secured notes (Justified Data Campus)",
+   "borrower": "TeraWulf (Raylan Finance LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 5.25,
+   "date": "2026-12-28 (closed; priced 2026-12-16)",
+   "price": "10.25%, issued at 97.5",
+   "rate_pct": 10.25,
+   "term": "due 2031",
+   "tenant": "Anthropic (20-year lease)",
+   "backstop": "Google credit support that starts on the start date of each lease's final hall; one report says that Google does not guarantee the notes; TeraWulf gives completion guarantees",
+   "sites": {
+    "hawesville": 1.0
+   },
+   "closed": "2026-12-28",
+   "closing_basis": "TeraWulf's Form 8-K of 2026-12-28, in search text on 2027-01-02 [F2]: on 2026-12-28 Raylan Finance LLC completed its private offering of $5.25B of 10.250% senior secured notes due 2031, issued at 97.500% of par. The filing was not opened (www.sec.gov answers plain requests with 403).",
+   "closing_expected": "2026-12-28",
+   "label": "F2",
+   "sources": [
+    "wulf_ky_price",
+    "pw_wulf_ky",
+    "lw_wulf_ky",
+    "wulf_ky_8k_close",
+    "bs_wulf_ky_close"
+   ],
+   "note": "Under a letter agreement TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the 10.250% coupon. Guarantors: Justified DataPower LLC and Raylan Data LLC. The proceeds fund part of the construction of three buildings under the Anthropic lease. In the pending list from 2026-12-26 until the closing was found on 2027-01-02."
   }
  ],
  "pending": {
   "about": "Issues that are priced but have no closing on record at the as_of date. They are mapped with the same rules as the instruments above and reported in the output block `pending`. They are in no total. When a closing is found, move the instrument to `instruments` and its site to `sites` (WORKPLAN row 45 (e)).",
-  "rule": "An instrument enters the totals when a closing is on record. Checked on 2026-12-26 (two search batches): no closing statement for the Delta Forge 1 notes (the release expected the closing on or around 2026-12-11); the Raylan Finance notes are expected to close on 2026-12-28. Checked again late on 2026-12-28 (one search): no closing statement for either issue; that day was the expected closing date of the Raylan Finance notes.",
+  "rule": "An instrument enters the totals when a closing is on record. Checked on 2026-12-26 (two search batches): no closing statement for the Delta Forge 1 notes (the release expected the closing on or around 2026-12-11); the Raylan Finance notes are expected to close on 2026-12-28. Checked again late on 2026-12-28 (one search): no closing statement for either issue; that day was the expected closing date of the Raylan Finance notes. Checked on 2027-01-02 (two searches; the seventh check, after four more checks with no result: twice on 2026-12-29, then on 2026-12-30 and on 2026-12-31): TeraWulf's Form 8-K of 2026-12-28 says that the Raylan Finance notes closed on that day (search text), so they moved to `instruments` and their site to `sites`; still no closing statement for the Delta Forge 1 notes.",
   "sites": {
    "delta_forge_1": {
     "text": "Applied Digital Delta Forge 1, Boyce LA (a high investment-grade US hyperscaler)",
@@ -918,36 +978,6 @@
      "dcf_df1",
      "dcd_cleco"
     ]
-   },
-   "hawesville": {
-    "text": "TeraWulf Justified Data Campus, Hawesville KY (Anthropic; Google support from the final hall)",
-    "region": "MISO",
-    "rows": [
-     "Hawesville, KY"
-    ],
-    "basis": "Ledger row 'Hawesville, KY', a company-dated phase: 240 MW in 2027 and 240 MW in 2028 at the former smelter, grade 1 by the ledger's rule for a named grid site [E]. Facts found on 2026-12-26 [F2]: the Kentucky Public Service Commission approved a retail electric service agreement for up to 482 MW; Anthropic leases about 401 MW for 20 years (about $19B of contracted revenue); first capacity is due in late 2027 and delivery runs to Q2 2028; construction has started and most of the first building's steel is on site.",
-    "facts": {
-     "retail_service_agreement_mw": 482,
-     "leased_mw": 401,
-     "lease_b": 19.0,
-     "lease_years": 20,
-     "first_capacity": "late 2027",
-     "last_delivery": "Q2 2028",
-     "label": "F2"
-    },
-    "builder": "miner_neocloud",
-    "builder_phases": [
-     "wulf_core42_2025",
-     "wulf_cb3",
-     "wulf_cb4",
-     "wulf_cb5"
-    ],
-    "builder_basis": "TeraWulf is in the back-test's group of miners and neoclouds [E].",
-    "sources": [
-     "cro_wulf_482",
-     "cs_wulf_401",
-     "dcd_wulf_ky"
-    ]
    }
   },
   "instruments": [
@@ -972,7 +1002,7 @@
      "2027": 1.0
     },
     "years_basis": "The notes fund one 150 MW building, and first operations are expected around mid-2027 [F2].",
-    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-28",
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2027-01-02",
     "closing_expected": "2026-12-11",
     "label": "F2",
     "sources": [
@@ -981,33 +1011,6 @@
      "brr_apld_df1"
     ],
     "note": "The proceeds also repay a $300M bridge loan of 2026-11-20 and fund project accounts. Three subsidiaries guarantee the notes."
-   },
-   {
-    "id": "wulf_raylan",
-    "name": "Raylan Finance senior secured notes (Justified Data Campus)",
-    "borrower": "TeraWulf (Raylan Finance LLC)",
-    "kind": "site bonds",
-    "collateral": "site",
-    "holder": "miner / colo",
-    "size_b": 5.25,
-    "date": "2026-12 (priced)",
-    "price": "10.25%, issued at 97.5",
-    "rate_pct": 10.25,
-    "term": "due 2031",
-    "tenant": "Anthropic (20-year lease)",
-    "backstop": "Google credit support that starts on the start date of each lease's final hall; one report says that Google does not guarantee the notes; TeraWulf gives completion guarantees",
-    "sites": {
-     "hawesville": 1.0
-    },
-    "status": "priced; closing expected on 2026-12-28; no closing statement found late on that day",
-    "closing_expected": "2026-12-28",
-    "label": "F2",
-    "sources": [
-     "wulf_ky_price",
-     "pw_wulf_ky",
-     "lw_wulf_ky"
-    ],
-    "note": "Under a letter agreement TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the 10.250% coupon. Guarantors: Justified DataPower LLC and Raylan Data LLC. The proceeds fund part of the construction of three buildings under the Anthropic lease."
    }
   ]
  },
@@ -1069,6 +1072,8 @@
   "wulf_ky_price": "Finviz (TeraWulf release), December 2026, TeraWulf Inc. announces pricing of $5.25 billion of senior secured notes to finance the Justified Data Campus. https://finviz.com/news/434473/terawulf-inc-announces-pricing-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus",
   "pw_wulf_ky": "Paul, Weiss, TeraWulf prices notes offering to finance Kentucky data campus. https://www.paulweiss.com/insights/client-news/terawulf-prices-notes-offering-to-finance-kentucky-data-campus",
   "lw_wulf_ky": "Latham & Watkins, December 2026, Latham & Watkins advises on TeraWulf's senior secured notes offering. https://www.lw.com/en/news/2026/12/latham-watkins-advises-on-terawulf-inc-senior-secured-notes-offering",
+  "wulf_ky_8k_close": "SEC EDGAR, TeraWulf Inc., Form 8-K of 2026-12-28 (search text on 2027-01-02; the page was not opened): Raylan Finance LLC completed its private offering of $5.25 billion of 10.250% senior secured notes due 2031 on 2026-12-28. https://www.sec.gov/Archives/edgar/data/0001083301/000162828026081321/wulf-20261228.htm",
+  "bs_wulf_ky_close": "Binance Square (a repost; search text on 2027-01-02), TeraWulf subsidiary completes $5.25 billion senior secured notes offering. https://www.binance.com/en/square/post/403879738198290",
   "cro_wulf_482": "Construction Review, TeraWulf's 482 MW Justified Data Campus clears key power hurdle in Kentucky. https://constructionreviewonline.com/terawulfs-482-mw-justified-data-campus-clears-key-power-hurdle-in-kentucky/2/",
   "cs_wulf_401": "CommercialSearch, Anthropic to occupy 401 MW Kentucky data center campus. https://www.commercialsearch.com/news/anthropic-to-occupy-401-mw-kentucky-data-center-campus/",
   "dcd_wulf_ky": "DatacenterDynamics, TeraWulf starts construction at Kentucky data center campus. https://www.datacenterdynamics.com/en/news/terawulf-starts-construction-at-kentucky-data-center-campus/"

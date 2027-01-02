@@ -224,7 +224,7 @@
     "brr_apld_df1"
    ],
    "reported_yield_pct": null,
-   "note": "Issue price; priced 8 December 2026. The release expected the closing on or around 11 December (the settlement date used here; 15 December before); no closing statement was found by 26 December. The notes fund one 150 MW building at Delta Forge 1 (Boyce, Louisiana) and repay a $300M bridge loan. Lease $7.5B over 15 years for 300 MW; first operations mid-2027; one report names Meta. In the pending list of debt_by_site.json until a closing is found.",
+   "note": "Issue price; priced 8 December 2026. The release expected the closing on or around 11 December (the settlement date used here; 15 December before); no closing statement was found by 2 January 2027. The notes fund one 150 MW building at Delta Forge 1 (Boyce, Louisiana) and repay a $300M bridge loan. Lease $7.5B over 15 years for 300 MW; first operations mid-2027; one report names Meta. In the pending list of debt_by_site.json until a closing is found.",
    "ytm_pct": [
     9.63,
     9.82
@@ -249,7 +249,7 @@
     "cb_wulf"
    ],
    "reported_yield_pct": null,
-   "note": "Issue price (company release, December 2026). The settlement date is the expected closing, 28 December 2026. TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the coupon (terms, wulf_ky_subsidy). In the pending list of debt_by_site.json until the closing.",
+   "note": "Issue price (company release, December 2026). The settlement date is the closing, 28 December 2026 (TeraWulf's 8-K of that day, in search text on 2027-01-02; it was the expected date before). TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the coupon (terms, wulf_ky_subsidy). In the instruments of debt_by_site.json since the closing was found (in its pending list before).",
    "ytm_pct": [
     10.91,
     11.03
@@ -779,7 +779,7 @@
    {
     "id": "apld_computeco4",
     "size_b": 1.49,
-    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-28",
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2027-01-02",
     "due_2027_b": 1.49,
     "due_2028_b": 0.0,
     "grade_1_share_of_2027_2028_due": 1.0,
@@ -790,7 +790,7 @@
    {
     "id": "wulf_raylan",
     "size_b": 5.25,
-    "status": "priced; closing expected on 2026-12-28; no closing statement found late on that day",
+    "status": "closed on 2026-12-28; in the totals",
     "due_2027_b": 2.63,
     "due_2028_b": 2.63,
     "grade_1_share_of_2027_2028_due": 1.0,
@@ -799,9 +799,9 @@
     "late_2027_share_at_ledger_slip_view": 0.6
    }
   ],
-  "basis": "Yields at the issue price [E]; the settlement dates are the expected closings. The gap compares the two issues at the same assumed maturity month. The issuer's cost is the yield of the part of the coupon that TeraWulf bears, at the issue price. The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. Both issues are in the pending list of debt_by_site.json until a closing is on record."
+  "basis": "Yields at the issue price [E]; the settlement dates are the expected closings. The gap compares the two issues at the same assumed maturity month. The issuer's cost is the yield of the part of the coupon that TeraWulf bears, at the issue price. The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. In debt_by_site.json the issue apld_computeco4 is in the pending list until a closing is on record. In debt_by_site.json the issue wulf_raylan is in the totals (closed on 2026-12-28)."
  },
- "new_issues_as_of": "2026-12-26",
+ "new_issues_as_of": "2027-01-02",
  "checks": [
   {
    "check": "crwv_975_2031_late_nov: our yield within 0.5 point of the reported 17.9%",
